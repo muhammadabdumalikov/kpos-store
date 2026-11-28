@@ -94,7 +94,10 @@
     "gallery": "Product photos",
     "photoN": "Photo {n}",
     "inStock": "In stock",
-    "toCart": "Add to cart"
+    "toCart": "Add to cart",
+    "priceOnRequest": "On request",
+    "askPrice": "Ask the price",
+    "askPriceMessage": "Hello! How much is “{name}”{options}?"
   },
   "cart": {
     "title": "Cart",

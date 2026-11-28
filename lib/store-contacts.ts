@@ -29,3 +29,18 @@ export function sellerChatHref(info: StoreInfo | null | undefined): string | nul
   if (instagram) return `https://ig.me/m/${encodeURIComponent(instagram)}`;
   return null;
 }
+
+/**
+ * Where "Narxini soʼrash" leads for a product with no price (a shop that
+ * keeps prices in its DMs): the shop's Telegram chat with `text` already
+ * typed, otherwise its Instagram DM (which takes no text), otherwise a call.
+ * Null when the shop gave no way to reach it.
+ */
+export function askPriceHref(info: StoreInfo | null | undefined, text: string): string | null {
+  const telegram = clean(info?.contacts?.telegram);
+  if (telegram) return `https://t.me/${encodeURIComponent(telegram)}?text=${encodeURIComponent(text)}`;
+  const instagram = clean(info?.contacts?.instagram);
+  if (instagram) return `https://ig.me/m/${encodeURIComponent(instagram)}`;
+  const phone = info?.contacts?.phone?.replace(/[^\d+]/g, "");
+  return phone ? `tel:${phone}` : null;
+}

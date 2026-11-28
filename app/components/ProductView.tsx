@@ -13,9 +13,9 @@ import { discountLabel, discountPercent } from "@/lib/product-badges";
 import type { OptionChoice, OptionGroup } from "@/lib/product-options";
 import { onOrderLabel, stockOf } from "@/lib/stock";
 import type { StoreInfo } from "@/lib/store-api";
-import { sellerChatHref } from "@/lib/store-contacts";
+import { askPriceHref, sellerChatHref } from "@/lib/store-contacts";
 import { trackViewItem } from "@/lib/tracking";
-import { AddControl } from "./AddControl";
+import { AddControl, PRIMARY_PILL_LG } from "./AddControl";
 import { BackButton, useBackFallback } from "./BackButton";
 import { PlatformCredit } from "./PlatformCredit";
 import { ProductCard } from "./ProductCard";
@@ -139,7 +139,14 @@ export function ProductView({
   const { max, soldOut, lowStock, onOrder } = stockOf(product.quantity, product.preorder);
   const weighed = isWeighed(product.quantityType);
   const unit = weighed ? t("common.unitKg") : null;
-  const { amount, suffix } = parts(product.price, product.quantityType);
+  // No price: the shop keeps prices in its DMs. The price slot says so and
+  // "Narxini soʼrash" stands where the add button would.
+  const priceless = product.price <= 0;
+  const { amount, suffix } = priceless
+    ? { amount: t("product.priceOnRequest"), suffix: "" }
+    : parts(product.price, product.quantityType);
+  // Whether that question has anywhere to go; without it there is no action.
+  const canAsk = priceless && askPriceHref(info, "") !== null;
   // Stock is per product, not per choice: what the other lines of this
   // product hold is not available to this one.
   const lineMax = max - (productQty - qty);
@@ -149,7 +156,7 @@ export function ProductView({
   const gallery = product.images?.length ? product.images : product.image ? [product.image] : [];
   const sideGallery = soha?.gallery === "side";
   // As on the card: a sold-out product shows no markdown and no flags.
-  const was = !soldOut && product.oldPrice && product.oldPrice > product.price ? product.oldPrice : null;
+  const was = !soldOut && !priceless && product.oldPrice && product.oldPrice > product.price ? product.oldPrice : null;
   const percent = was ? discountPercent(product.price, was) : null;
   const flag = soldOut ? null : product.popular ? "popular" : product.isNew ? "new" : null;
 
@@ -283,18 +290,22 @@ export function ProductView({
               above the tab bar, always in reach (see the end of this view). */}
           <div className="mt-5 hidden gap-3 md:flex lg:mt-7 lg:max-w-[440px]">
             <div className="min-w-0 flex-1">
-              <AddControl
-                id={product.id}
-                name={product.name}
-                price={product.price}
-                max={lineMax}
-                soldOut={soldOut}
-                unit={unit}
-                size="lg"
-                tone="primary"
-                options={choices}
-                beforeAdd={groups.length > 0 ? beforeAdd : undefined}
-              />
+              {priceless ? (
+                <AskPriceButton info={info} name={product.name} choices={choices} />
+              ) : (
+                <AddControl
+                  id={product.id}
+                  name={product.name}
+                  price={product.price}
+                  max={lineMax}
+                  soldOut={soldOut}
+                  unit={unit}
+                  size="lg"
+                  tone="primary"
+                  options={choices}
+                  beforeAdd={groups.length > 0 ? beforeAdd : undefined}
+                />
+              )}
             </div>
             {/* No cart bar from the tablet up: once this product is in the
                 cart, the way to it sits right here. */}
@@ -341,8 +352,9 @@ export function ProductView({
             </ul>
           )}
 
-          {/* A question about size or delivery goes to the seller's own chat. */}
-          {chatHref && (
+          {/* A question about size or delivery goes to the seller's own chat;
+              with no price the main button already does. */}
+          {chatHref && !priceless && (
             <a
               href={chatHref}
               target="_blank"
@@ -414,41 +426,96 @@ export function ProductView({
       {/* Phone: the one action of this page stays above the tab bar however
           far the shopper has scrolled, with the way to the cart beside it
           once there is something in it. */}
-      <div aria-hidden className="h-[84px] md:hidden" />
-      <div
-        className="fixed inset-x-0 z-20 bg-gradient-to-t from-white from-70% to-transparent px-4 pb-3 pt-4 dark:from-gray-900 md:hidden"
-        style={{ bottom: "var(--nav-total)" }}
-      >
-        <div className="flex items-center gap-2.5">
-          <div className="min-w-0 flex-1">
-            <AddControl
-              id={product.id}
-              name={product.name}
-              price={product.price}
-              max={lineMax}
-              soldOut={soldOut}
-              unit={unit}
-              size="lg"
-              tone="primary"
-              options={choices}
-              beforeAdd={groups.length > 0 ? beforeAdd : undefined}
-            />
+      {(!priceless || canAsk || cart.lines > 0) && (
+        <>
+          <div aria-hidden className="h-[84px] md:hidden" />
+          <div
+            className="fixed inset-x-0 z-20 bg-gradient-to-t from-white from-70% to-transparent px-4 pb-3 pt-4 dark:from-gray-900 md:hidden"
+            style={{ bottom: "var(--nav-total)" }}
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="min-w-0 flex-1">
+                {priceless ? (
+                  <AskPriceButton info={info} name={product.name} choices={choices} />
+                ) : (
+                  <AddControl
+                    id={product.id}
+                    name={product.name}
+                    price={product.price}
+                    max={lineMax}
+                    soldOut={soldOut}
+                    unit={unit}
+                    size="lg"
+                    tone="primary"
+                    options={choices}
+                    beforeAdd={groups.length > 0 ? beforeAdd : undefined}
+                  />
+                )}
+              </div>
+              {cart.lines > 0 && (
+                <Link
+                  href="/cart"
+                  aria-label={`${t("cartBar.open")}: ${t("cartBar.items").replace("{count}", String(cart.units))}`}
+                  className="relative flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-900 transition-[background-color,transform] duration-100 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 motion-safe:active:scale-95 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
+                >
+                  <BagIcon className="h-6 w-6" strokeWidth={1.9} />
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold leading-none tabular-nums text-white ring-2 ring-white dark:ring-gray-900">
+                    {cart.units}
+                  </span>
+                </Link>
+              )}
+            </div>
           </div>
-          {cart.lines > 0 && (
-            <Link
-              href="/cart"
-              aria-label={`${t("cartBar.open")}: ${t("cartBar.items").replace("{count}", String(cart.units))}`}
-              className="relative flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-900 transition-[background-color,transform] duration-100 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 motion-safe:active:scale-95 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
-            >
-              <BagIcon className="h-6 w-6" strokeWidth={1.9} />
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold leading-none tabular-nums text-white ring-2 ring-white dark:ring-gray-900">
-                {cart.units}
-              </span>
-            </Link>
-          )}
-        </div>
-      </div>
+        </>
+      )}
     </>
+  );
+}
+
+/**
+ * "Narxini soʼrash" in the add button's place, for a product with no price:
+ * the seller's Telegram with the question already typed (the product, the
+ * picked choices, a link to this page), or their Instagram DM, or a call.
+ * Nothing when the shop gave no way to reach it. The order does not reach
+ * the shop's orders; the seller answers in the chat.
+ */
+function AskPriceButton({
+  info,
+  name,
+  choices,
+}: {
+  info: StoreInfo | null;
+  name: string;
+  choices: OptionChoice[] | undefined;
+}) {
+  const { t } = useTranslations();
+  const question = (link?: string) => {
+    const values = (choices ?? []).map((c) => c.value).filter(Boolean);
+    const text = t("product.askPriceMessage")
+      .replace("{name}", name)
+      .replace("{options}", values.length ? ` (${values.join(", ")})` : "");
+    return link ? `${text}\n${link}` : text;
+  };
+  const href = askPriceHref(info, question());
+  if (!href) return null;
+  const web = href.startsWith("https:");
+  return (
+    <a
+      href={href}
+      target={web ? "_blank" : undefined}
+      rel={web ? "noopener noreferrer" : undefined}
+      // The page's address goes with the question, read on the tap: the
+      // server render has no window. Origin and path only, since inside
+      // Telegram the hash carries the shopper's sign-in data.
+      onClick={(e) => {
+        const withLink = askPriceHref(info, question(`${window.location.origin}${window.location.pathname}`));
+        if (withLink) e.currentTarget.href = withLink;
+      }}
+      className={PRIMARY_PILL_LG}
+    >
+      <ChatIcon className="h-5 w-5" strokeWidth={2} />
+      {t("product.askPrice")}
+    </a>
   );
 }
 

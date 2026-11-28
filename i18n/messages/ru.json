@@ -94,7 +94,10 @@
     "gallery": "Фото товара",
     "photoN": "Фото {n}",
     "inStock": "В наличии",
-    "toCart": "В корзину"
+    "toCart": "В корзину",
+    "priceOnRequest": "По запросу",
+    "askPrice": "Узнать цену",
+    "askPriceMessage": "Здравствуйте! Сколько стоит «{name}»{options}?"
   },
   "cart": {
     "title": "Корзина",

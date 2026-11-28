@@ -94,7 +94,10 @@
     "gallery": "Mahsulot rasmlari",
     "photoN": "{n}-rasm",
     "inStock": "Omborda bor",
-    "toCart": "Savatga"
+    "toCart": "Savatga",
+    "priceOnRequest": "Buyurtmaga",
+    "askPrice": "Narxini soʼrash",
+    "askPriceMessage": "Assalomu alaykum! «{name}»{options} narxi qancha?"
   },
   "cart": {
     "title": "Savat",

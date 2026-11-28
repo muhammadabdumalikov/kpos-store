@@ -266,7 +266,11 @@ export function TungiIntro({ info, product }: { info: StoreInfo | null; product:
   const [broken, setBroken] = useState(false);
   if (!info?.name) return null;
 
-  const price = product ? parts(product.price, product.quantityType) : null;
+  const price = !product
+    ? null
+    : product.price > 0
+      ? parts(product.price, product.quantityType)
+      : { amount: t("product.priceOnRequest"), suffix: "" };
   const badge = product?.isNew ? t("product.badgeNew") : product?.popular ? t("product.badgePopular") : null;
 
   return (

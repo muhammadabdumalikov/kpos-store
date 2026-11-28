@@ -46,11 +46,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   // card shows no template, so it spells the shop out itself.
   const shareTitle = shop ? `${product.name} · ${shop}` : product.name;
   // Server-side there is no shopper locale yet; the shop's default language.
-  const price = formatPrice(
-    toAmount(product.priceOut),
-    uz.common.currency,
-    product.quantityType === "kg" ? uz.common.unitKg : null
-  );
+  // No price (kept in the shop's DMs): the card's own words instead of "0".
+  const amount = toAmount(product.priceOut);
+  const price =
+    amount > 0
+      ? formatPrice(amount, uz.common.currency, product.quantityType === "kg" ? uz.common.unitKg : null)
+      : uz.product.priceOnRequest;
   // Search results show about 155 characters: the price first, then the
   // shop's own words about the product when it has any.
   const about = product.description?.replace(/\s+/g, " ").trim();
@@ -90,6 +91,8 @@ function productJsonLd(product: StoreProduct, origin: string | null, shop: strin
     : product.preorder
       ? "https://schema.org/PreOrder"
       : "https://schema.org/OutOfStock";
+  // No price: an offer without one is invalid, so the product goes without it.
+  const amount = toAmount(product.priceOut);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -98,15 +101,19 @@ function productJsonLd(product: StoreProduct, origin: string | null, shop: strin
     ...(images.length ? { image: images } : {}),
     ...(product.description?.trim() ? { description: product.description.trim().slice(0, 1000) } : {}),
     ...(category ? { category } : {}),
-    offers: {
-      "@type": "Offer",
-      price: String(toAmount(product.priceOut)),
-      priceCurrency: "UZS",
-      availability,
-      itemCondition: "https://schema.org/NewCondition",
-      ...(url ? { url } : {}),
-      ...(shop ? { seller: { "@type": "Organization", name: shop } } : {}),
-    },
+    ...(amount > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: String(amount),
+            priceCurrency: "UZS",
+            availability,
+            itemCondition: "https://schema.org/NewCondition",
+            ...(url ? { url } : {}),
+            ...(shop ? { seller: { "@type": "Organization", name: shop } } : {}),
+          },
+        }
+      : {}),
   };
 }
 

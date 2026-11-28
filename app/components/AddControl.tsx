@@ -53,6 +53,10 @@ const TONES: Record<AddControlTone, string> = {
 /** Labels on the theme's buttons: Jurnal's letter-spaced caps, Afisha's mono caps. */
 const THEMED_LABEL = "jurnal:text-[13px] jurnal:font-medium jurnal:uppercase jurnal:tracking-[0.16em] afisha:uppercase afisha:tracking-[0.06em]";
 
+/** The product page's brand pill, for an action that stands where "Savatga
+ *  qoʼshish" would (a product with no price asks the seller instead). */
+export const PRIMARY_PILL_LG = `add-pill flex ${SIZES.lg.height} w-full items-center justify-center gap-1.5 rounded-full ${SIZES.lg.label} font-bold transition-[background-color,transform] duration-100 focus-visible:outline-none motion-safe:active:scale-[0.97] ${TONES.primary} ${THEMED_LABEL}`;
+
 /** The inline "+" (Afisha, Tungi): a 44px target around a smaller mark. A
  *  trade theme repaints Tungi's through `.add-mark`, and the label button
  *  through `.add-pill` (app/globals.css). */
@@ -129,6 +133,10 @@ export function AddControl({
   useEffect(() => {
     if (inCart) refreshPriceSnapshot(id, price);
   }, [inCart, id, price]);
+
+  // No price (the shop keeps prices in its DMs): nothing to add. The card
+  // says so in its price slot; the product page asks the seller instead.
+  if (price <= 0 && !inCart) return null;
 
   if (soldOut && !inCart) {
     // On the card the photo already carries a "sold out" badge.

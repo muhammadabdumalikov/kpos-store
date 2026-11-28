@@ -117,14 +117,18 @@ export function ProductCard({
 
   const { max, soldOut, lowStock, onOrder } = stockOf(quantity, preorder);
   const showImage = Boolean(image) && !broken;
-  const { amount, suffix } = parts(price, quantityType);
-  const orderLabel = onOrder ? onOrderLabel(t("preorder.label"), leadTime) : null;
+  // No price: the shop keeps prices in its DMs. The price slot says so and
+  // the card has no "+" (AddControl); the product page asks the seller.
+  const priceless = price <= 0;
+  const { amount, suffix } = priceless ? { amount: t("product.priceOnRequest"), suffix: "" } : parts(price, quantityType);
+  // Not under a price slot that already says "Buyurtmaga".
+  const orderLabel = onOrder && !priceless ? onOrderLabel(t("preorder.label"), leadTime) : null;
   // Said once in the shop header when it holds for everything on sale.
   const showOrderLabel = orderLabel !== null && (sharedLead === null || sharedLead !== (leadTime?.trim() ?? ""));
   const unit = isWeighed(quantityType) ? t("common.unitKg") : null;
 
   // A sold-out card is greyed and says only that; no markdown, no flags.
-  const was = !soldOut && oldPrice && oldPrice > price ? oldPrice : null;
+  const was = !soldOut && !priceless && oldPrice && oldPrice > price ? oldPrice : null;
   const percent = was ? discountPercent(price, was) : null;
   // The sale red is fixed (white on error-600 is 4.83:1) so it reads as a
   // markdown under any shop accent.
@@ -145,7 +149,7 @@ export function ProductCard({
   // Read out with the link: the corner label, unless it is the markdown,
   // which the old price already says.
   const spoken = [
-    `${name}, ${format(price, quantityType)}`,
+    `${name}, ${priceless ? amount : format(price, quantityType)}`,
     was ? `${t("product.oldPrice")} ${format(was, quantityType)}` : null,
     pill && !percent ? pill.text : null,
     orderLabel,
