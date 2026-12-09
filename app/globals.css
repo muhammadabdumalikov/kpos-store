@@ -287,6 +287,25 @@
   aspect-ratio: var(--card-aspect, 1 / 1);
 }
 
+/* A phone's sticky top bar, covered from above. Telegram's in-app browser on
+   iOS draws the page under its own bar: once that bar shrinks to a pill, the
+   page shows through between the pill and our sticky bar. This strip of the
+   bar's own colour sits just above the viewport's top edge and hides it.
+   Other browsers never draw that area (checked in Safari on iOS 26.3, both
+   address bar layouts), so there the strip is never seen. */
+@utility top-cap {
+  &::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: -160px;
+    height: 160px;
+    background: inherit;
+    pointer-events: none;
+  }
+}
+
 @utility no-scrollbar {
   &::-webkit-scrollbar {
     display: none;

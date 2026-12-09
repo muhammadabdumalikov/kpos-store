@@ -63,7 +63,7 @@ export function MobileHeader({
   return (
     <header
       data-scrolled={scrolled || undefined}
-      className={`soha-bar sticky top-0 z-20 flex items-center gap-2 border-b bg-white py-2 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] transition-colors duration-150 dark:bg-gray-900 lg:hidden ${
+      className={`soha-bar top-cap sticky top-0 z-20 flex items-center gap-2 border-b bg-white py-2 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] transition-colors duration-150 dark:bg-gray-900 lg:hidden ${
         scrolled
           ? "border-gray-900/[0.06] dark:border-white/[0.06]"
           : "border-transparent"
@@ -129,7 +129,7 @@ function ThemedMobileHeader({
 
   if (theme === "afisha") {
     return (
-      <header className="sticky top-0 z-20 flex items-stretch border-b border-gray-900 bg-white lg:hidden">
+      <header className="top-cap sticky top-0 z-20 flex items-stretch border-b border-gray-900 bg-white lg:hidden">
         <SearchInput />
         <div className="flex border-l border-gray-900">
           <LocaleSwitcher buttonClassName="h-12 w-12 text-[12px] font-bold text-gray-900 hover:bg-gray-900 hover:text-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-900" />
@@ -142,7 +142,7 @@ function ThemedMobileHeader({
     const solid = !overlay || !overHero || searching;
     return (
       <header
-        className={`sticky top-0 z-30 flex h-14 items-center gap-1 border-b transition-colors duration-200 motion-reduce:transition-none lg:hidden ${safeX} ${
+        className={`top-cap sticky top-0 z-30 flex h-14 items-center gap-1 border-b transition-colors duration-200 motion-reduce:transition-none lg:hidden ${safeX} ${
           overlay ? "-mb-14" : ""
         } ${solid ? "border-gray-200 bg-white text-gray-900" : "border-transparent bg-transparent text-white"}`}
       >
@@ -203,7 +203,7 @@ function ThemedMobileHeader({
   );
   return (
     <header
-      className={`sticky top-0 z-20 flex h-16 items-center gap-2.5 border-b bg-gray-900 pl-[max(16px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] transition-colors duration-150 lg:hidden ${
+      className={`top-cap sticky top-0 z-20 flex h-16 items-center gap-2.5 border-b bg-gray-900 pl-[max(16px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] transition-colors duration-150 lg:hidden ${
         scrolled ? "border-white/[0.06]" : "border-transparent"
       }`}
     >
@@ -258,7 +258,7 @@ function SohaWordmarkBar({ store, home, scrolled }: { store?: StoreInfo | null; 
   return (
     <header
       data-scrolled={scrolled || undefined}
-      className={`soha-bar soha-bar--wordmark sticky top-0 z-20 flex h-14 items-center gap-1 border-b bg-page pl-[max(8px,env(safe-area-inset-left))] pr-[max(8px,env(safe-area-inset-right))] transition-colors duration-150 lg:hidden ${
+      className={`soha-bar soha-bar--wordmark top-cap sticky top-0 z-20 flex h-14 items-center gap-1 border-b bg-page pl-[max(8px,env(safe-area-inset-left))] pr-[max(8px,env(safe-area-inset-right))] transition-colors duration-150 lg:hidden ${
         scrolled ? "border-line" : "border-transparent"
       }`}
     >
