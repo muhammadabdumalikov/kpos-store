@@ -7,8 +7,6 @@ import type { NextConfig } from "next";
 const imageHosts = [
   "cdn.kpos.uz",
   "minio-z4488o8g0g4s4wcssww8g8s0.116.202.26.85.sslip.io",
-  "fsn1.your-objectstorage.com",
-  "hel1.your-objectstorage.com",
   ...(process.env.IMAGE_HOSTS ?? "")
     .split(",")
     .map((h) => h.trim())
