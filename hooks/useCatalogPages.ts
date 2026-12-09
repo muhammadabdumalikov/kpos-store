@@ -13,6 +13,7 @@ import {
   type CatalogProduct,
 } from "@/lib/catalog-pages";
 import { usePreviewTheme } from "@/context/StoreThemeContext";
+import { onPageScroll, pageScrollY, scrollPageTo } from "@/lib/page-scroll";
 import { getStoreProducts } from "@/lib/store-api";
 import { getStoreSlugClient } from "@/lib/store-slug";
 import { withDemoPictures } from "@/lib/theme-preview";
@@ -78,7 +79,7 @@ export function useCatalogPages({
   // Back navigation: put the window back where the shopper left it. Layout
   // effect, so the restored list is never painted at the top first.
   useLayoutEffect(() => {
-    if (state.restoredScroll != null) window.scrollTo(0, state.restoredScroll);
+    if (state.restoredScroll != null) scrollPageTo(state.restoredScroll);
     // Mount only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -92,12 +93,12 @@ export function useCatalogPages({
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        saveCatalogScroll(key, window.scrollY);
+        saveCatalogScroll(key, pageScrollY());
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stop = onPageScroll(onScroll);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      stop();
       if (frame) cancelAnimationFrame(frame);
     };
   }, [key]);

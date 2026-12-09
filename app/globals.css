@@ -287,12 +287,12 @@
   aspect-ratio: var(--card-aspect, 1 / 1);
 }
 
-/* A phone's sticky top bar, covered from above. Telegram's in-app browser on
-   iOS draws the page under its own bar: once that bar shrinks to a pill, the
-   page shows through between the pill and our sticky bar. This strip of the
-   bar's own colour sits just above the viewport's top edge and hides it.
-   Other browsers never draw that area (checked in Safari on iOS 26.3, both
-   address bar layouts), so there the strip is never seen. */
+/* A phone's sticky top bar, covered from above. Safari on iOS 26 can show the
+   page through a gap between its address bar and a sticky bar; this strip of
+   the bar's own colour sits just above the viewport's top edge and hides it
+   (it cured the gap on the owner's phone). Where a browser never draws that
+   area the strip is never seen. Telegram's in-app browser does draw the page
+   there but not this strip: see `[data-tg-browser]` below. */
 @utility top-cap {
   &::before {
     content: "";
@@ -304,6 +304,25 @@
     background: inherit;
     pointer-events: none;
   }
+}
+
+/* Telegram's in-app browser on iOS (lib/page-scroll): the document stays
+   still and <body> scrolls. That browser lets a scrolling document draw above
+   its web view, over our sticky header, and resizes the view as its bars
+   collapse, which makes the bottom bars jump. A page that scrolls inside the
+   view is clipped to it and never collapses the bars. `min-height` undoes the
+   body's min-h-screen so the height is exactly the view's. */
+:root[data-tg-browser] {
+  height: 100%;
+  overflow: hidden;
+}
+:root[data-tg-browser] body {
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 @utility no-scrollbar {

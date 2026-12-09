@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import LocaleSwitcher from "@/components/common/LocaleSwitcher";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
+import { onPageScroll, pageScrollY } from "@/lib/page-scroll";
 import type { StoreInfo } from "@/lib/store-api";
 import type { StoreTheme } from "@/lib/store-theme";
 import { useStoreInfo } from "@/lib/use-store-info";
@@ -43,13 +44,13 @@ export function MobileHeader({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 2);
+    const onScroll = () => setScrolled(pageScrollY() > 2);
     // A restored scroll position (back navigation) needs the hairline at once.
     const frame = requestAnimationFrame(onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stop = onPageScroll(onScroll);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
+      stop();
     };
   }, []);
 

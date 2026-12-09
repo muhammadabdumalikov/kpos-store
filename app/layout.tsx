@@ -5,12 +5,14 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Suspense } from "react";
+import { BodyScrollMemory } from "./components/BodyScrollMemory";
 import { PreviewBeacon } from "./components/PreviewBeacon";
 import TopLoadingBar from "./components/TopLoadingBar";
 import { Tracking } from "./components/Tracking";
 import { getStoreInfo } from "../lib/store-api";
 import { storeAccentCss } from "../lib/store-accent";
 import { getStoreSlugServer } from "../lib/store-slug-server";
+import { BODY_SCROLL_SCRIPT } from "../lib/page-scroll";
 import { getSiteOrigin } from "../lib/site-url";
 import { SOHA_LOOKS, type SohaKey } from "../lib/soha-looks";
 import { normalizeSohaKey, normalizeStoreTheme, themeScheme, type StoreTheme } from "../lib/store-theme";
@@ -194,6 +196,9 @@ export default async function RootLayout({
             tokens key off data-theme on <html>. */}
         {shopCss && <style dangerouslySetInnerHTML={{ __html: shopCss }} />}
         {preview && <meta name="robots" content="noindex, nofollow" />}
+        {/* Telegram's in-app browser on iOS: <body> scrolls, not the document
+            (lib/page-scroll). A fixed string, run before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: BODY_SCROLL_SCRIPT }} />
         {/* Telegram Mini App SDK. Loaded on every page: the same build serves
             the plain web storefront (where it stays inert) and the mini app. */}
         <Script
@@ -204,6 +209,7 @@ export default async function RootLayout({
       <body className="min-h-screen bg-white dark:bg-gray-900" suppressHydrationWarning>
         {/* Ad trackers: nothing visible, nothing loaded without an id. */}
         <Tracking ids={tracking} />
+        <BodyScrollMemory />
         {preview && (
           // It reads the address, which a page drawn ahead of time has not got.
           <Suspense fallback={null}>

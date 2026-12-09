@@ -48,6 +48,7 @@ import {
 import { storeContacts, type StoreContact } from "../../lib/store-contacts";
 import { onOrderLabel } from "../../lib/stock";
 import { getPayingOrderId, saveOrderId, setPayingOrderId } from "../../lib/order-store";
+import { scrollPageTo } from "../../lib/page-scroll";
 import { getStoreSlugClient } from "../../lib/store-slug";
 import { requestTelegramContact } from "../../lib/telegram";
 import { demoPicture, sampleProduct } from "../../lib/theme-preview";
@@ -535,7 +536,7 @@ export default function CartPage() {
         setPayOrder(null);
         setPayLoadFailed(false);
         setPayOrderId(result.id);
-        window.scrollTo({ top: 0 });
+        scrollPageTo(0);
       }
     } catch (err) {
       setOrderError(storeErrorMessage(err, t, t("cart.orderError")));

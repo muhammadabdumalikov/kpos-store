@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import { SORT_VALUES, type SortValue } from "@/lib/catalog-sort";
+import { onPageScroll } from "@/lib/page-scroll";
 import { ChipButton } from "./Chip";
 import { CheckLineIcon, ChevronDownIcon, SortIcon } from "./icons/ShopIcons";
 
@@ -137,13 +138,13 @@ export function SortMenu({
     const onScroll = () => setOpen(false);
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const stopScroll = onPageScroll(onScroll);
     // Focus the checked option so arrow keys start from it.
     itemRefs.current[SORT_VALUES.indexOf(current)]?.focus();
     return () => {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
+      stopScroll();
     };
   }, [open, current]);
 
