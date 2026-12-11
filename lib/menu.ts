@@ -52,6 +52,11 @@ export type MenuSection = {
   id: string;
   /** Null for the "other" section: the view names it in the reader's language. */
   name: string | null;
+  /**
+   * The picture on the section's chip: the category's own when the kitchen
+   * gave one, otherwise its first dish that has a photo. Null when neither.
+   */
+  image: string | null;
   dishes: MenuDish[];
 };
 
@@ -71,6 +76,8 @@ function toDish(p: StoreProduct): MenuDish {
   };
 }
 
+const firstPhoto = (dishes: MenuDish[]): string | null => dishes.find((d) => d.image)?.image ?? null;
+
 /**
  * The menu as it is read: one section per category, in the kitchen's own
  * category order, each in the order the backend sent (by name). Categories
@@ -88,9 +95,9 @@ export function menuSections(products: StoreProduct[], categories: StoreCategory
   const sections: MenuSection[] = [];
   for (const c of categories) {
     const dishes = byCategory.get(c.id);
-    if (dishes?.length) sections.push({ id: c.id, name: c.name, dishes });
+    if (dishes?.length) sections.push({ id: c.id, name: c.name, image: c.image?.trim() || firstPhoto(dishes), dishes });
   }
   const other = byCategory.get(OTHER_SECTION);
-  if (other?.length) sections.push({ id: OTHER_SECTION, name: null, dishes: other });
+  if (other?.length) sections.push({ id: OTHER_SECTION, name: null, image: firstPhoto(other), dishes: other });
   return sections;
 }
