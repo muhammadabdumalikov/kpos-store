@@ -168,7 +168,8 @@ function MenuHeader({ info }: { info: StoreInfo | null }) {
   const tagline = info?.tagline?.trim() || null;
   // A logo that spells the name stands alone; the name stays for screen readers.
   const logoOnly = isLogoOnly(info) && Boolean(logo.url);
-  const band = Boolean(cover.url || logo.url);
+  // A kitchen with no logo yet still gets a face: its initial on the brand colour.
+  const initial = [...name][0]?.toLocaleUpperCase() ?? "";
 
   // Only a real address: a branch's name alone ("Asosiy do'kon") says nothing to a guest.
   const address = info?.fulfilment?.pickupAddress?.trim() || "";
@@ -177,58 +178,53 @@ function MenuHeader({ info }: { info: StoreInfo | null }) {
   const links = contacts.filter((c) => c.key !== "phone");
   const phone = info?.contacts?.phone?.trim() ? formatPhone(info.contacts.phone) : null;
 
-  const controls = (
-    <>
-      <ThemeToggleButton />
-      <LocaleSwitcher />
-    </>
-  );
   const pill =
     "inline-flex h-11 items-center gap-2 rounded-full bg-gray-900/[0.05] px-4 text-[14px] font-bold text-gray-900 outline-none transition-colors hover:bg-gray-900/[0.08] focus-visible:ring-2 focus-visible:ring-brand-500/60 dark:bg-white/[0.07] dark:text-white dark:hover:bg-white/[0.11]";
 
   return (
     <header className="relative">
-      {band && (
-        <>
+      {/* The band is always there: the cover when the kitchen has one, else its brand colour. */}
+      <div
+        className={`relative overflow-hidden bg-gradient-to-br from-brand-500/30 to-brand-500/[0.08] dark:from-brand-400/30 dark:to-brand-400/[0.08] lg:mx-4 lg:mt-4 lg:rounded-[28px] ${
+          cover.url ? "h-[176px] sm:h-[220px] lg:h-[280px]" : "h-[104px] lg:h-[140px]"
+        }`}
+      >
+        {cover.url && (
+          // Plain <img>: shop pictures come from whatever host the shop's storage uses.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cover.url} alt="" decoding="async" onError={cover.onError} className="h-full w-full object-cover" />
+        )}
+      </div>
+      {/* Over the picture, so on a plate of their own. */}
+      <div className="absolute right-3 top-3 z-10 flex items-center gap-0.5 rounded-full bg-white/90 p-0.5 shadow-sm backdrop-blur dark:bg-gray-900/85 lg:right-7 lg:top-7">
+        <ThemeToggleButton />
+        <LocaleSwitcher />
+      </div>
+
+      <div className="relative -mt-6 rounded-t-[28px] bg-white px-4 dark:bg-gray-900 lg:mt-0 lg:rounded-none">
+        {logo.url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={logo.url}
+            alt=""
+            decoding="async"
+            onError={logo.onError}
+            className={
+              logoOnly
+                ? "relative -mt-9 h-[72px] w-auto max-w-[220px] rounded-[20px] bg-white object-contain p-2 shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12"
+                : "relative -mt-9 h-[84px] w-[84px] rounded-full bg-white object-cover shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12 lg:h-24 lg:w-24"
+            }
+          />
+        ) : (
           <div
-            className={`relative overflow-hidden bg-gradient-to-br from-brand-500/25 to-brand-500/5 dark:from-brand-400/25 dark:to-brand-400/5 lg:mx-4 lg:mt-4 lg:rounded-[28px] ${
-              cover.url ? "h-[176px] sm:h-[220px] lg:h-[280px]" : "h-[104px] lg:h-[140px]"
-            }`}
+            aria-hidden
+            className="relative -mt-9 flex h-[84px] w-[84px] items-center justify-center rounded-full bg-brand-500 text-[34px] font-extrabold leading-none text-white shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12 lg:h-24 lg:w-24 lg:text-[38px]"
           >
-            {cover.url && (
-              // Plain <img>: shop pictures come from whatever host the shop's storage uses.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={cover.url} alt="" decoding="async" onError={cover.onError} className="h-full w-full object-cover" />
-            )}
+            {initial}
           </div>
-          {/* Over the picture, so on a plate of their own. */}
-          <div className="absolute right-3 top-3 z-10 flex items-center gap-0.5 rounded-full bg-white/90 p-0.5 shadow-sm backdrop-blur dark:bg-gray-900/85 lg:right-7 lg:top-7">
-            {controls}
-          </div>
-        </>
-      )}
+        )}
 
-      <div className={band ? "relative -mt-6 rounded-t-[28px] bg-white px-4 dark:bg-gray-900 lg:mt-0 lg:rounded-none" : "px-4 pt-3"}>
-        {band ? (
-          logo.url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={logo.url}
-              alt=""
-              decoding="async"
-              onError={logo.onError}
-              className={
-                logoOnly
-                  ? "relative -mt-9 h-[72px] w-auto max-w-[220px] rounded-[20px] bg-white object-contain p-2 shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12"
-                  : "relative -mt-9 h-[84px] w-[84px] rounded-full bg-white object-cover shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12 lg:h-24 lg:w-24"
-              }
-            />
-          ) : (
-            <div className="h-5 lg:h-0" />
-          )
-        ) : null}
-
-        <div className={band ? "mt-3 lg:mt-4" : "flex items-start gap-3"}>
+        <div className="mt-3 lg:mt-4">
           <div className="min-w-0 flex-1">
             <h1
               className={
@@ -245,7 +241,6 @@ function MenuHeader({ info }: { info: StoreInfo | null }) {
               </p>
             )}
           </div>
-          {!band && <div className="flex shrink-0 items-center gap-1">{controls}</div>}
         </div>
 
         {(address || call || links.length > 0) && (
