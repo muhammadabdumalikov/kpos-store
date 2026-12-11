@@ -13,6 +13,7 @@ import {
   type HomeSection,
 } from "./components/HomeContent";
 import { StoreCover, StoreIntro } from "./components/StoreIntro";
+import { MenuView } from "./components/menu/MenuView";
 import { SohaAfterBar, SohaIntro } from "./components/soha/SohaIntro";
 import { AfishaIntro, AfishaTicker, JurnalIntro, JurnalStrip, TungiIntro, TungiTicker } from "./components/themes/HomeTop";
 import {
@@ -24,6 +25,7 @@ import {
   type StoreProduct,
 } from "../lib/store-api";
 import { getStoreSlugServer } from "../lib/store-slug-server";
+import { getMenuProducts, isMenu, menuSections } from "../lib/menu";
 import { pickAnyHero, pickNewArrival } from "../lib/home-picks";
 import { optionGroups } from "../lib/product-options";
 import { toOldPrice } from "../lib/product-badges";
@@ -75,8 +77,25 @@ function onSale(list: StoreProduct[]): StoreProduct[] {
   return left.length > 0 ? left : list;
 }
 
+/**
+ * A kitchen's address (lib/menu): its whole menu on one page, to read. None
+ * of the shop's chrome — no search, cart, orders or sign-in.
+ */
+async function MenuHome({ slug, info }: { slug: string | null; info: StoreInfo }) {
+  const [productsRes, categoriesRes] = await Promise.all([settle(getMenuProducts(slug)), settle(getStoreCategories(slug))]);
+  const failed = productsRes.status === "rejected";
+  const sections = failed
+    ? []
+    : menuSections(productsRes.value, categoriesRes.status === "fulfilled" ? categoriesRes.value : []);
+  return <MenuView info={info} sections={sections} failed={failed} />;
+}
+
 export default async function Home() {
   const slug = await getStoreSlugServer();
+  // The same request the layout already made: deduplicated within the render.
+  const shop = await getStoreInfo(slug).catch(() => null);
+  if (shop && isMenu(shop)) return <MenuHome slug={slug} info={shop} />;
+
   // The owner trying a theme on (lib/theme-preview): this page in that theme,
   // with a sample picture on every card that has no photo of its own.
   const preview = await getThemePreview();

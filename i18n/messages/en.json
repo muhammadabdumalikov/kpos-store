@@ -312,6 +312,19 @@
     "items": "Items: {count}",
     "open": "Go to cart"
   },
+  "menu": {
+    "title": "Menu",
+    "sections": "Menu sections",
+    "other": "Other",
+    "popular": "Popular",
+    "kcal": "~{n} kcal",
+    "kcalNote": "Calories are approximate, per portion.",
+    "price": "Price",
+    "energy": "Calories",
+    "contacts": "Address and contacts",
+    "emptyTitle": "The menu is not filled in yet",
+    "emptyBody": "Dishes will appear here soon."
+  },
   "footer": {
     "poweredBy": "Powered by KPOS"
   }

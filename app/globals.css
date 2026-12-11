@@ -440,3 +440,15 @@
   --color-on-primary: #0b0c0e;
 }
 
+
+/* The menu's dish sheet (app/components/menu/MenuView) rises into place. */
+@keyframes menu-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

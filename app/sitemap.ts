@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getStoreCategories, getStoreInfo, getStoreProducts, type StoreProduct } from "../lib/store-api";
 import { getSiteOrigin } from "../lib/site-url";
 import { getStoreSlugServer } from "../lib/store-slug-server";
+import { isMenu } from "../lib/menu";
 
 /** The backend's page size cap for /store/products. */
 const PAGE = 100;
@@ -23,11 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slug = await getStoreSlugServer();
   const origin = await getSiteOrigin();
   if (!slug || !origin) return [];
+  let menu = false;
   try {
-    await getStoreInfo(slug);
+    menu = isMenu(await getStoreInfo(slug));
   } catch {
     return [];
   }
+  // A kitchen's menu is one page (lib/menu).
+  if (menu) return [{ url: `${origin}/`, changeFrequency: "daily", priority: 1 }];
 
   const entries: MetadataRoute.Sitemap = [
     { url: `${origin}/`, changeFrequency: "daily", priority: 1 },

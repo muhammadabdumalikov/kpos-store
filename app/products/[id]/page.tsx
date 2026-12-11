@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AuthDrawerProvider } from "../../components/AuthDrawerContext";
 import { DesktopFooter } from "../../components/DesktopFooter";
 import { DesktopHeader } from "../../components/DesktopHeader";
@@ -17,6 +17,7 @@ import {
   type StoreProduct,
 } from "../../../lib/store-api";
 import { getStoreSlugServer } from "../../../lib/store-slug-server";
+import { isMenu } from "../../../lib/menu";
 import { getSiteOrigin, jsonLd } from "../../../lib/site-url";
 import { sampleProduct, sampleProducts, withDemoPictures } from "../../../lib/theme-preview";
 import { getThemePreview } from "../../../lib/theme-preview-server";
@@ -165,6 +166,8 @@ export default async function ProductPage({ params }: Params) {
       () => ({ ok: false as const })
     ),
   ]);
+  // A kitchen's address is its menu: a dish opens there, not on a shop page.
+  if (infoRes.ok && isMenu(infoRes.v)) redirect("/");
   if (!found) notFound();
   const [product] = dress([found]);
 

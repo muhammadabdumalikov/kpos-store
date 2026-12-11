@@ -68,7 +68,11 @@ export async function generateMetadata(): Promise<Metadata> {
     return { ...base, title: FALLBACK_TITLE, description: FALLBACK_DESCRIPTION };
   }
   const name = info.name?.trim() || FALLBACK_TITLE;
-  const description = info.tagline?.trim() || `${name} — onlayn do‘kon: mahsulotlar, narxlar va buyurtma.`;
+  const description =
+    info.tagline?.trim() ||
+    (info.mode === "menu"
+      ? `${name} — menyu: taomlar, narxlar va kaloriya.`
+      : `${name} — onlayn do‘kon: mahsulotlar, narxlar va buyurtma.`);
   const image = info.cover || info.logo || null;
   return {
     ...base,

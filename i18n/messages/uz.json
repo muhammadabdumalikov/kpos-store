@@ -312,6 +312,19 @@
     "items": "{count} ta mahsulot",
     "open": "Savatga oʼtish"
   },
+  "menu": {
+    "title": "Menyu",
+    "sections": "Menyu boʼlimlari",
+    "other": "Boshqa",
+    "popular": "Ommabop",
+    "kcal": "~{n} kkal",
+    "kcalNote": "Kaloriya taxminiy, bitta porsiya uchun.",
+    "price": "Narxi",
+    "energy": "Kaloriya",
+    "contacts": "Manzil va aloqa",
+    "emptyTitle": "Menyu hali toʼldirilmagan",
+    "emptyBody": "Taomlar tez orada shu yerda chiqadi."
+  },
   "footer": {
     "poweredBy": "KPOSʼda ishlaydi"
   }

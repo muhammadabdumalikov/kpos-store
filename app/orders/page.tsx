@@ -13,6 +13,7 @@ import { getSavedOrderIds } from "../../lib/order-store";
 import { storeContacts } from "../../lib/store-contacts";
 import { getStoreSlugClient } from "../../lib/store-slug";
 import { useStoreInfo } from "../../lib/use-store-info";
+import { useMenuRedirect } from "../../lib/use-menu-redirect";
 import {
   cancelStoreOrder,
   claimStorePayment,
@@ -25,6 +26,8 @@ import { useTelegram } from "@/context/TelegramContext";
 import { useTranslations } from "@/hooks/useTranslations";
 
 export default function OrdersPage() {
+  // A kitchen's menu takes no orders: back to the menu.
+  useMenuRedirect();
   const { t } = useTranslations();
   const { probed, initData } = useTelegram();
   const [orders, setOrders] = useState<StoreOrderStatus[]>([]);

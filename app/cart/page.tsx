@@ -20,6 +20,7 @@ import { StatePanel, pillSecondary } from "../components/StatePanel";
 import { ClockIcon } from "../components/icons/DeliveryIcons";
 import { BagIcon, BoxIcon, CheckLineIcon, MinusIcon, PlusIcon, TrashIcon } from "../components/icons/ShopIcons";
 import { storeErrorMessage } from "../../lib/api-errors";
+import { useMenuRedirect } from "../../lib/use-menu-redirect";
 import { cartLineKey, getCart, setCart, type CartLine } from "../../lib/cart-store";
 import { formatPrice, toAmount } from "../../lib/format";
 import { LEGACY_PICKUP_ONLY, normalizeFulfillment } from "../../lib/fulfillment";
@@ -165,6 +166,8 @@ function persistItems(items: CartItem[]) {
 }
 
 export default function CartPage() {
+  // A kitchen's menu has no cart: back to the menu.
+  useMenuRedirect();
   const { t, locale } = useTranslations();
   const { setLoading: setTopLoading } = useLoading();
   const { isTelegram, user: telegramUser, initData } = useTelegram();

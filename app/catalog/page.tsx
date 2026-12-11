@@ -18,6 +18,8 @@ import { getStoreSlugServer } from "../../lib/store-slug-server";
 import { sampleProducts, withDemoPictures } from "../../lib/theme-preview";
 import { getThemePreview } from "../../lib/theme-preview-server";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { isMenu } from "../../lib/menu";
 import uz from "../../i18n/messages/uz.json";
 
 type CatalogParams = { searchParams: Promise<{ category?: string; sort?: string; q?: string }> };
@@ -67,6 +69,8 @@ export default async function CatalogPage({
   ]);
 
   const info: StoreInfo | null = infoRes.status === "fulfilled" ? infoRes.value : null;
+  // A kitchen's address is its menu, all of it on the home page (lib/menu).
+  if (isMenu(info)) redirect("/");
   const categories =
     categoriesRes.status === "fulfilled"
       ? categoriesRes.value.map((c) => ({ id: c.id, name: c.name }))

@@ -45,6 +45,8 @@ export interface StoreProduct {
   isNew?: boolean;
   /** Among the shop's most ordered; about one card in five at most. */
   popular?: boolean;
+  /** Kilocalories in one portion, approximate; dishes only. Older backends omit it. */
+  kcal?: number | null;
 }
 
 export interface StoreProductsResponse {
@@ -175,6 +177,12 @@ export interface StorePaymentMethods {
 }
 
 export interface StoreInfo {
+  /**
+   * "menu" = a kitchen: the address shows its menu to read (the page a QR
+   * code on the table opens) and takes no orders — see lib/menu. Older
+   * backends omit it: a shop.
+   */
+  mode?: "shop" | "menu";
   name: string | null;
   slug: string | null;
   /** Absent on a backend that predates delivery; callers treat that as pickup only. */
