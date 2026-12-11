@@ -1,0 +1,45 @@
+# What a push to main shipped goes to the backend, which turns each commit
+# tagged [tg] into a short Uzbek note and posts it to the team's Telegram
+# topic (pimpo-backend src/deploy-notice). The dashboard does the same at the
+# end of its own deploy workflow; the storefront is deployed by Coolify, so
+# this workflow only reports.
+#
+# Needs the repository secret DEPLOY_NOTICE_TOKEN (the backend's value).
+# Without it the job fails and posts nothing; once the secret is there, re-run
+# the failed job (or push again) and every [tg] commit since the last
+# successful run is announced.
+name: Deploy notes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Announce the [tg] commits after this commit (sha). Empty = since the last run."
+        required: false
+
+concurrency:
+  group: deploy-notes
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # finds this workflow's last successful run
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post deploy notes to Telegram
+        env:
+          API_URL: https://api.joyla.online
+          DEPLOY_NOTICE_TOKEN: ${{ secrets.DEPLOY_NOTICE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_WORKFLOW: deploy-notes.yml
+          BASE_OVERRIDE: ${{ inputs.base }}
+          # The first run: start after the last commit pushed before this
+          # workflow existed.
+          FIRST_BASE: 4d5f0ad
+          DEPLOY_LABEL: Vitrina (kpos-store)
+        run: python3 .github/scripts/deploy-notify.py
