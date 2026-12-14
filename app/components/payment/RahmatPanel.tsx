@@ -10,6 +10,7 @@ import { haptic } from "@/lib/telegram";
 import { useTranslations } from "@/hooks/useTranslations";
 import { ClockIcon } from "../icons/DeliveryIcons";
 import { CheckLineIcon } from "../icons/ShopIcons";
+import RahmatIcon from "../icons/RahmatIcon";
 import { Money } from "../checkout/styles";
 import { ContactLink, TONES, paymentStatusText, type CardTransferTone } from "./CardTransferPanel";
 
@@ -137,17 +138,20 @@ export function RahmatPanel({
         </p>
       </div>
 
-      <div className={look.tile}>
-        <p className="text-[13px] font-medium text-gray-500 dark:text-gray-400">
-          {t("payment.onlineAmount")}
-        </p>
-        <p className="mt-1">
-          <Money
-            value={amount}
-            currency={currency}
-            className={`font-bold tracking-[-0.02em] text-gray-900 dark:text-white ${look.amount}`}
-          />
-        </p>
+      <div className={`flex items-center justify-between gap-3 ${look.tile}`}>
+        <div className="min-w-0">
+          <p className="text-[13px] font-medium text-gray-500 dark:text-gray-400">
+            {t("payment.onlineAmount")}
+          </p>
+          <p className="mt-1">
+            <Money
+              value={amount}
+              currency={currency}
+              className={`font-bold tracking-[-0.02em] text-gray-900 dark:text-white ${look.amount}`}
+            />
+          </p>
+        </div>
+        <RahmatIcon className="h-10 w-10" />
       </div>
 
       {error && (

@@ -5,6 +5,7 @@ import { offeredModes } from "@/lib/payment";
 import type { PaymentMode, StorePaymentMethods } from "@/lib/store-api";
 import { useTranslations } from "@/hooks/useTranslations";
 import { CardIcon, CheckLineIcon } from "../icons/ShopIcons";
+import RahmatIcon from "../icons/RahmatIcon";
 import { checkoutTitle, panel } from "./styles";
 
 /**
@@ -53,9 +54,13 @@ export function PaymentSection({
 
       {single ? (
         <div className={`flex items-center gap-3 p-3 ${panel}`}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
-            <CardIcon />
-          </span>
+          {single === "rahmat" ? (
+            <RahmatIcon className="h-10 w-10" />
+          ) : (
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
+              <CardIcon />
+            </span>
+          )}
           <div className="min-w-0">
             <p className="text-[16px] font-semibold text-gray-900 dark:text-white/90">
               {single === "rahmat" ? t("payment.online") : t("payment.cardOnlyTitle")}
@@ -76,6 +81,7 @@ export function PaymentSection({
               key={m}
               label={options[m].label}
               caption={options[m].caption}
+              mark={m === "rahmat" ? <RahmatIcon className="h-8 w-8" /> : null}
               active={mode === m}
               onSelect={() => onSelect(m)}
             />
@@ -100,11 +106,14 @@ export function PaymentSection({
 function PayOption({
   label,
   caption,
+  mark,
   active,
   onSelect,
 }: {
   label: string;
   caption: string;
+  /** The provider's own icon at the row's end (Rahmat's), or nothing. */
+  mark?: React.ReactNode;
   active: boolean;
   onSelect: () => void;
 }) {
@@ -138,6 +147,7 @@ function PayOption({
           {caption}
         </span>
       </span>
+      {mark}
     </button>
   );
 }
