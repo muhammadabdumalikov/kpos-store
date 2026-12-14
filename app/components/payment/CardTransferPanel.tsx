@@ -5,7 +5,7 @@ import type React from "react";
 import { storeErrorMessage } from "@/lib/api-errors";
 import { copyText } from "@/lib/clipboard";
 import { fillTemplate, formatPrice, toAmount } from "@/lib/format";
-import { cardBrand, groupCardNumber } from "@/lib/payment";
+import { cardBrand, groupCardNumber, paidWithText } from "@/lib/payment";
 import { StoreApiError, type StoreOrderPayment } from "@/lib/store-api";
 import type { StoreContact } from "@/lib/store-contacts";
 import { haptic } from "@/lib/telegram";
@@ -22,7 +22,7 @@ import { Money, checkoutTitle, field, pillPrimary } from "../checkout/styles";
  */
 export type CardTransferTone = "page" | "card";
 
-const TONES: Record<
+export const TONES: Record<
   CardTransferTone,
   {
     gap: string;
@@ -98,9 +98,21 @@ export function paymentStatusText(
     };
   }
   if (payment.state === "confirmed") {
+    // Rahmat says how it was paid: "125 000 soʼm · Humo *4417".
+    const via = payment.mode === "rahmat" ? paidWithText(payment.paidWith) : "";
     return {
       title: t("payment.confirmedTitle"),
-      body: prepay < payable ? fillTemplate(t("payment.confirmedPart"), { amount }) : amount,
+      body: prepay < payable
+        ? fillTemplate(t("payment.confirmedPart"), { amount })
+        : via
+          ? `${amount} · ${via}`
+          : amount,
+    };
+  }
+  if (payment.mode === "rahmat" && payment.state === "refunded") {
+    return {
+      title: t("payment.refundedTitle"),
+      body: fillTemplate(t("payment.refundedBody"), { amount }),
     };
   }
   return null;
@@ -465,7 +477,7 @@ function CopyTile({
 }
 
 /** One way to reach the shop when only the shop can settle the payment. */
-function ContactLink({ contact }: { contact: StoreContact }) {
+export function ContactLink({ contact }: { contact: StoreContact }) {
   const { t } = useTranslations();
   const external = contact.key !== "phone";
   const name =

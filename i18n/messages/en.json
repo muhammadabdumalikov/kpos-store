@@ -164,7 +164,12 @@
     "STORE_ORDER_NOT_CANCELLABLE": "The order is already accepted, call the store to cancel",
     "STORE_PAYMENT_MODE_UNAVAILABLE": "This payment method is not available right now",
     "STORE_PAYMENT_NOT_AWAITING": "This order is not waiting for a payment",
-    "STORE_PAYMENT_CLAIM_LIMIT": "Call the store, they will check the payment"
+    "STORE_PAYMENT_CLAIM_LIMIT": "Call the store, they will check the payment",
+    "RAHMAT_NOT_CONNECTED": "Online payment is not working right now. Please call the shop.",
+    "RAHMAT_UNAVAILABLE": "The payment system is not answering. Nothing was charged; try again shortly.",
+    "RAHMAT_REJECTED": "The payment system refused: {reason}",
+    "RAHMAT_CODES_MISSING": "Online payment is not working right now. Please call the shop.",
+    "RAHMAT_PAY_LIMIT": "Too many payment attempts. Please call the shop."
   },
   "payment": {
     "title": "Payment",
@@ -202,7 +207,20 @@
     "confirmedPart": "Prepayment {amount}. The rest on receipt.",
     "noCards": "The store has no card listed. Contact the store.",
     "loadFailed": "Could not load the payment details",
-    "laterHint": "You can pay later too: the order is in My orders."
+    "laterHint": "You can pay later too: the order is in My orders.",
+    "online": "Pay online",
+    "onlineCaption": "Card, Payme, Click or Uzum",
+    "onlineAfterOrder": "The payment page opens after you order.",
+    "onlineTitle": "Pay online",
+    "onlineHint": "Pay by card, Payme, Click or Uzum. After paying you come back to this page.",
+    "onlineAmount": "Amount to pay",
+    "onlineAfterPay": "If you have paid, the status updates here in a few seconds.",
+    "pay": "Pay",
+    "opening": "Opening…",
+    "payFailed": "The payment page did not open, please try again",
+    "receipt": "Open receipt",
+    "refundedTitle": "Money refunded",
+    "refundedBody": "{amount} went back to your card."
   },
   "catalog": {
     "title": "Catalog",

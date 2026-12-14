@@ -161,7 +161,8 @@ export interface StoreFulfillment {
   pickupAddress: string | null;
 }
 
-export type PaymentMode = "on_receipt" | "card_transfer";
+/** Pay on hand-over, transfer to the shop's card, or pay online through Rahmat (RAHMAT-ONLAYN.md). */
+export type PaymentMode = "on_receipt" | "card_transfer" | "rahmat";
 
 /**
  * How the shop takes money for a storefront order (KARTA-TOLOV.md §4.2). The
@@ -174,6 +175,11 @@ export interface StorePaymentMethods {
   cardTransfer: boolean;
   /** The share asked up front by card transfer, 10..100. */
   prepayPercent: number;
+  /**
+   * "Onlayn toʼlash": the whole sum on Rahmat's payment page (card, Payme,
+   * Click, Uzum) right after the order is placed. Absent from older backends.
+   */
+  rahmat?: boolean;
 }
 
 export interface StoreInfo {
@@ -291,6 +297,8 @@ export interface CreateStoreOrderInput {
   lng?: number;
   /** Optional only when the shop has a single payment method enabled. */
   paymentMode?: PaymentMode;
+  /** Rahmat only: where its payment page sends the buyer back (this storefront). */
+  returnUrl?: string;
   /** Storefront locale; the shop's Telegram notifications follow it. */
   locale?: "uz" | "ru" | "en";
   /** Telegram mini-app launch payload; binds the order to that Telegram user. */
@@ -313,6 +321,9 @@ export interface StoreOrderResult {
   /** What a card-transfer order asks for now; the cards come with the order
    *  itself (`fetchStoreOrderStatus`), not with this result. */
   prepayAmount?: string | null;
+  /** Rahmat: the payment page to open now; null when it could not be opened
+   *  (the order stands, and "Toʼlash" tries again). */
+  payUrl?: string | null;
 }
 
 /**
@@ -320,7 +331,7 @@ export interface StoreOrderResult {
  * awaiting → claimed (the buyer said "Toʼladim") → confirmed | rejected (the
  * shop looked); after a rejection the buyer may claim again.
  */
-export type PrepayState = "awaiting" | "claimed" | "confirmed" | "rejected";
+export type PrepayState = "awaiting" | "claimed" | "confirmed" | "rejected" | "refunded";
 
 export interface StoreTransferCard {
   /** 16 digits, no spaces. */
@@ -337,6 +348,10 @@ export interface StoreOrderPayment {
   cards: StoreTransferCard[] | null;
   /** "Toʼladim" presses left; 0 once the order is closed. */
   claimsLeft: number;
+  /** Rahmat: the payment system and card it was paid with, once paid. */
+  paidWith?: { ps: string | null; cardPan: string | null } | null;
+  /** Rahmat's receipt (the fiscal one when the shop fiscalizes). */
+  receiptUrl?: string | null;
 }
 
 export type StoreOrderStatusCode =
@@ -489,6 +504,28 @@ export async function cancelStoreOrder(
     { method: "POST", headers }
   );
   if (!res.ok) throw await toStoreApiError(res, "Cancel failed");
+}
+
+/**
+ * Client-side: "Toʼlash" on a Rahmat order. The answer is the payment page to
+ * open (`url`), or null when nothing is left to pay (the money came in
+ * meanwhile), with the order as it stands. Fails with
+ * STORE_PAYMENT_NOT_AWAITING (closed or not a Rahmat order), RAHMAT_PAY_LIMIT,
+ * RAHMAT_UNAVAILABLE or RAHMAT_REJECTED.
+ */
+export async function payStoreOrder(
+  id: string,
+  returnUrl: string | null,
+  slug?: string | null
+): Promise<{ url: string | null; order: StoreOrderStatus | null }> {
+  const params = withStore(new URLSearchParams(), slug);
+  const res = await fetch(`${apiBase()}/store/orders/${id}/pay?${params.toString()}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(returnUrl ? { returnUrl } : {}),
+  });
+  if (!res.ok) throw await toStoreApiError(res, "Payment failed");
+  return res.json();
 }
 
 /**

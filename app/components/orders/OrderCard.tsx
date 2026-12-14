@@ -9,6 +9,7 @@ import type { StoreContact } from "@/lib/store-contacts";
 import { useTranslations } from "@/hooks/useTranslations";
 import { PhoneIcon, PinIcon, StoreIcon } from "../icons/DeliveryIcons";
 import { CardTransferPanel } from "../payment/CardTransferPanel";
+import { RahmatPanel } from "../payment/RahmatPanel";
 import { StatusStepper } from "./StatusStepper";
 import {
   cancelReasonKey,
@@ -23,7 +24,7 @@ import {
 
 /**
  * One order on the tracking page: header, stepper, the note for the current
- * stage, the card transfer when the order is paid that way, courier or pickup
+ * stage, the card transfer or the online payment when the order is paid that way, courier or pickup
  * details when they matter, items, totals and, while the shop has not picked
  * it up yet, the customer's own cancel.
  */
@@ -31,6 +32,7 @@ export function OrderCard({
   order,
   onCancel,
   onClaimPayment,
+  onPayOnline,
   contacts,
   defaultConfirming = false,
 }: {
@@ -39,6 +41,8 @@ export function OrderCard({
   onCancel?: (id: string) => Promise<void>;
   /** "Toʼladim" for a card-transfer order; throws a StoreApiError on failure. */
   onClaimPayment?: (id: string, note?: string) => Promise<void>;
+  /** "Toʼlash" for a Rahmat order: opens its payment page; throws a StoreApiError on failure. */
+  onPayOnline?: (id: string) => Promise<void>;
   /** The shop's contacts, for when only the shop can settle the payment. */
   contacts?: StoreContact[];
   /** Preview only: open the inline confirmation straight away. */
@@ -128,13 +132,23 @@ export function OrderCard({
       {/* Paying by card transfer: the shop's cards and "Toʼladim" while the
           money is due, then where the payment stands. */}
       {showPayment && order.payment && (
-        <CardTransferPanel
-          tone="card"
-          payment={order.payment}
-          payable={payable}
-          onClaim={onClaimPayment ? (note) => onClaimPayment(order.id, note) : undefined}
-          contacts={contacts}
-        />
+        order.payment.mode === "rahmat" ? (
+          <RahmatPanel
+            tone="card"
+            payment={order.payment}
+            payable={payable}
+            onPay={onPayOnline ? () => onPayOnline(order.id) : undefined}
+            contacts={contacts}
+          />
+        ) : (
+          <CardTransferPanel
+            tone="card"
+            payment={order.payment}
+            payable={payable}
+            onClaim={onClaimPayment ? (note) => onClaimPayment(order.id, note) : undefined}
+            contacts={contacts}
+          />
+        )
       )}
 
       {showCourier && order.courier && (

@@ -15,6 +15,7 @@ export const ON_RECEIPT_ONLY: StorePaymentMethods = {
   onReceipt: true,
   cardTransfer: false,
   prepayPercent: 100,
+  rahmat: false,
 };
 
 const MIN_PERCENT = 10;
@@ -28,28 +29,38 @@ function clampPercent(value: unknown): number {
   return Math.min(MAX_PERCENT, Math.max(MIN_PERCENT, n));
 }
 
-/** Coerce the wire shape defensively; a shop with neither method on is
+/** Coerce the wire shape defensively; a shop with no method on is
  *  impossible by contract (STORE_NO_PAYMENT_METHOD), so pay on receipt wins. */
 export function normalizePayment(info: StoreInfo): StorePaymentMethods {
   const raw = info.payment;
   if (!raw) return ON_RECEIPT_ONLY;
   const cardTransfer = raw.cardTransfer === true;
+  const rahmat = raw.rahmat === true;
   return {
-    onReceipt: raw.onReceipt !== false || !cardTransfer,
+    onReceipt: raw.onReceipt !== false || (!cardTransfer && !rahmat),
     cardTransfer,
     prepayPercent: clampPercent(raw.prepayPercent),
+    rahmat,
   };
 }
 
-/** The mode the order is placed with: the only one on, or the buyer's choice
- *  (pay on receipt until they choose, as the server assumes too). */
+/** The methods the shop offers, in the server's order of preference. */
+export function offeredModes(methods: StorePaymentMethods): PaymentMode[] {
+  const modes: PaymentMode[] = [];
+  if (methods.onReceipt) modes.push("on_receipt");
+  if (methods.cardTransfer) modes.push("card_transfer");
+  if (methods.rahmat) modes.push("rahmat");
+  return modes.length > 0 ? modes : ["on_receipt"];
+}
+
+/** The mode the order is placed with: the buyer's choice while the shop still
+ *  offers it, else the first one offered (as the server assumes too). */
 export function pickPaymentMode(
   methods: StorePaymentMethods,
   chosen: PaymentMode | null
 ): PaymentMode {
-  if (!methods.cardTransfer) return "on_receipt";
-  if (!methods.onReceipt) return "card_transfer";
-  return chosen ?? "on_receipt";
+  const modes = offeredModes(methods);
+  return chosen && modes.includes(chosen) ? chosen : modes[0];
 }
 
 /**
@@ -77,21 +88,70 @@ export function cardBrand(number: string): "Uzcard" | "Humo" | null {
 }
 
 /**
- * What the buyer should see about a card-transfer order's money:
+ * What the buyer should see about an order's money paid ahead:
  * - "transfer": the cards and "Toʼladim" (awaiting, or after "Pul kelmadi");
  * - "claimed": the shop is checking;
- * - "confirmed": the shop got the money (kept on a closed order too);
+ * - "online": a Rahmat order still to pay — "Toʼlash";
+ * - "confirmed": the money is in (kept on a closed order too);
+ * - "refunded": a Rahmat payment given back after a cancel;
  * - null: nothing to show (pay on receipt, an old order, or a closed order
  *   that was never paid).
  */
-export type PaymentStage = "transfer" | "claimed" | "confirmed";
+export type PaymentStage = "transfer" | "claimed" | "online" | "confirmed" | "refunded";
 
 export function paymentStage(
   order: Pick<StoreOrderStatus, "status" | "payment">
 ): PaymentStage | null {
   const payment = order.payment;
-  if (!payment || payment.mode !== "card_transfer" || !payment.state) return null;
+  if (!payment || !payment.state) return null;
+  if (payment.mode !== "card_transfer" && payment.mode !== "rahmat") return null;
   if (payment.state === "confirmed") return "confirmed";
+  if (payment.mode === "rahmat" && payment.state === "refunded") return "refunded";
   if (order.status === "Completed" || order.status === "Cancelled") return null;
+  if (payment.mode === "rahmat") return payment.state === "awaiting" ? "online" : null;
   return payment.state === "claimed" ? "claimed" : "transfer";
+}
+
+/** The stages where the buyer still has to pay. */
+export function paymentDue(stage: PaymentStage | null): boolean {
+  return stage === "transfer" || stage === "online";
+}
+
+// The same names as the admin's (pimpo-nextjs lib/rahmatApi.ts).
+const PAY_SYSTEMS: Record<string, string> = {
+  uzcard: "Uzcard",
+  humo: "Humo",
+  visa: "Visa",
+  mastercard: "Mastercard",
+  unionpay: "UnionPay",
+  payme: "Payme",
+  click: "Click",
+  uzum: "Uzum",
+  paynet: "Paynet",
+  anorbank: "Anorbank",
+  oson: "Oson",
+  alif: "Alif",
+  xazna: "Xazna",
+};
+
+/** How a Rahmat payment was made, for one line: "Humo *4417", "Payme". */
+export function paidWithText(
+  paidWith: { ps?: string | null; cardPan?: string | null } | null | undefined
+): string {
+  if (!paidWith) return "";
+  const name = paidWith.ps ? (PAY_SYSTEMS[paidWith.ps.toLowerCase()] ?? paidWith.ps) : "";
+  const last4 = paidWith.cardPan ? paidWith.cardPan.replace(/\D/g, "").slice(-4) : "";
+  return [name, last4.length === 4 ? `*${last4}` : ""].filter(Boolean).join(" ");
+}
+
+/** Rahmat's receipt link, and only a web one. */
+export function receiptLink(url: string | null | undefined): string | null {
+  return url && /^https?:\/\//i.test(url) ? url : null;
+}
+
+/** Where Rahmat's payment page sends the buyer back: this storefront's cart,
+ *  which opens on the order being paid (lib/order-store `KPOS_paying_order`). */
+export function rahmatReturnUrl(): string | null {
+  if (typeof window === "undefined") return null;
+  return `${window.location.origin}/cart`;
 }

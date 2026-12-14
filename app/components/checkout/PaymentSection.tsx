@@ -1,17 +1,19 @@
 "use client";
 
 import { fillTemplate, formatPrice } from "@/lib/format";
+import { offeredModes } from "@/lib/payment";
 import type { PaymentMode, StorePaymentMethods } from "@/lib/store-api";
 import { useTranslations } from "@/hooks/useTranslations";
 import { CardIcon, CheckLineIcon } from "../icons/ShopIcons";
 import { checkoutTitle, panel } from "./styles";
 
 /**
- * "How do you pay": on receipt, or by a transfer to the shop's card. Shown
- * only when the shop takes card transfers; with both methods on the buyer
- * chooses, with the card alone the method is stated instead of asked.
+ * "How do you pay": on receipt, by a transfer to the shop's card, or online
+ * through Rahmat (RAHMAT-ONLAYN.md). Shown only when the shop takes money
+ * ahead in some way; with two or more methods the buyer chooses, with one
+ * the method is stated instead of asked.
  *
- * The two choices are stacked, not side by side like pickup / delivery: the
+ * The choices are stacked, not side by side like pickup / delivery: the
  * card one has to say how much is due now ("Hozir 125 000 soʼm, qolgani
  * olganda"), and that line does not fit half a phone screen.
  */
@@ -31,54 +33,64 @@ export function PaymentSection({
   payable: number;
 }) {
   const { t } = useTranslations();
-  if (!methods.cardTransfer) return null;
+  if (!methods.cardTransfer && !methods.rahmat) return null;
 
-  const hasChoice = methods.onReceipt;
+  const modes = offeredModes(methods);
   const nowLine = fillTemplate(
     t(prepay < payable ? "payment.nowPart" : "payment.nowFull"),
     { amount: formatPrice(prepay, t("common.currency")) }
   );
+  const options: Record<PaymentMode, { label: string; caption: string }> = {
+    on_receipt: { label: t("payment.onReceipt"), caption: t("payment.onReceiptCaption") },
+    card_transfer: { label: t("payment.byCard"), caption: nowLine },
+    rahmat: { label: t("payment.online"), caption: t("payment.onlineCaption") },
+  };
+  const single = modes.length === 1 ? modes[0] : null;
 
   return (
     <section className="flex flex-col gap-3">
       <h2 className={checkoutTitle}>{t("payment.title")}</h2>
 
-      {hasChoice ? (
-        <div
-          role="radiogroup"
-          aria-label={t("payment.title")}
-          className="flex flex-col gap-1 rounded-3xl bg-gray-900/[0.05] p-1 dark:bg-white/[0.06]"
-        >
-          <PayOption
-            label={t("payment.onReceipt")}
-            caption={t("payment.onReceiptCaption")}
-            active={mode === "on_receipt"}
-            onSelect={() => onSelect("on_receipt")}
-          />
-          <PayOption
-            label={t("payment.byCard")}
-            caption={nowLine}
-            active={mode === "card_transfer"}
-            onSelect={() => onSelect("card_transfer")}
-          />
-        </div>
-      ) : (
+      {single ? (
         <div className={`flex items-center gap-3 p-3 ${panel}`}>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
             <CardIcon />
           </span>
           <div className="min-w-0">
             <p className="text-[16px] font-semibold text-gray-900 dark:text-white/90">
-              {t("payment.cardOnlyTitle")}
+              {single === "rahmat" ? t("payment.online") : t("payment.cardOnlyTitle")}
             </p>
-            <p className="text-sm font-medium text-gray-500 dark:text-gray-400">{nowLine}</p>
+            <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              {options[single].caption}
+            </p>
           </div>
+        </div>
+      ) : (
+        <div
+          role="radiogroup"
+          aria-label={t("payment.title")}
+          className="flex flex-col gap-1 rounded-3xl bg-gray-900/[0.05] p-1 dark:bg-white/[0.06]"
+        >
+          {modes.map((m) => (
+            <PayOption
+              key={m}
+              label={options[m].label}
+              caption={options[m].caption}
+              active={mode === m}
+              onSelect={() => onSelect(m)}
+            />
+          ))}
         </div>
       )}
 
       {mode === "card_transfer" && (
         <p className="px-1 text-[13px] font-medium text-gray-500 dark:text-gray-400">
           {t("payment.cardAfterOrder")}
+        </p>
+      )}
+      {mode === "rahmat" && (
+        <p className="px-1 text-[13px] font-medium text-gray-500 dark:text-gray-400">
+          {t("payment.onlineAfterOrder")}
         </p>
       )}
     </section>

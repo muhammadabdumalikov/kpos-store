@@ -164,7 +164,12 @@
     "STORE_ORDER_NOT_CANCELLABLE": "Buyurtma qabul qilingan, bekor qilish uchun doʼkonga qoʼngʼiroq qiling",
     "STORE_PAYMENT_MODE_UNAVAILABLE": "Bu toʼlov usuli hozir mavjud emas",
     "STORE_PAYMENT_NOT_AWAITING": "Bu buyurtma toʼlov kutmayapti",
-    "STORE_PAYMENT_CLAIM_LIMIT": "Doʼkonga qoʼngʼiroq qiling, toʼlovni ular tekshiradi"
+    "STORE_PAYMENT_CLAIM_LIMIT": "Doʼkonga qoʼngʼiroq qiling, toʼlovni ular tekshiradi",
+    "RAHMAT_NOT_CONNECTED": "Onlayn toʼlov hozir ishlamayapti. Doʼkonga qoʼngʼiroq qiling.",
+    "RAHMAT_UNAVAILABLE": "Toʼlov tizimi hozir javob bermayapti. Pul yechilmadi, birozdan keyin qayta urinib koʼring.",
+    "RAHMAT_REJECTED": "Toʼlov tizimi rad etdi: {reason}",
+    "RAHMAT_CODES_MISSING": "Onlayn toʼlov hozir ishlamayapti. Doʼkonga qoʼngʼiroq qiling.",
+    "RAHMAT_PAY_LIMIT": "Toʼlashga juda koʼp urinildi. Doʼkonga qoʼngʼiroq qiling."
   },
   "payment": {
     "title": "Toʼlov",
@@ -202,7 +207,20 @@
     "confirmedPart": "Oldindan toʼlov {amount}. Qolgani olganda.",
     "noCards": "Doʼkon kartasi koʼrsatilmagan. Doʼkon bilan bogʼlaning.",
     "loadFailed": "Toʼlov maʼlumoti yuklanmadi",
-    "laterHint": "Keyinroq ham toʼlash mumkin: buyurtma «Buyurtmalarim» boʼlimida turadi."
+    "laterHint": "Keyinroq ham toʼlash mumkin: buyurtma «Buyurtmalarim» boʼlimida turadi.",
+    "online": "Onlayn toʼlayman",
+    "onlineCaption": "Karta, Payme, Click yoki Uzum",
+    "onlineAfterOrder": "Buyurtma bergach toʼlov sahifasi ochiladi.",
+    "onlineTitle": "Onlayn toʼlang",
+    "onlineHint": "Karta, Payme, Click yoki Uzum bilan toʼlang. Toʼlovdan keyin shu sahifaga qaytasiz.",
+    "onlineAmount": "Toʼlov summasi",
+    "onlineAfterPay": "Toʼlagan boʼlsangiz, holat bir necha soniyada shu yerda yangilanadi.",
+    "pay": "Toʼlash",
+    "opening": "Ochilmoqda…",
+    "payFailed": "Toʼlov sahifasi ochilmadi, qayta urinib koʼring",
+    "receipt": "Chekni ochish",
+    "refundedTitle": "Pul qaytarildi",
+    "refundedBody": "{amount} kartangizga qaytarildi."
   },
   "catalog": {
     "title": "Katalog",

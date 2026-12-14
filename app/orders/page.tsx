@@ -9,7 +9,8 @@ import { themedTitle } from "../components/themes/classes";
 import { MobileHeader } from "../components/MobileHeader";
 import { MobileNav } from "../components/MobileNav";
 import { OrderCard } from "../components/orders/OrderCard";
-import { getSavedOrderIds } from "../../lib/order-store";
+import { getSavedOrderIds, setPayingOrderId } from "../../lib/order-store";
+import { rahmatReturnUrl } from "../../lib/payment";
 import { storeContacts } from "../../lib/store-contacts";
 import { getStoreSlugClient } from "../../lib/store-slug";
 import { useStoreInfo } from "../../lib/use-store-info";
@@ -18,6 +19,7 @@ import {
   cancelStoreOrder,
   claimStorePayment,
   fetchMyTelegramOrders,
+  payStoreOrder,
   fetchStoreOrderStatus,
   StoreApiError,
   type StoreOrderStatus,
@@ -127,6 +129,29 @@ export default function OrdersPage() {
     [initData, load]
   );
 
+  // "Toʼlash" on a Rahmat order: off to its payment page, which brings the
+  // buyer back to the cart, open on this order. No page = paid meanwhile.
+  const payOnline = useCallback(
+    async (id: string) => {
+      try {
+        const { url, order } = await payStoreOrder(id, rahmatReturnUrl(), getStoreSlugClient());
+        if (url) {
+          setPayingOrderId(id);
+          window.location.assign(url);
+          return;
+        }
+        if (order) setOrders((prev) => prev.map((o) => (o.id === id ? order : o)));
+        void load(true);
+      } catch (err) {
+        if (err instanceof StoreApiError && err.code === "STORE_PAYMENT_NOT_AWAITING") {
+          void load(true);
+        }
+        throw err;
+      }
+    },
+    [load]
+  );
+
   return (
     <AuthDrawerProvider>
       {/* Stage 3 restyles this page; until then it keeps the old grey ground
@@ -203,6 +228,7 @@ export default function OrdersPage() {
               order={order}
               onCancel={cancelOrder}
               onClaimPayment={claimPayment}
+              onPayOnline={payOnline}
               contacts={contacts}
             />
           ))

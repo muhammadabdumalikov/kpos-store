@@ -15,6 +15,7 @@ import { PaymentSection } from "../components/checkout/PaymentSection";
 import { useCheckoutFulfillment } from "../components/checkout/useCheckoutFulfillment";
 import { Money, checkoutTitle, field, panel, pillPrimary } from "../components/checkout/styles";
 import { CardTransferPanel, paymentStatusText } from "../components/payment/CardTransferPanel";
+import { RahmatPanel } from "../components/payment/RahmatPanel";
 import { themedTitle } from "../components/themes/classes";
 import { StatePanel, pillSecondary } from "../components/StatePanel";
 import { ClockIcon } from "../components/icons/DeliveryIcons";
@@ -27,9 +28,12 @@ import { LEGACY_PICKUP_ONLY, normalizeFulfillment } from "../../lib/fulfillment"
 import {
   ON_RECEIPT_ONLY,
   normalizePayment,
+  paymentDue,
   paymentStage,
   pickPaymentMode,
   prepayAmountFor,
+  rahmatReturnUrl,
+  receiptLink,
 } from "../../lib/payment";
 import { choicesText, cleanChoices, optionGroups, type OptionChoice } from "../../lib/product-options";
 import {
@@ -38,6 +42,7 @@ import {
   fetchStoreOrderStatus,
   fetchStoreProduct,
   createStoreOrder,
+  payStoreOrder,
   StoreApiError,
   type PaymentMode,
   type StoreFulfillment,
@@ -247,23 +252,32 @@ export default function CartPage() {
       setPayOrderId(null);
       setPayOrder(null);
     };
+    // A Rahmat payment lands seconds after the buyer comes back from its
+    // page: look every 5 s for the first two minutes, then as for a transfer.
+    const started = Date.now();
+    let online = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     const refresh = () => {
       const seq = ++paySeq.current;
       fetchStoreOrderStatus(payOrderId, getStoreSlugClient())
         .then((order) => {
           if (stale || seq !== paySeq.current) return;
           const stage = order ? paymentStage(order) : null;
-          // Nothing left to say: the shop closed the order, or it was never a
-          // card transfer.
+          online = stage === "online";
+          // Nothing left to say: the shop closed the order, or it was never
+          // paid ahead.
           if (!order || !stage) return drop();
-          if (stage === "transfer") {
+          if (paymentDue(stage)) {
             // Due (again, after a "Pul kelmadi"): survive a reload.
             setPayingOrderId(payOrderId);
           } else {
             setPayingOrderId(null);
             // An order found after a reload is shown only while money is due;
-            // its later news lives on the orders page.
-            if (!payShown.current) return drop();
+            // its later news lives on the orders page. Except Rahmat: the
+            // reload is the buyer coming back from its payment page, and the
+            // outcome is what they came back for (shown once: the order is
+            // no longer the one being paid).
+            if (!payShown.current && order.payment?.mode !== "rahmat") return drop();
           }
           payShown.current = true;
           setPayLoadFailed(false);
@@ -273,18 +287,46 @@ export default function CartPage() {
           if (!stale && seq === paySeq.current) setPayLoadFailed(true);
         });
     };
-    refresh();
-    const timer = setInterval(refresh, 30_000);
+    const tick = () => {
+      refresh();
+      const fast = online && Date.now() - started < 120_000;
+      timer = setTimeout(tick, fast ? 5_000 : 30_000);
+    };
+    tick();
     const onVisible = () => {
       if (document.visibilityState === "visible") refresh();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       stale = true;
-      clearInterval(timer);
+      if (timer) clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [payOrderId, payAttempt]);
+
+  // "Toʼlash" on a Rahmat order: off to its payment page, which brings the
+  // buyer back to this cart (the order stays as the one being paid). No page
+  // means the money came in meanwhile: show that instead.
+  const payOnline = useCallback(async () => {
+    if (!payOrderId) return;
+    try {
+      const { url, order } = await payStoreOrder(payOrderId, rahmatReturnUrl(), getStoreSlugClient());
+      if (url) {
+        setPayingOrderId(payOrderId);
+        window.location.assign(url);
+        return;
+      }
+      paySeq.current += 1;
+      if (order) setPayOrder(order);
+      else setPayAttempt((n) => n + 1);
+    } catch (err) {
+      // The order may have been paid or closed meanwhile: pull the real state.
+      if (err instanceof StoreApiError && err.code === "STORE_PAYMENT_NOT_AWAITING") {
+        setPayAttempt((n) => n + 1);
+      }
+      throw err;
+    }
+  }, [payOrderId]);
 
   const claimPayment = useCallback(
     async (claimNote?: string) => {
@@ -438,7 +480,9 @@ export default function CartPage() {
   const prepay =
     payMode === "card_transfer"
       ? prepayAmountFor(checkout.payable, payMethods.prepayPercent)
-      : null;
+      : payMode === "rahmat"
+        ? checkout.payable
+        : null;
 
   const toggleAll = useCallback(() => {
     const next = !allSelected;
@@ -509,9 +553,11 @@ export default function CartPage() {
           customerName: customerName.trim() || undefined,
           note: note.trim() || undefined,
           ...checkout.payload(),
-          // Only to a shop that takes card transfers: an older backend, and a
-          // shop without them, get the request they always got.
-          ...(payMethods.cardTransfer ? { paymentMode: payMode } : {}),
+          // Only to a shop that takes money ahead: an older backend, and a
+          // shop without it, get the request they always got.
+          ...(payMethods.cardTransfer || payMethods.rahmat ? { paymentMode: payMode } : {}),
+          // Rahmat's page sends the buyer back to this cart.
+          ...(payMode === "rahmat" ? { returnUrl: rahmatReturnUrl() ?? undefined } : {}),
           // The shop's Telegram messages to this customer follow this language.
           locale,
           // Verified server-side; when it checks out the order is bound to this
@@ -532,7 +578,18 @@ export default function CartPage() {
         return remaining;
       });
       setPlacedOrder(result);
-      if (result.paymentMode === "card_transfer") {
+      if (result.paymentMode === "rahmat") {
+        // Straight to Rahmat's payment page; the cart opens on this order
+        // when the buyer comes back. Without a page (Rahmat did not answer)
+        // the order stands and its "Toʼlash" tries again.
+        payShown.current = true;
+        setPayingOrderId(result.id);
+        setPayOrder(null);
+        setPayLoadFailed(false);
+        setPayOrderId(result.id);
+        scrollPageTo(0);
+        if (result.payUrl) window.location.assign(result.payUrl);
+      } else if (result.paymentMode === "card_transfer") {
         // Straight to the shop's cards; they come with the order itself.
         payShown.current = true;
         setPayingOrderId(result.id);
@@ -586,12 +643,12 @@ export default function CartPage() {
 
   const payStage = payOrder ? paymentStage(payOrder) : null;
   const payStatus =
-    payOrder?.payment && payStage && payStage !== "transfer"
+    payOrder?.payment && payStage && !paymentDue(payStage)
       ? paymentStatusText(payOrder.payment, toAmount(payOrder.payable), t)
       : null;
-  // With nothing else on the page "Toʼladim" rides above the tab bar; next
-  // to a basket that still has lines, the order bar keeps that place.
-  const pinPay = payStage === "transfer" && !hasItems;
+  // With nothing else on the page "Toʼladim" / "Toʼlash" rides above the tab
+  // bar; next to a basket that still has lines, the order bar keeps that place.
+  const pinPay = paymentDue(payStage) && !hasItems;
   const afterOrderLinks = (
     <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
       <Link href="/orders" className={pillPrimary}>
@@ -625,17 +682,29 @@ export default function CartPage() {
         </div>
 
         {payOrderId ? (
-          payOrder?.payment && payStage === "transfer" ? (
+          payOrder?.payment && paymentDue(payStage) ? (
             <section className="mt-4 lg:mt-6 lg:max-w-[520px]">
-              <CardTransferPanel
-                tone="page"
-                payment={payOrder.payment}
-                payable={toAmount(payOrder.payable)}
-                onClaim={claimPayment}
-                contacts={contacts}
-                orderRef={payOrder.id.slice(0, 8).toUpperCase()}
-                pinAction={pinPay}
-              />
+              {payStage === "online" ? (
+                <RahmatPanel
+                  tone="page"
+                  payment={payOrder.payment}
+                  payable={toAmount(payOrder.payable)}
+                  onPay={payOnline}
+                  contacts={contacts}
+                  orderRef={payOrder.id.slice(0, 8).toUpperCase()}
+                  pinAction={pinPay}
+                />
+              ) : (
+                <CardTransferPanel
+                  tone="page"
+                  payment={payOrder.payment}
+                  payable={toAmount(payOrder.payable)}
+                  onClaim={claimPayment}
+                  contacts={contacts}
+                  orderRef={payOrder.id.slice(0, 8).toUpperCase()}
+                  pinAction={pinPay}
+                />
+              )}
               <div className="mt-5 flex flex-col items-start gap-2.5">
                 <p className="text-[13px] font-medium leading-[18px] text-gray-500 dark:text-gray-400">
                   {t("payment.laterHint")}
@@ -663,6 +732,16 @@ export default function CartPage() {
               body={
                 <>
                   {payStatus.body}
+                  {payOrder.payment?.mode === "rahmat" && payStage === "confirmed" && receiptLink(payOrder.payment.receiptUrl) && (
+                    <a
+                      href={receiptLink(payOrder.payment.receiptUrl) ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 block font-semibold text-gray-900 underline decoration-gray-900/30 underline-offset-2 dark:text-white dark:decoration-white/30"
+                    >
+                      {t("payment.receipt")}
+                    </a>
+                  )}
                   <span className="mt-3 block text-gray-600 dark:text-gray-300">
                     {t("cart.orderNumber")}:{" "}
                     <span className="font-bold text-gray-900 dark:text-white">
