@@ -148,7 +148,8 @@ export function DesktopHeader({ store }: { store?: StoreInfo | null }) {
           <Link
             href="/"
             title={info.name}
-            className="mr-2 flex min-w-0 max-w-[300px] shrink items-center gap-2.5 rounded-lg text-[22px] font-extrabold tracking-[-0.02em] text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:text-white"
+            // `desk-name`: a trade theme may set the name in its own face (Atelye).
+            className="desk-name mr-2 flex min-w-0 max-w-[300px] shrink items-center gap-2.5 rounded-lg text-[22px] font-extrabold tracking-[-0.02em] text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:text-white"
           >
             {info.logo && !isLogoOnly(info) && (
               // eslint-disable-next-line @next/next/no-img-element

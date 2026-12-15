@@ -1,5 +1,6 @@
 import type { SohaKey } from "@/lib/soha-looks";
 import type { SohaParts } from "../parts";
+import { atelye } from "./atelye";
 import { bozor } from "./bozor";
 import { butik } from "./butik";
 import { daftar } from "./daftar";
@@ -31,4 +32,5 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   garaj,
   daftar,
   butik,
+  atelye,
 };

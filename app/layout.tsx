@@ -21,6 +21,7 @@ import { cleanTrackingIds, NO_TRACKING, type TrackingIds } from "../lib/tracking
 import {
   comfortaa,
   cormorant,
+  ebGaramond,
   exo2,
   geologica,
   gilroy,
@@ -162,6 +163,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   garaj: exo2.variable,
   daftar: `${shantell.variable} ${golos.variable}`,
   butik: manrope.variable,
+  atelye: `${ebGaramond.variable} ${manrope.variable}`,
 };
 
 export default async function RootLayout({

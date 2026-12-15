@@ -774,8 +774,11 @@ function ProductGallery({ images, name, soldOut, side = false }: { images: strin
           }}
           className="no-scrollbar absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/60"
         >
+          {/* `product-slide`: a theme may paint the tile on the slide itself
+              (Atelye). Inside the scroller the photo's multiply does not reach
+              the tile behind it, so a white packshot stays white there. */}
           {shown.map((src, i) => (
-            <div key={src} className="relative h-full w-full shrink-0 snap-center">
+            <div key={src} className="product-slide relative h-full w-full shrink-0 snap-center">
               {/* Plain <img>: shop photos come from whatever host the shop's
                   storage uses, and next/image throws on hosts missing from
                   config. */}

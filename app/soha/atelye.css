@@ -1,0 +1,232 @@
+/* Atelye: clothes, after the tailoring houses' own shops (Zegna's Su Misura,
+   and the menswear concepts of the owner's 2026-12-15 research: VELMONT,
+   Vörd, NORVEN, HALDOR). Warm cream paper, espresso for the bar, the cover
+   and the closing block, packshots on stone tiles. EB Garamond in its own
+   case for the cover line and the titles; Manrope for the rest, its small
+   spaced caps for labels and buttons. Square corners; no gold, no
+   ornaments: the photographs bring the colour.
+   Parts: app/components/soha/looks/atelye.tsx. */
+:root[data-theme="atelye"] {
+  --font-outfit: 'kpos-apos', var(--font-manrope), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
+  --font-head: 'kpos-apos', var(--font-ebgaramond), Georgia, 'Times New Roman', serif;
+  --color-black: #211913;
+  --color-white: #f4efe7;
+  --color-gray-25: #faf7f2;
+  --color-gray-50: #f7f3ec;
+  --color-gray-100: #efe9df;
+  --color-gray-200: #e2d9cc;
+  --color-gray-300: #cfc4b4;
+  --color-gray-400: #a89a89;
+  --color-gray-500: #66594b; /* 5.3:1 on panel */
+  --color-gray-600: #54483c;
+  --color-gray-700: #3f352c;
+  --color-gray-800: #2c231c;
+  --color-gray-900: #211913;
+  --color-gray-950: #150f0b;
+  --color-page: #f4efe7;
+  --color-card: #faf7f2;
+  --color-panel: #e9e2d6;
+  --color-line: #e2d9cc;
+  --color-ink: #211913;
+  --color-muted: #66594b;
+  --color-band: #211913;
+  --color-on-band: #efe6d8;
+  --color-spot: #7d5f3a;
+  --color-on-spot: #faf7f2;
+  --r-card: 0px;
+  --r-tile: 0px;
+  --r-ctl: 0px;
+  --r-soft: 0px;
+  --color-primary: #211913;
+  --color-primary-hover: #3f352c;
+  --color-on-primary: #f4efe7;
+  /* Sale and error in the cards' brick red, not the bright one: the page's
+     cream and it are 6.0:1 either way round. */
+  --color-error-600: #9a3b2a;
+}
+
+/* A brown scale for a shop that chose no accent of its own (SOHA_LOOKS
+   `accent: null`): links, rings and marks of the shared chrome. :where()
+   leaves it no weight, so a chosen accent (`:root{}` in <head>) wins, while
+   this, outside any layer, still wins over the KPOS blue of @theme. White
+   on 500 keeps 6.3:1. */
+:where(:root[data-theme="atelye"]) {
+  --color-brand-25: #fbf8f4;
+  --color-brand-50: #f6efe6;
+  --color-brand-100: #ecdfcd;
+  --color-brand-200: #dcc6a8;
+  --color-brand-300: #c6a67d;
+  --color-brand-400: #a5835a;
+  --color-brand-500: #7a5a3a;
+  --color-brand-600: #654a2f;
+  --color-brand-700: #523c27;
+  --color-brand-800: #41301f;
+  --color-brand-900: #332519;
+  --color-brand-950: #1f160e;
+}
+
+/* The phone's bar on every page: espresso, the shop's name in the middle in
+   cream spaced capitals of the serif, search and language in cream. */
+:root[data-theme="atelye"] .soha-bar {
+  border-color: transparent;
+  background: var(--color-band);
+  color: var(--color-on-band);
+}
+/* Only the bar's own controls: the language menu that drops from it stays on paper. */
+:root[data-theme="atelye"] .soha-bar :is(.soha-wordmark, .soha-bar-search, .dropdown-toggle),
+:root[data-theme="atelye"] .soha-bar > button {
+  color: var(--color-on-band);
+}
+:root[data-theme="atelye"] .soha-wordmark {
+  font-family: var(--font-head);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+/* The spacing after the last letter would push the name off centre. */
+:root[data-theme="atelye"] .soha-wordmark > span {
+  margin-right: -0.24em;
+}
+/* The search field when it opens in the bar. */
+:root[data-theme="atelye"] .soha-bar input[type="search"] {
+  border-color: rgb(239 230 216 / 0.28);
+  background: rgb(239 230 216 / 0.08);
+  color: var(--color-on-band);
+}
+:root[data-theme="atelye"] .soha-bar input[type="search"]::placeholder {
+  color: rgb(239 230 216 / 0.6);
+}
+/* The wide screen's header names the shop the same way. */
+:root[data-theme="atelye"] .desk-name {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* The cover's shade: from the foot, where the line and the button stand. */
+:root[data-theme="atelye"] .atelye-scrim {
+  background: linear-gradient(to top, rgb(21 15 11 / 0.78) 0%, rgb(21 15 11 / 0.42) 34%, rgb(21 15 11 / 0) 62%);
+}
+
+/* Labels and buttons: small spaced capitals. */
+:root[data-theme="atelye"] .atelye-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+:root[data-theme="atelye"] .atelye-label-sm {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+/* The "+" on a photo: a 32px cream square with an espresso plus inside the
+   44px button, 6px from the photo's corner. */
+:root[data-theme="atelye"] .add-corner {
+  margin: 0 -6px -6px 0;
+  padding: 6px;
+  border-radius: 0;
+  background: var(--color-card) content-box;
+  color: var(--color-ink);
+  box-shadow: none;
+}
+:root[data-theme="atelye"] .add-corner:hover {
+  background-color: #ffffff;
+}
+
+/* The product page's choices (sizes, colours): bordered boxes, the chosen
+   one filled espresso, as on a tailor's size row. */
+:root[data-theme="atelye"] [role="group"] > div > button[aria-pressed] {
+  min-width: 52px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-gray-300);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+:root[data-theme="atelye"] [role="group"] > div > button[aria-pressed]:hover {
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+:root[data-theme="atelye"] [role="group"] > div > button[aria-pressed="true"] {
+  background: var(--color-ink);
+  box-shadow: none;
+  color: var(--color-page);
+}
+
+/* Page titles (a product's name, "Savat") in the serif's regular weight. */
+:root[data-theme="atelye"] h1 {
+  font-weight: 500;
+}
+
+/* "Do'kon haqida": the espresso block from edge to edge that closes the
+   page, the title in the serif, cream text and rules of a lighter brown. */
+:root[data-theme="atelye"] .soha-about {
+  margin: 64px -16px 0;
+  border: 0;
+  background: var(--color-band);
+  padding: 36px 16px 32px;
+}
+:root[data-theme="atelye"] .soha-about-title {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+:root[data-theme="atelye"] .soha-about :is(.soha-about-title, .text-ink) {
+  color: var(--color-on-band);
+}
+:root[data-theme="atelye"] .soha-about .text-muted {
+  color: #b9ab98;
+}
+:root[data-theme="atelye"] .soha-about-row {
+  border-color: #3f352c;
+}
+:root[data-theme="atelye"] .soha-about-link {
+  border-color: rgb(239 230 216 / 0.45);
+  background: transparent;
+  color: var(--color-on-band);
+}
+:root[data-theme="atelye"] .soha-about-link:hover {
+  border-color: var(--color-on-band);
+}
+
+/* The catalogue's grid as on the home page. */
+:root[data-theme="atelye"] .soha-grid {
+  column-gap: 10px;
+  row-gap: 28px;
+}
+
+@media (min-width: 1024px) {
+  :root[data-theme="atelye"] .atelye-scrim {
+    background: linear-gradient(to right, rgb(21 15 11 / 0.72) 0%, rgb(21 15 11 / 0.36) 38%, rgb(21 15 11 / 0) 64%);
+  }
+  :root[data-theme="atelye"] .soha-grid {
+    column-gap: 20px;
+    row-gap: 40px;
+  }
+  /* The espresso is spread to the window's edges with a shadow, so the page gets no scrollbar. */
+  :root[data-theme="atelye"] .soha-about {
+    margin: 96px 0 0;
+    padding: 56px 0 48px;
+    box-shadow: 0 0 0 100vmax var(--color-band);
+    clip-path: inset(0 -100vmax);
+  }
+  :root[data-theme="atelye"] .soha-about-title {
+    font-size: 40px;
+  }
+}
+
+/* The product photo on the cards' stone tile. Painted on the slide itself: inside
+   the gallery's scroller the photo's multiply does not reach the tile behind it. */
+:root[data-theme="atelye"] .product-slide {
+  background: var(--color-panel);
+}
+
+/* The cart's thumbnail on the same tile. */
+:root[data-theme="atelye"] .cart-thumb {
+  background: var(--color-panel);
+}
+:root[data-theme="atelye"] .cart-thumb img {
+  mix-blend-mode: multiply;
+}

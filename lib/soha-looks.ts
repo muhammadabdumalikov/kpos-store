@@ -1,6 +1,6 @@
 // Trade themes ("soha mavzulari"): one ready-made look per kind of shop the
-// landing page lists (food, building goods, flowers, books …), and Butik, a
-// clothes theme built the same way (the dashboard lists it with the
+// landing page lists (food, building goods, flowers, books …), and Butik and
+// Atelye, clothes themes built the same way (the dashboard lists them with the
 // hand-drawn clothes trio).
 //
 // Each is drawn after the real shops of its trade and has a structure of its
@@ -20,7 +20,7 @@
 // Rules every theme keeps (the owner's, 2026-11): only what the shop really
 // has (no ratings, brands, instalments); no button that repeats the tab bar's
 // "Katalog"; no invented copy, only the shop's own words and plain labels; the
-// cover carries text in Marafon and Uy alone.
+// cover carries text in Marafon, Uy and Atelye alone.
 //
 // Never rename a key: shops point at it. The backend keeps the same list
 // (pimpo-backend src/common/store-theme.ts), the dashboard too
@@ -43,6 +43,7 @@ export const SOHA_KEYS = [
   "garaj",
   "daftar",
   "butik",
+  "atelye",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -54,7 +55,10 @@ export type SohaLook = {
   scheme: "light" | "dark";
   /** The page colour, for the browser and Telegram chrome around the page. */
   page: string;
-  /** The accent a shop gets when its owner chose none; null keeps KPOS blue. */
+  /**
+   * The accent a shop gets when its owner chose none; null keeps KPOS blue,
+   * unless the theme's CSS file brings a scale of its own (Atelye's brown).
+   */
   accent: StoreAccent | null;
   /**
    * Corners of the shared chrome (search, buttons, sheets): "round" leaves the
@@ -112,4 +116,6 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   daftar: { scheme: "light", page: "#ffffff", accent: "blue", corner: "soft", bar: "field", phoneCols: 2, cols: 5 },
   // Kiyim: a shop app. The name centred, big category photos first, grey packshot tiles, black buttons.
   butik: { scheme: "light", page: "#ffffff", accent: "graphite", corner: "soft", bar: "field", phoneCols: 2, cols: 4, gallery: "side" },
+  // Kiyim: a tailor's atelier. Cream paper, an espresso cover and bar, packshots on stone tiles, square corners.
+  atelye: { scheme: "light", page: "#f4efe7", accent: null, corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
 };

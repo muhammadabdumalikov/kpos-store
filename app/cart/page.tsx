@@ -907,7 +907,8 @@ export default function CartPage() {
                       </div>
                       <Link
                         href={`/products/${item.id}`}
-                        className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-2xl bg-gray-900/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 dark:bg-white/[0.06]"
+                        // `cart-thumb`: a theme may set the photo on its own tile (Atelye).
+                        className="cart-thumb relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-2xl bg-gray-900/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 dark:bg-white/[0.06]"
                         aria-label={item.name}
                       >
                         {item.image ? (
@@ -950,8 +951,9 @@ export default function CartPage() {
                           </button>
                         </div>
                         {/* Theme fonts run wider than Gilroy: when the sum and the
-                            stepper don't fit side by side, the stepper drops below. */}
-                        <div className="mt-2 flex items-center justify-between gap-3 jurnal:flex-wrap jurnal:gap-y-2 afisha:flex-wrap afisha:gap-y-2 tungi:flex-wrap tungi:gap-y-2">
+                            stepper don't fit side by side, the stepper drops below.
+                            Trade themes too (Atelye's Manrope pushed it off the edge). */}
+                        <div className="mt-2 flex items-center justify-between gap-3 jurnal:flex-wrap jurnal:gap-y-2 afisha:flex-wrap afisha:gap-y-2 tungi:flex-wrap tungi:gap-y-2 soha:flex-wrap soha:gap-y-2">
                           <Money
                             value={item.price * item.qty}
                             currency={currency}

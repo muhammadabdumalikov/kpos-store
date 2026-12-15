@@ -1,6 +1,7 @@
 import {
   Comfortaa,
   Cormorant_Garamond,
+  EB_Garamond,
   Exo_2,
   Geologica,
   Golos_Text,
@@ -264,10 +265,18 @@ export const shantell = Shantell_Sans({
   variable: '--font-shantell',
 });
 
-/** Butik: a plain modern grotesque for names, titles and prices. */
+/** Butik: a plain modern grotesque for names, titles and prices; Atelye's body. */
 export const manrope = Manrope({
   subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
   display: 'swap',
   preload: false,
   variable: '--font-manrope',
+});
+
+/** Atelye: a tailoring house's serif for the cover line and the titles. Its body is Manrope. */
+export const ebGaramond = EB_Garamond({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-ebgaramond',
 });

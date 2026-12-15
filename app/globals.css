@@ -17,6 +17,7 @@
 @import "./soha/garaj.css";
 @import "./soha/daftar.css";
 @import "./soha/butik.css";
+@import "./soha/atelye.css";
 
 @custom-variant dark (&:is(.dark *));
 
