@@ -1,7 +1,7 @@
 // Trade themes ("soha mavzulari"): one ready-made look per kind of shop the
-// landing page lists (food, building goods, flowers, books …), and Butik and
-// Atelye, clothes themes built the same way (the dashboard lists them with the
-// hand-drawn clothes trio).
+// landing page lists (food, building goods, flowers, books …), and Butik,
+// Atelye and Nafis, clothes themes built the same way (the dashboard lists
+// them with the hand-drawn clothes trio).
 //
 // Each is drawn after the real shops of its trade and has a structure of its
 // own, not a recolouring of one skeleton:
@@ -20,7 +20,7 @@
 // Rules every theme keeps (the owner's, 2026-11): only what the shop really
 // has (no ratings, brands, instalments); no button that repeats the tab bar's
 // "Katalog"; no invented copy, only the shop's own words and plain labels; the
-// cover carries text in Marafon, Uy and Atelye alone.
+// cover carries text in Marafon, Uy, Atelye and Nafis alone.
 //
 // Never rename a key: shops point at it. The backend keeps the same list
 // (pimpo-backend src/common/store-theme.ts), the dashboard too
@@ -44,6 +44,7 @@ export const SOHA_KEYS = [
   "daftar",
   "butik",
   "atelye",
+  "nafis",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -57,7 +58,8 @@ export type SohaLook = {
   page: string;
   /**
    * The accent a shop gets when its owner chose none; null keeps KPOS blue,
-   * unless the theme's CSS file brings a scale of its own (Atelye's brown).
+   * unless the theme's CSS file brings a scale of its own (Atelye's brown,
+   * Nafis's gold).
    */
   accent: StoreAccent | null;
   /**
@@ -118,4 +120,6 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   butik: { scheme: "light", page: "#ffffff", accent: "graphite", corner: "soft", bar: "field", phoneCols: 2, cols: 4, gallery: "side" },
   // Kiyim: a tailor's atelier. Cream paper, an espresso cover and bar, packshots on stone tiles, square corners.
   atelye: { scheme: "light", page: "#f4efe7", accent: null, corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
+  // Kiyim: an evening menswear house, after the owner's own picture (2026-12-15). Espresso night, gold serif caps, a full photo.
+  nafis: { scheme: "dark", page: "#17100a", accent: null, corner: "soft", bar: "wordmark", phoneCols: 2, cols: 4 },
 };

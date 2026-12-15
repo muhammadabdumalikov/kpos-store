@@ -9,6 +9,7 @@ import { guldasta } from "./guldasta";
 import { kitob } from "./kitob";
 import { marafon } from "./marafon";
 import { mayin } from "./mayin";
+import { nafis } from "./nafis";
 import { oynoqi } from "./oynoqi";
 import { rozgor } from "./rozgor";
 import { texno } from "./texno";
@@ -33,4 +34,5 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   daftar,
   butik,
   atelye,
+  nafis,
 };

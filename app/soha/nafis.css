@@ -1,0 +1,285 @@
+/* Nafis: clothes, an evening menswear house, drawn after the owner's own
+   picture (FORENZO, 2026-12-15) at the owner's word: "1:1". An espresso
+   night, the shop's name in gold serif capitals, a full photo with the
+   shop's line in large cream capitals and an outlined gold button, section
+   titles between gold hairlines, photo cards with round corners. Cormorant
+   Garamond for the names and titles, Manrope for the rest. Dark scheme: the
+   shared chrome's `dark:` styles carry the other pages, these tokens turn
+   their night brown and their accent gold.
+   Parts: app/components/soha/looks/nafis.tsx. */
+:root[data-theme="nafis"] {
+  --font-outfit: 'kpos-apos', var(--font-manrope), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
+  --font-head: 'kpos-apos', var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --color-black: #0e0906;
+  /* `dark:text-white` is the cream of the picture, not paper white. */
+  --color-white: #efe3d0;
+  --color-gray-25: #fbf8f3;
+  --color-gray-50: #f5efe6;
+  --color-gray-100: #ece3d6;
+  --color-gray-200: #d9ccb9; /* the photo tile under a packshot (gallery) */
+  --color-gray-300: #c9b9a3;
+  --color-gray-400: #b8a58c; /* 7.1:1 on gray-800 */
+  --color-gray-500: #968470; /* 4.7:1 on gray-800 */
+  --color-gray-600: #6b5a48;
+  --color-gray-700: #3a2c20;
+  --color-gray-800: #241a12;
+  --color-gray-900: #17100a;
+  --color-gray-950: #0e0906;
+  --color-gray-dark: #1b130d;
+  --color-page: #17100a;
+  --color-card: #1f160f;
+  --color-panel: #241a12;
+  --color-line: #3a2c20;
+  --color-ink: #efe3d0;
+  --color-muted: #a8957d; /* 5.9:1 on panel */
+  --color-band: #0e0906;
+  --color-on-band: #efe3d0;
+  --color-spot: #d4ad72;
+  --color-on-spot: #17100a;
+  --r-card: 14px;
+  --r-tile: 12px;
+  --r-ctl: 2px;
+  --r-soft: 4px;
+  --color-primary: #d4ad72; /* the espresso on it: 9:1 */
+  --color-primary-hover: #e0bd86;
+  --color-on-primary: #17100a;
+  color-scheme: dark;
+}
+
+/* A gold scale for a shop that chose no accent of its own (SOHA_LOOKS
+   `accent: null`): links, rings and marks of the shared chrome. :where()
+   leaves it no weight, so a chosen accent (`:root{}` in <head>) wins, while
+   this, outside any layer, still wins over the KPOS blue of @theme. 300 and
+   400 are the gold the dark scheme writes in; cream on 500 keeps 4.6:1. */
+:where(:root[data-theme="nafis"]) {
+  --color-brand-25: #fdf9f1;
+  --color-brand-50: #f9f0df;
+  --color-brand-100: #f1e0bf;
+  --color-brand-200: #e6cb98;
+  --color-brand-300: #dcb983;
+  --color-brand-400: #d4ad72;
+  --color-brand-500: #8a6a35;
+  --color-brand-600: #735729;
+  --color-brand-700: #5e4722;
+  --color-brand-800: #4a381c;
+  --color-brand-900: #3a2c17;
+  --color-brand-950: #22190c;
+}
+
+/* The gold of the picture: lighter at the top of a letter, deeper at its foot. */
+:root[data-theme="nafis"] .nafis-gold {
+  background: linear-gradient(180deg, #ecd3a0 0%, #d4ad72 52%, #b98f55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The phone's bar on every page: the night over the photo, the shop's name
+   in gold serif capitals in the middle, search and language in cream. */
+:root[data-theme="nafis"] .soha-bar {
+  border-color: transparent;
+  background: #120c07;
+  color: var(--color-ink);
+}
+:root[data-theme="nafis"] .soha-bar[data-scrolled] {
+  border-color: rgb(212 173 114 / 0.18);
+}
+:root[data-theme="nafis"] .soha-bar :is(.soha-bar-search, .dropdown-toggle),
+:root[data-theme="nafis"] .soha-bar > button {
+  color: #e6d3b3;
+}
+:root[data-theme="nafis"] .soha-wordmark {
+  font-family: var(--font-head);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ecd3a0 0%, #d4ad72 55%, #b98f55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* The spacing after the last letter would push the name off centre. */
+:root[data-theme="nafis"] .soha-wordmark > span {
+  margin-right: -0.13em;
+}
+/* The search field when it opens in the bar. */
+:root[data-theme="nafis"] .soha-bar input[type="search"] {
+  border-color: rgb(212 173 114 / 0.3);
+  background: rgb(239 227 208 / 0.06);
+  color: var(--color-ink);
+}
+:root[data-theme="nafis"] .soha-bar input[type="search"]::placeholder {
+  color: rgb(239 227 208 / 0.55);
+}
+/* The wide screen's header names the shop the same way. */
+:root[data-theme="nafis"] .desk-name {
+  font-family: var(--font-head);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #d4ad72;
+}
+
+/* The cover: the shop's photo turned to the picture's low evening light, a
+   night shade from the left where the words stand, and the bar's colour
+   running into its top edge and the page's into its foot. */
+:root[data-theme="nafis"] .nafis-photo {
+  filter: brightness(0.78) contrast(1.06) saturate(0.86) sepia(0.12);
+}
+:root[data-theme="nafis"] .nafis-scrim {
+  background:
+    linear-gradient(to bottom, #120c07 0%, rgb(18 12 7 / 0.55) 9%, rgb(18 12 7 / 0) 22%),
+    linear-gradient(to top, #17100a 0%, rgb(23 16 10 / 0.6) 10%, rgb(23 16 10 / 0) 24%),
+    linear-gradient(to right, rgb(16 10 6 / 0.9) 0%, rgb(16 10 6 / 0.72) 38%, rgb(16 10 6 / 0.18) 70%, rgb(16 10 6 / 0) 100%);
+}
+
+/* Small spaced capitals: the button, the label over a title, the size boxes. */
+:root[data-theme="nafis"] .nafis-caps {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+:root[data-theme="nafis"] .nafis-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #b9a283;
+}
+/* The eyebrow's own spacing after its last letter would push it off centre. */
+:root[data-theme="nafis"] .nafis-eyebrow > span:nth-child(2) {
+  margin-right: -0.42em;
+}
+:root[data-theme="nafis"] .nafis-hair {
+  background: linear-gradient(to right, rgb(185 162 131 / 0), rgb(185 162 131 / 0.7));
+}
+:root[data-theme="nafis"] .nafis-hair--r {
+  background: linear-gradient(to left, rgb(185 162 131 / 0), rgb(185 162 131 / 0.7));
+}
+
+/* The outlined gold button of the cover and "Hammasi". */
+:root[data-theme="nafis"] .nafis-outline {
+  border: 1px solid rgb(212 173 114 / 0.85);
+  color: var(--color-ink);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+:root[data-theme="nafis"] .nafis-outline:hover {
+  border-color: #e0bd86;
+  background: rgb(212 173 114 / 0.1);
+}
+
+/* The "+" on a photo: a 32px gold disc inside the 44px button, 6px from the
+   photo's corner. */
+:root[data-theme="nafis"] .add-corner {
+  margin: 0 -6px -6px 0;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--color-primary) content-box;
+  color: var(--color-on-primary);
+}
+:root[data-theme="nafis"] .add-corner:hover {
+  background-color: var(--color-primary-hover);
+}
+:root[data-theme="nafis"] .add-corner:not(:focus-visible) {
+  box-shadow: none;
+}
+
+/* The product page's choices (sizes, colours): outlined boxes, the chosen
+   one in gold. */
+:root[data-theme="nafis"] [role="group"] > div > button[aria-pressed] {
+  min-width: 52px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #4a3a2b;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+:root[data-theme="nafis"] [role="group"] > div > button[aria-pressed]:hover {
+  box-shadow: inset 0 0 0 1px #8f7b62;
+}
+:root[data-theme="nafis"] [role="group"] > div > button[aria-pressed="true"] {
+  background: rgb(212 173 114 / 0.12);
+  box-shadow: inset 0 0 0 1px #d4ad72;
+  color: #e6c48c;
+}
+
+/* Page titles (a product's name, "Savat") in the serif, a little larger. */
+:root[data-theme="nafis"] h1 {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* "Do'kon haqida": the darkest night from edge to edge under a gold
+   hairline, the title in serif capitals. */
+:root[data-theme="nafis"] .soha-about {
+  margin: 64px -16px 0;
+  border-top: 1px solid rgb(212 173 114 / 0.28);
+  background: var(--color-band);
+  padding: 36px 16px 32px;
+}
+:root[data-theme="nafis"] .soha-about-title {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d4ad72;
+}
+:root[data-theme="nafis"] .soha-about .text-muted {
+  color: #a8957d;
+}
+:root[data-theme="nafis"] .soha-about-row {
+  border-color: #2c2118;
+}
+:root[data-theme="nafis"] .soha-about-link {
+  border-color: rgb(212 173 114 / 0.6);
+  background: transparent;
+  color: var(--color-ink);
+}
+:root[data-theme="nafis"] .soha-about-link:hover {
+  border-color: #e0bd86;
+  background: rgb(212 173 114 / 0.1);
+}
+
+/* The catalogue's grid as on the home page. */
+:root[data-theme="nafis"] .soha-grid {
+  column-gap: 10px;
+  row-gap: 26px;
+}
+
+/* Manrope's tabular figures give the 1 a wide cell ("1 49 000"): prices here
+   are set in its own proportional figures. */
+:root[data-theme="nafis"] .tabular-nums {
+  font-variant-numeric: normal;
+}
+
+@media (min-width: 1024px) {
+  :root[data-theme="nafis"] .nafis-scrim {
+    background:
+      linear-gradient(to right, rgb(16 10 6 / 0.92) 0%, rgb(16 10 6 / 0.7) 34%, rgb(16 10 6 / 0.12) 62%, rgb(16 10 6 / 0) 100%),
+      linear-gradient(to top, rgb(16 10 6 / 0.45) 0%, rgb(16 10 6 / 0) 30%);
+  }
+  :root[data-theme="nafis"] .soha-grid {
+    column-gap: 20px;
+    row-gap: 40px;
+  }
+  /* The night is spread to the window's edges with a shadow, so the page gets no scrollbar. */
+  :root[data-theme="nafis"] .soha-about {
+    margin: 96px 0 0;
+    padding: 56px 0 48px;
+    box-shadow: 0 0 0 100vmax var(--color-band);
+    clip-path: inset(0 -100vmax);
+  }
+  :root[data-theme="nafis"] .soha-about-title {
+    font-size: 40px;
+  }
+}
+
+/* The cart's thumbnail on the gallery's beige tile, not a white box on the dark page. */
+:root[data-theme="nafis"] .cart-thumb {
+  background: var(--color-gray-200);
+}
+:root[data-theme="nafis"] .cart-thumb img {
+  mix-blend-mode: multiply;
+}
