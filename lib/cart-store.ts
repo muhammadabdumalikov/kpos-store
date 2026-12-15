@@ -114,7 +114,9 @@ export function addToCart(
           : l
       )
     : [
-        ...cart,
+        // A line of this product that never got its choice gives way to the
+        // one that has it; the checkout would only refuse it.
+        ...cart.filter((l) => !(options?.length && l.id === productId && !l.options?.length)),
         {
           id: productId,
           qty,

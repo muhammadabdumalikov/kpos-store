@@ -160,6 +160,8 @@
   },
   "apiErrors": {
     "STORE_INSUFFICIENT_STOCK": "«{name}» недостаточно: на складе осталось {available} шт.",
+    "STORE_OPTION_REQUIRED": "Сначала выберите для «{name}»: {option}",
+    "STORE_RATE_LIMITED": "Слишком много попыток. Попробуйте немного позже.",
     "STORE_FULFILLMENT_UNAVAILABLE": "Этот способ сейчас недоступен",
     "STORE_DELIVERY_ADDRESS_REQUIRED": "Введите адрес доставки",
     "STORE_DELIVERY_MIN_AMOUNT": "Доставка от {min}",
@@ -323,6 +325,7 @@
   },
   "productOptions": {
     "choose": "Выбрать",
+    "chooseFirst": "Сначала выберите для «{name}»: {options}",
     "missing": "Выберите: {name}",
     "description": "Описание",
     "more": "Подробнее",

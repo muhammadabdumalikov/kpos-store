@@ -160,6 +160,8 @@
   },
   "apiErrors": {
     "STORE_INSUFFICIENT_STOCK": "Not enough “{name}”, only {available} left in stock",
+    "STORE_OPTION_REQUIRED": "Choose first for “{name}”: {option}",
+    "STORE_RATE_LIMITED": "Too many attempts. Please try again a little later.",
     "STORE_FULFILLMENT_UNAVAILABLE": "This option is not available right now",
     "STORE_DELIVERY_ADDRESS_REQUIRED": "Enter the delivery address",
     "STORE_DELIVERY_MIN_AMOUNT": "Delivery starts at {min}",
@@ -323,6 +325,7 @@
   },
   "productOptions": {
     "choose": "Choose",
+    "chooseFirst": "Choose first for “{name}”: {options}",
     "missing": "Choose: {name}",
     "description": "Description",
     "more": "More",

@@ -160,6 +160,8 @@
   },
   "apiErrors": {
     "STORE_INSUFFICIENT_STOCK": "«{name}» yetarli emas: omborda {available} ta qoldi",
+    "STORE_OPTION_REQUIRED": "«{name}» uchun avval tanlang: {option}",
+    "STORE_RATE_LIMITED": "Juda koʼp urinildi. Birozdan keyin qayta urinib koʼring.",
     "STORE_FULFILLMENT_UNAVAILABLE": "Bu usul hozir mavjud emas",
     "STORE_DELIVERY_ADDRESS_REQUIRED": "Yetkazish manzilini kiriting",
     "STORE_DELIVERY_MIN_AMOUNT": "Yetkazish {min} dan boshlab",
@@ -323,6 +325,7 @@
   },
   "productOptions": {
     "choose": "Tanlash",
+    "chooseFirst": "«{name}» uchun avval tanlang: {options}",
     "missing": "Tanlang: {name}",
     "description": "Tavsif",
     "more": "Koʼproq",

@@ -54,6 +54,7 @@ import {
 } from "../../lib/store-api";
 import { storeContacts, type StoreContact } from "../../lib/store-contacts";
 import { onOrderLabel } from "../../lib/stock";
+import { forgetOrderKey, keyForOrder } from "../../lib/order-key";
 import { getPayingOrderId, saveOrderId, setPayingOrderId } from "../../lib/order-store";
 import { scrollPageTo } from "../../lib/page-scroll";
 import { getStoreSlugClient } from "../../lib/store-slug";
@@ -79,9 +80,10 @@ type CartItem = {
   /** The size this line is (stock per size): shown like the choices, but the
    *  product id already says it, so it is neither stored nor sent. */
   size?: OptionChoice[];
-  /** Choice groups of the product this line has no value for: the line was
-   *  added before the shop gave the product options, or from a card that
-   *  could not ask. The line says so and links back to the product. */
+  /** Choice groups of the product this line has no value for, or a value the
+   *  shop has since dropped: the line was added before the shop gave the
+   *  product options, or from a card that could not ask. The line says so and
+   *  links back to the product; it cannot be ordered like that. */
   missing: string[];
   /** Taken on order: what the shelf cannot cover waits for the goods. */
   preorder: boolean;
@@ -443,8 +445,8 @@ export default function CartPage() {
             selected: line.selected,
             options: line.options,
             missing: optionGroups(product.options)
-              .map((g) => g.name)
-              .filter((name) => !line.options?.some((o) => o.name === name)),
+              .filter((g) => !line.options?.some((o) => o.name === g.name && g.values.includes(o.value)))
+              .map((g) => g.name),
             preorder: product.preorder === true,
             leadTime: product.leadTime?.trim() || null,
             stock: Math.floor(Number(product.quantity) || 0),
@@ -559,6 +561,19 @@ export default function CartPage() {
     // Surface every missing field at once rather than one per tap.
     if (!phoneValid) setPhoneTouched(true);
     const deliveryOk = checkout.validate();
+    // The seller could not tell which size to send (the server refuses it too).
+    const open = selected.find((i) => i.missing.length > 0);
+    setOrderError(
+      open
+        ? t("productOptions.chooseFirst")
+            .replace("{name}", open.name)
+            .replace("{options}", open.missing.join(", "))
+        : null
+    );
+    if (open) {
+      scrollPageTo(0);
+      return;
+    }
     if (!phoneValid || !deliveryOk) return;
     if (preview) {
       setPreviewStop(true);
@@ -568,20 +583,24 @@ export default function CartPage() {
     setOrderError(null);
     setTopLoading(true);
     try {
+      const order = {
+        items: selected.map((i) => {
+          // Re-checked against the checkout limits (3 choices, 40 chars).
+          const options = cleanChoices(i.options);
+          return { productId: i.id, quantity: i.qty, ...(options ? { options } : {}) };
+        }),
+        phone: phone.trim(),
+        customerName: customerName.trim() || undefined,
+        note: note.trim() || undefined,
+        ...checkout.payload(),
+        // Only to a shop that takes money ahead: an older backend, and a
+        // shop without it, get the request they always got.
+        ...(payMethods.cardTransfer || payMethods.rahmat ? { paymentMode: payMode } : {}),
+      };
       const result = await createStoreOrder(
         {
-          items: selected.map((i) => {
-            // Re-checked against the checkout limits (3 choices, 40 chars).
-            const options = cleanChoices(i.options);
-            return { productId: i.id, quantity: i.qty, ...(options ? { options } : {}) };
-          }),
-          phone: phone.trim(),
-          customerName: customerName.trim() || undefined,
-          note: note.trim() || undefined,
-          ...checkout.payload(),
-          // Only to a shop that takes money ahead: an older backend, and a
-          // shop without it, get the request they always got.
-          ...(payMethods.cardTransfer || payMethods.rahmat ? { paymentMode: payMode } : {}),
+          ...order,
+          clientId: keyForOrder(order),
           // Rahmat's page sends the buyer back to this cart.
           ...(payMode === "rahmat" ? { returnUrl: rahmatReturnUrl() ?? undefined } : {}),
           // The shop's Telegram messages to this customer follow this language.
@@ -592,6 +611,7 @@ export default function CartPage() {
         },
         getStoreSlugClient()
       );
+      forgetOrderKey();
       checkout.remember();
       // Remember the order id so the customer can track its status later.
       saveOrderId(result.id);

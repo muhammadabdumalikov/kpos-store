@@ -303,6 +303,8 @@ export interface StoreOrderItem {
 
 export interface CreateStoreOrderInput {
   items: StoreOrderItem[];
+  /** The order's own key (lib/order-key): sent twice, it is still one order. */
+  clientId?: string;
   customerName?: string;
   phone: string;
   note?: string;
