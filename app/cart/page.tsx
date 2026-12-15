@@ -35,6 +35,7 @@ import {
   rahmatReturnUrl,
   receiptLink,
 } from "../../lib/payment";
+import { cartVariant } from "../../lib/product-variants";
 import { choicesText, cleanChoices, optionGroups, type OptionChoice } from "../../lib/product-options";
 import {
   claimStorePayment,
@@ -75,6 +76,9 @@ type CartItem = {
   selected: boolean;
   /** What was chosen on the product page ("Oʼlcham: 41"). */
   options?: OptionChoice[];
+  /** The size this line is (stock per size): shown like the choices, but the
+   *  product id already says it, so it is neither stored nor sent. */
+  size?: OptionChoice[];
   /** Choice groups of the product this line has no value for: the line was
    *  added before the shop gave the product options, or from a card that
    *  could not ask. The line says so and links back to the product. */
@@ -407,6 +411,27 @@ export default function CartPage() {
       const valid = lines.flatMap((line: CartLine): CartItem[] => {
         const product = byId.get(line.id);
         if (!product) return [];
+        if (product.variants?.length) {
+          // One size of a product. Gone from the shop: so is the line.
+          const size = cartVariant(product, line);
+          if (!size) return [];
+          return [
+            {
+              key: size.id,
+              id: size.id,
+              name: product.name,
+              price: size.price,
+              image: size.image ?? product.image ?? undefined,
+              qty: line.qty,
+              selected: line.selected,
+              size: size.options,
+              missing: [],
+              preorder: product.preorder === true,
+              leadTime: product.leadTime?.trim() || null,
+              stock: Math.floor(size.quantity),
+            },
+          ];
+        }
         return [
           {
             key: cartLineKey(line),
@@ -427,7 +452,8 @@ export default function CartPage() {
         ];
       });
       setItems(valid);
-      if (valid.length !== lines.length) persistItems(valid);
+      // A line dropped, or one whose choices became a size's own id.
+      if (valid.length !== lines.length || valid.some((v, i) => v.key !== cartLineKey(lines[i]))) persistItems(valid);
     }).finally(() => {
       setLoading(false);
       setTopLoading(false);
@@ -898,9 +924,9 @@ export default function CartPage() {
                             <h3 className="line-clamp-2 break-words text-[15px] font-semibold leading-5 text-gray-900 dark:text-white">
                               {item.name}
                             </h3>
-                            {item.options && (
+                            {(item.size ?? item.options) && (
                               <p className="mt-0.5 break-words text-[13px] font-medium leading-5 text-gray-500 dark:text-gray-400">
-                                {choicesText(item.options)}
+                                {choicesText(item.size ?? item.options)}
                               </p>
                             )}
                             {item.missing.length > 0 && (

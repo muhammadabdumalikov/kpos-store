@@ -29,6 +29,8 @@ type ProductCardProps = {
   leadTime?: string | null;
   /** The product has choices; the control leads to its page to make them. */
   hasOptions?: boolean;
+  /** Its sizes sell at different prices; `price` is the lowest. */
+  priceFrom?: boolean;
   /** The price it was marked down from; shown struck through beside the price. */
   oldPrice?: number | null;
   /** The shop's flags; at most one of them reaches the photo's corner. */
@@ -102,6 +104,7 @@ export function ProductCard({
   preorder,
   leadTime,
   hasOptions,
+  priceFrom,
   oldPrice,
   isNew,
   popular,
@@ -110,7 +113,7 @@ export function ProductCard({
   sharedLead = null,
 }: ProductCardProps) {
   const { t } = useTranslations();
-  const { parts, format } = usePrice();
+  const { parts, partsFrom, format } = usePrice();
   const theme = useStoreTheme();
   const soha = useSohaLook();
   const [broken, setBroken] = useState(false);
@@ -120,7 +123,7 @@ export function ProductCard({
   // No price: the shop keeps prices in its DMs. The price slot says so and
   // the card has no "+" (AddControl); the product page asks the seller.
   const priceless = price <= 0;
-  const { amount, suffix } = priceless ? { amount: t("product.priceOnRequest"), suffix: "" } : parts(price, quantityType);
+  const { amount, suffix } = priceless ? { amount: t("product.priceOnRequest"), suffix: "" } : priceFrom ? partsFrom(price) : parts(price, quantityType);
   // Not under a price slot that already says "Buyurtmaga".
   const orderLabel = onOrder && !priceless ? onOrderLabel(t("preorder.label"), leadTime) : null;
   // Said once in the shop header when it holds for everything on sale.
@@ -149,7 +152,7 @@ export function ProductCard({
   // Read out with the link: the corner label, unless it is the markdown,
   // which the old price already says.
   const spoken = [
-    `${name}, ${priceless ? amount : format(price, quantityType)}`,
+    `${name}, ${priceless ? amount : priceFrom ? `${amount} ${suffix}` : format(price, quantityType)}`,
     was ? `${t("product.oldPrice")} ${format(was, quantityType)}` : null,
     pill && !percent ? pill.text : null,
     orderLabel,

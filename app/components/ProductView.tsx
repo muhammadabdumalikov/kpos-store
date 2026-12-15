@@ -11,6 +11,14 @@ import type { CatalogProduct } from "@/lib/catalog-pages";
 import { formatAmount } from "@/lib/format";
 import { discountLabel, discountPercent } from "@/lib/product-badges";
 import type { OptionChoice, OptionGroup } from "@/lib/product-options";
+import {
+  canPick,
+  initialPicks,
+  pickValue,
+  pickedVariant,
+  type Picked,
+  type ProductVariant,
+} from "@/lib/product-variants";
 import { onOrderLabel, stockOf } from "@/lib/stock";
 import type { StoreInfo } from "@/lib/store-api";
 import { askPriceHref, sellerChatHref } from "@/lib/store-contacts";
@@ -41,6 +49,10 @@ export type ProductViewProduct = {
   leadTime?: string | null;
   /** Choice groups, already normalised (lib/product-options). */
   options?: OptionGroup[];
+  /** Stock per size: one per combination the shop has, each a cart id of its own. */
+  variants?: ProductVariant[] | null;
+  /** The sizes sell at different prices; `price` is the lowest. */
+  priceFrom?: boolean;
   /** Plain text; line breaks are kept. */
   description?: string | null;
   /** The price it was marked down from; null when there is no markdown. */
@@ -94,7 +106,7 @@ export function ProductView({
   info: StoreInfo | null;
 }) {
   const { t } = useTranslations();
-  const { parts } = usePrice();
+  const { parts, partsFrom } = usePrice();
   const theme = useStoreTheme();
   const soha = useSohaLook();
   const { isTelegram } = useTelegram();
@@ -104,9 +116,15 @@ export function ProductView({
   // no tap. The cart line is the product plus these choices, so another size
   // is another line with its own count.
   const groups = product.options ?? [];
-  const [picked, setPicked] = useState<Record<string, string>>(() =>
-    Object.fromEntries(groups.filter((g) => g.values.length === 1).map((g) => [g.name, g.values[0]]))
+  const variants = product.variants ?? null;
+  const [picked, setPicked] = useState<Picked>(() =>
+    variants
+      ? initialPicks(variants, groups, product.id, product.preorder === true)
+      : Object.fromEntries(groups.filter((g) => g.values.length === 1).map((g) => [g.name, g.values[0]]))
   );
+  // With stock per size, the picks name a product of its own: its price,
+  // stock and photo take over, and it goes in the cart under its own id.
+  const size = variants ? pickedVariant(variants, picked) : null;
   // The group the shopper was asked for after tapping Add without it.
   const [asked, setAsked] = useState<string | null>(null);
   const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -115,12 +133,23 @@ export function ProductView({
   // empty), so the control shows Add and `beforeAdd` asks for the choice.
   const choices: OptionChoice[] | undefined =
     groups.length > 0 ? groups.map((g) => ({ name: g.name, value: picked[g.name] ?? "" })) : undefined;
-  const qty = useCartQty(product.id, choices);
-  const productQty = useProductCartQty(product.id);
-  const cart = summarizeCart(useCart());
+  const lineId = size?.id ?? product.id;
+  const lineChoices = size ? undefined : choices;
+  const qty = useCartQty(lineId, lineChoices);
+  const ownQty = useProductCartQty(lineId);
+  const cartLines = useCart();
+  const cart = summarizeCart(cartLines);
+  // What of this product is in the cart, whatever the size.
+  const productQty = variants
+    ? cartLines.reduce((n, l) => (variants.some((v) => v.id === l.id) ? n + l.qty : n), 0)
+    : ownQty;
 
   const pick = (group: string, value: string) => {
-    setPicked((prev) => ({ ...prev, [group]: value }));
+    setPicked((prev) =>
+      variants
+        ? pickValue(variants, groups, prev, group, value, product.preorder === true)
+        : { ...prev, [group]: value }
+    );
     if (asked === group) setAsked(null);
   };
   const beforeAdd = () => {
@@ -136,28 +165,34 @@ export function ProductView({
   // Ad trackers (REKLAMA-KUZATUV.md §2): this product was viewed.
   useEffect(() => { trackViewItem({ id: product.id, name: product.name, price: product.price }); }, [product.id, product.name, product.price]);
 
-  const { max, soldOut, lowStock, onOrder } = stockOf(product.quantity, product.preorder);
+  const { max, soldOut, lowStock, onOrder } = stockOf(size ? size.quantity : product.quantity, product.preorder);
   const weighed = isWeighed(product.quantityType);
   const unit = weighed ? t("common.unitKg") : null;
   // No price: the shop keeps prices in its DMs. The price slot says so and
   // "Narxini soʼrash" stands where the add button would.
-  const priceless = product.price <= 0;
+  const price = size?.price ?? product.price;
+  const oldPrice = size ? size.oldPrice : product.oldPrice;
+  const priceless = price <= 0;
   const { amount, suffix } = priceless
     ? { amount: t("product.priceOnRequest"), suffix: "" }
-    : parts(product.price, product.quantityType);
+    : product.priceFrom && !size
+      ? partsFrom(price)
+      : parts(price, product.quantityType);
   // Whether that question has anywhere to go; without it there is no action.
   const canAsk = priceless && askPriceHref(info, "") !== null;
   // Stock is per product, not per choice: what the other lines of this
   // product hold is not available to this one.
-  const lineMax = max - (productQty - qty);
-  const atCap = productQty > 0 && productQty >= max && Number.isFinite(max);
+  const lineMax = max - (ownQty - qty);
+  const atCap = ownQty > 0 && ownQty >= max && Number.isFinite(max);
   const description = product.description?.trim() || null;
   const chatHref = sellerChatHref(info);
-  const gallery = product.images?.length ? product.images : product.image ? [product.image] : [];
+  const photos = product.images?.length ? product.images : product.image ? [product.image] : [];
+  // A picked colour with a photo of its own shows that photo first.
+  const gallery = size?.image ? [size.image, ...photos.filter((u) => u !== size.image)] : photos;
   const sideGallery = soha?.gallery === "side";
   // As on the card: a sold-out product shows no markdown and no flags.
-  const was = !soldOut && !priceless && product.oldPrice && product.oldPrice > product.price ? product.oldPrice : null;
-  const percent = was ? discountPercent(product.price, was) : null;
+  const was = !soldOut && !priceless && oldPrice && oldPrice > price ? oldPrice : null;
+  const percent = was ? discountPercent(price, was) : null;
   const flag = soldOut ? null : product.popular ? "popular" : product.isNew ? "new" : null;
 
   return (
@@ -278,6 +313,10 @@ export function ProductView({
                   value={picked[group.name] ?? null}
                   asked={asked === group.name}
                   onPick={(value) => pick(group.name, value)}
+                  soldOut={(value) =>
+                    variants !== null &&
+                    !canPick(variants, groups, picked, group.name, value, product.preorder === true)
+                  }
                   containerRef={(el) => {
                     groupRefs.current[group.name] = el;
                   }}
@@ -294,15 +333,15 @@ export function ProductView({
                 <AskPriceButton info={info} name={product.name} choices={choices} />
               ) : (
                 <AddControl
-                  id={product.id}
+                  id={lineId}
                   name={product.name}
-                  price={product.price}
+                  price={price}
                   max={lineMax}
                   soldOut={soldOut}
                   unit={unit}
                   size="lg"
                   tone="primary"
-                  options={choices}
+                  options={lineChoices}
                   beforeAdd={groups.length > 0 ? beforeAdd : undefined}
                 />
               )}
@@ -410,6 +449,7 @@ export function ProductView({
                 preorder={p.preorder}
                 leadTime={p.leadTime}
                 hasOptions={p.hasOptions}
+                priceFrom={p.priceFrom}
                 oldPrice={p.oldPrice}
                 isNew={p.isNew}
                 popular={p.popular}
@@ -439,15 +479,15 @@ export function ProductView({
                   <AskPriceButton info={info} name={product.name} choices={choices} />
                 ) : (
                   <AddControl
-                    id={product.id}
+                    id={lineId}
                     name={product.name}
-                    price={product.price}
+                    price={price}
                     max={lineMax}
                     soldOut={soldOut}
                     unit={unit}
                     size="lg"
                     tone="primary"
-                    options={choices}
+                    options={lineChoices}
                     beforeAdd={groups.length > 0 ? beforeAdd : undefined}
                   />
                 )}
@@ -528,6 +568,7 @@ function OptionChips({
   value,
   asked,
   onPick,
+  soldOut,
   containerRef,
 }: {
   group: OptionGroup;
@@ -535,8 +576,11 @@ function OptionChips({
   /** The shopper tried to add without choosing here. */
   asked: boolean;
   onPick: (value: string) => void;
+  /** Stock per size: a value that ran out stays in view, struck through. */
+  soldOut: (value: string) => boolean;
   containerRef: (el: HTMLDivElement | null) => void;
 }) {
+  const { t } = useTranslations();
   const labelId = useId();
 
   return (
@@ -557,14 +601,20 @@ function OptionChips({
       <div className="mt-2 flex flex-wrap gap-2">
         {group.values.map((v) => {
           const active = v === value;
+          const gone = soldOut(v);
           return (
             <button
               key={v}
               type="button"
               aria-pressed={active}
+              disabled={gone}
+              aria-label={gone ? `${v}, ${t("product.soldOut")}` : undefined}
               onClick={() => onPick(v)}
               className={`flex h-11 min-w-[52px] max-w-full items-center justify-center rounded-full px-4 text-[15px] leading-none transition-[background-color,color,transform] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:active:scale-[0.97] motion-reduce:transition-none dark:focus-visible:ring-offset-gray-900 ${
-                active
+                gone
+                  ? // Faded as a whole: the trade themes set the chip's colours themselves.
+                    "cursor-not-allowed bg-gray-900/[0.05] font-medium text-gray-700 line-through decoration-current opacity-40 motion-safe:active:scale-100 dark:bg-white/[0.07] dark:text-gray-300"
+                  : active
                   ? "bg-gray-900 font-bold text-white dark:bg-white dark:text-gray-900"
                   : `bg-gray-900/[0.05] font-semibold text-gray-800 hover:bg-gray-900/[0.08] dark:bg-white/[0.07] dark:text-gray-200 dark:hover:bg-white/[0.11] ${
                       asked

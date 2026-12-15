@@ -9,6 +9,7 @@ import { toCatalogProduct } from "../../../lib/catalog-pages";
 import { formatPrice, toAmount } from "../../../lib/format";
 import { toOldPrice } from "../../../lib/product-badges";
 import { optionGroups } from "../../../lib/product-options";
+import { priceVaries, toVariants } from "../../../lib/product-variants";
 import {
   getStoreCategories,
   getStoreInfo,
@@ -60,7 +61,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: product.name,
     description,
-    alternates: { canonical: `/products/${encodeURIComponent(product.id)}` },
+    // Every size's link opens this one page: its first size's address stands
+    // for the product, as in the shop's own lists.
+    alternates: { canonical: `/products/${encodeURIComponent(product.variants?.[0]?.id ?? product.id)}` },
     openGraph: {
       type: "website",
       title: shareTitle,
@@ -130,7 +133,9 @@ async function loadRelated(
   dress: (list: StoreProduct[]) => StoreProduct[],
 ): Promise<RelatedProducts | null> {
   const others = (list: StoreProduct[]) =>
-    dress(list.filter((p) => p.id !== product.id).slice(0, RELATED)).map(toCatalogProduct);
+    dress(
+      list.filter((p) => p.id !== product.id && !product.variants?.some((v) => v.id === p.id)).slice(0, RELATED)
+    ).map(toCatalogProduct);
   try {
     if (product.categoryId) {
       const res = await getStoreProducts({ category: product.categoryId, limit: RELATED + 1, slug });
@@ -205,6 +210,8 @@ export default async function ProductPage({ params }: Params) {
             preorder: product.preorder === true,
             leadTime: product.leadTime?.trim() || null,
             options: optionGroups(product.options),
+            variants: toVariants(product.variants),
+            priceFrom: priceVaries(product.variants),
             description: product.description ?? null,
             oldPrice: toOldPrice(product.oldPrice, toAmount(product.priceOut)),
             isNew: product.isNew === true,

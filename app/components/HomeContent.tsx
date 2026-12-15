@@ -27,6 +27,7 @@ export type HomeProduct = {
   preorder?: boolean;
   leadTime?: string | null;
   hasOptions?: boolean;
+  priceFrom?: boolean;
   /** The price it was marked down from, and the shop's "new" / "popular" flags. */
   oldPrice?: number | null;
   isNew?: boolean;
@@ -50,6 +51,7 @@ export function HomeCard({ product: p, sharedLead, variant }: { product: HomePro
       preorder={p.preorder}
       leadTime={p.leadTime}
       hasOptions={p.hasOptions}
+      priceFrom={p.priceFrom}
       oldPrice={p.oldPrice}
       isNew={p.isNew}
       popular={p.popular}

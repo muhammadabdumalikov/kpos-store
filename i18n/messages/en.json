@@ -71,6 +71,8 @@
     "bookSearch": "Book title or author"
   },
   "product": {
+    "fromAmount": "from {n}",
+    "fromCurrency": "{c}",
     "oldPrice": "Old price",
     "badgeNew": "New",
     "badgePopular": "Popular",

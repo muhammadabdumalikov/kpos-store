@@ -28,6 +28,7 @@ import { getStoreSlugServer } from "../lib/store-slug-server";
 import { getMenuProducts, isMenu, menuSections } from "../lib/menu";
 import { pickAnyHero, pickNewArrival } from "../lib/home-picks";
 import { optionGroups } from "../lib/product-options";
+import { priceVaries, valuesOnSale } from "../lib/product-variants";
 import { toOldPrice } from "../lib/product-badges";
 import { sharedOrderLead, stockOf } from "../lib/stock";
 import { SOHA_LOOKS } from "../lib/soha-looks";
@@ -58,12 +59,13 @@ function toHomeProduct(p: StoreProduct): HomeProduct {
     preorder: p.preorder === true,
     leadTime: p.leadTime?.trim() || null,
     hasOptions: optionGroups(p.options).length > 0,
+    priceFrom: priceVaries(p.variants),
     // A markdown and the shop's flags, for the label on the card's photo.
     oldPrice: toOldPrice(p.oldPrice, price),
     isNew: p.isNew === true,
     popular: p.popular === true,
     categoryId: p.categoryId,
-    optionValues: optionGroups(p.options)[0]?.values ?? [],
+    optionValues: valuesOnSale(p, optionGroups(p.options)[0]),
   };
 }
 

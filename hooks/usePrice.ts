@@ -27,5 +27,10 @@ export function usePrice() {
       amount: formatAmount(value),
       suffix: isWeighed(type) ? `${currency}/${kg}` : currency,
     }),
+    /** The same, for the lowest of several prices: "189 000 soʼm dan". */
+    partsFrom: (value: number) => ({
+      amount: t('product.fromAmount').replace('{n}', formatAmount(value)),
+      suffix: t('product.fromCurrency').replace('{c}', currency),
+    }),
   };
 }

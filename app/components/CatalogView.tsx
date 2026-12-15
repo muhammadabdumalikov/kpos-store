@@ -243,6 +243,7 @@ function CatalogResults({
                   preorder={p.preorder}
                   leadTime={p.leadTime}
                   hasOptions={p.hasOptions}
+                  priceFrom={p.priceFrom}
                   oldPrice={p.oldPrice}
                   isNew={p.isNew}
                   popular={p.popular}

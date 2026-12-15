@@ -47,6 +47,23 @@ export interface StoreProduct {
   popular?: boolean;
   /** Kilocalories in one portion, approximate; dishes only. Older backends omit it. */
   kcal?: number | null;
+  /**
+   * Stock per size (OLCHAM-QOLDIQ.md): each size is a product id of its own to
+   * put in the cart, with its stock and price. `quantity` is then all of them
+   * together and `priceOut` the lowest. Null or absent on an ordinary product.
+   */
+  variants?: StoreVariant[] | null;
+}
+
+/** One size/colour of a product with stock per size. */
+export interface StoreVariant {
+  id: string;
+  /** Its value in each of the product's `options`. */
+  options: { name: string; value: string }[];
+  priceOut: string;
+  oldPrice?: string | null;
+  quantity: number;
+  image: string | null;
 }
 
 export interface StoreProductsResponse {

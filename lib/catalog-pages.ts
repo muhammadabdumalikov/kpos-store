@@ -3,6 +3,7 @@
 
 import { optionGroups } from "./product-options";
 import { toOldPrice } from "./product-badges";
+import { priceVaries } from "./product-variants";
 import type { StoreProduct } from "./store-api";
 
 /** Products per catalogue request, first page and every page after it. */
@@ -29,6 +30,8 @@ export type CatalogProduct = {
   leadTime?: string | null;
   /** The product has choices (size, colour); they are made on its page. */
   hasOptions?: boolean;
+  /** Its sizes sell at different prices; `price` is the lowest. */
+  priceFrom?: boolean;
   /** The price it was marked down from; null when there is no markdown. */
   oldPrice?: number | null;
   /** The shop's own flags for the card's corner label. */
@@ -49,6 +52,7 @@ export function toCatalogProduct(p: StoreProduct): CatalogProduct {
     preorder: p.preorder === true,
     leadTime: p.leadTime?.trim() || null,
     hasOptions: optionGroups(p.options).length > 0,
+    priceFrom: priceVaries(p.variants),
     oldPrice: toOldPrice(p.oldPrice, price),
     isNew: p.isNew === true,
     popular: p.popular === true,

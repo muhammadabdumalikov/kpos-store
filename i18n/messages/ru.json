@@ -71,6 +71,8 @@
     "bookSearch": "Название книги или автор"
   },
   "product": {
+    "fromAmount": "от {n}",
+    "fromCurrency": "{c}",
     "oldPrice": "Старая цена",
     "badgeNew": "Новинка",
     "badgePopular": "Популярное",

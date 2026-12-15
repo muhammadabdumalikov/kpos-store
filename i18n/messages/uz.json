@@ -71,6 +71,8 @@
     "bookSearch": "Kitob nomi yoki muallif"
   },
   "product": {
+    "fromAmount": "{n}",
+    "fromCurrency": "{c} dan",
     "oldPrice": "Eski narx",
     "badgeNew": "Yangi",
     "badgePopular": "Ommabop",
