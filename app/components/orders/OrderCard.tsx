@@ -137,6 +137,7 @@ export function OrderCard({
             tone="card"
             payment={order.payment}
             payable={payable}
+            cancelled={cancelled}
             onPay={onPayOnline ? () => onPayOnline(order.id) : undefined}
             contacts={contacts}
           />
@@ -145,6 +146,7 @@ export function OrderCard({
             tone="card"
             payment={order.payment}
             payable={payable}
+            cancelled={cancelled}
             onClaim={onClaimPayment ? (note) => onClaimPayment(order.id, note) : undefined}
             contacts={contacts}
           />

@@ -92,12 +92,14 @@ export function cardBrand(number: string): "Uzcard" | "Humo" | null {
  * - "transfer": the cards and "Toʼladim" (awaiting, or after "Pul kelmadi");
  * - "claimed": the shop is checking;
  * - "online": a Rahmat order still to pay — "Toʼlash";
- * - "confirmed": the money is in (kept on a closed order too);
- * - "refunded": a Rahmat payment given back after a cancel;
+ * - "confirmed": the money is in (also on a completed order);
+ * - "refunded": cancelled, and the money was given back: by Rahmat, or by the
+ *   shop by hand when it was a card transfer;
+ * - "kept": cancelled, and the shop still has the money;
  * - null: nothing to show (pay on receipt, an old order, or a closed order
  *   that was never paid).
  */
-export type PaymentStage = "transfer" | "claimed" | "online" | "confirmed" | "refunded";
+export type PaymentStage = "transfer" | "claimed" | "online" | "confirmed" | "refunded" | "kept";
 
 export function paymentStage(
   order: Pick<StoreOrderStatus, "status" | "payment">
@@ -105,8 +107,8 @@ export function paymentStage(
   const payment = order.payment;
   if (!payment || !payment.state) return null;
   if (payment.mode !== "card_transfer" && payment.mode !== "rahmat") return null;
-  if (payment.state === "confirmed") return "confirmed";
-  if (payment.mode === "rahmat" && payment.state === "refunded") return "refunded";
+  if (payment.state === "confirmed") return order.status === "Cancelled" ? "kept" : "confirmed";
+  if (payment.state === "refunded") return "refunded";
   if (order.status === "Completed" || order.status === "Cancelled") return null;
   if (payment.mode === "rahmat") return payment.state === "awaiting" ? "online" : null;
   return payment.state === "claimed" ? "claimed" : "transfer";

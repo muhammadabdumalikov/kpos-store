@@ -81,13 +81,15 @@ function prepayOf(payment: StoreOrderPayment, payable: number): number {
 
 /**
  * The words for a payment the buyer no longer has to act on: the shop is
- * checking ("claimed") or took the money ("confirmed"). Null in every other
- * state. Shared by the panel's own status row and the cart's "done" panel.
+ * checking ("claimed"), took the money ("confirmed"), or — on a cancelled
+ * order — still has it or gave it back. Null in every other state. Shared by
+ * the panels' own status row and the cart's "done" panel.
  */
 export function paymentStatusText(
   payment: StoreOrderPayment,
   payable: number,
-  t: (key: string) => string
+  t: (key: string) => string,
+  cancelled = false
 ): { title: string; body: string } | null {
   const prepay = prepayOf(payment, payable);
   const amount = formatPrice(prepay, t("common.currency"));
@@ -96,6 +98,9 @@ export function paymentStatusText(
       title: t("payment.claimedTitle"),
       body: fillTemplate(t("payment.claimedBody"), { amount }),
     };
+  }
+  if (payment.state === "confirmed" && cancelled) {
+    return { title: t("payment.keptTitle"), body: t("payment.keptBody") };
   }
   if (payment.state === "confirmed") {
     // Rahmat says how it was paid: "125 000 soʼm · Humo *4417".
@@ -109,13 +114,26 @@ export function paymentStatusText(
           : amount,
     };
   }
-  if (payment.mode === "rahmat" && payment.state === "refunded") {
-    return {
-      title: t("payment.refundedTitle"),
-      body: fillTemplate(t("payment.refundedBody"), { amount }),
-    };
+  if (payment.state === "refunded") {
+    // Rahmat sends the money back itself. A card transfer is returned by hand,
+    // and all KPOS knows is that the shop says so.
+    return payment.mode === "rahmat"
+      ? {
+          title: t("payment.refundedTitle"),
+          body: fillTemplate(t("payment.refundedBody"), { amount }),
+        }
+      : { title: t("payment.returnedTitle"), body: t("payment.returnedBody") };
   }
   return null;
+}
+
+/** Cancelled after the buyer paid, and only the shop can say where the money is. */
+export function asksShopForMoney(payment: StoreOrderPayment, cancelled: boolean): boolean {
+  if (!cancelled) return false;
+  return (
+    payment.state === "confirmed" ||
+    (payment.state === "refunded" && payment.mode !== "rahmat")
+  );
 }
 
 export interface CardTransferPanelProps {
@@ -123,6 +141,8 @@ export interface CardTransferPanelProps {
   payment: StoreOrderPayment;
   /** The order's whole payable, to say what is left for the handover. */
   payable: number;
+  /** The order was cancelled: money that came in is kept or given back. */
+  cancelled?: boolean;
   /**
    * "Toʼladim". Resolves once the server took it (the parent then passes the
    * updated `payment`); throws a StoreApiError otherwise. Without it the
@@ -157,6 +177,7 @@ export interface CardTransferPanelProps {
 export function CardTransferPanel({
   payment,
   payable,
+  cancelled = false,
   onClaim,
   contacts = [],
   tone = "page",
@@ -193,11 +214,19 @@ export function CardTransferPanel({
 
   if (payment.mode !== "card_transfer" || !payment.state) return null;
 
-  const status = paymentStatusText(payment, payable, t);
+  const contactRow = contacts.length > 0 && (
+    <div className="flex flex-wrap gap-2">
+      {contacts.map((contact) => (
+        <ContactLink key={contact.key} contact={contact} />
+      ))}
+    </div>
+  );
+
+  const status = paymentStatusText(payment, payable, t, cancelled);
   if (status) {
     return (
       <div className={`flex items-start gap-3 ${look.tile}`}>
-        {payment.state === "confirmed" ? (
+        {payment.state === "confirmed" && !cancelled ? (
           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-600 text-white">
             <CheckLineIcon className="h-3.5 w-3.5" strokeWidth={3} />
           </span>
@@ -209,6 +238,9 @@ export function CardTransferPanel({
         <div className="min-w-0">
           <p className={look.statusTitle}>{status.title}</p>
           <p className={look.statusBody}>{status.body}</p>
+          {asksShopForMoney(payment, cancelled) && contactRow && (
+            <div className="mt-3">{contactRow}</div>
+          )}
         </div>
       </div>
     );
@@ -248,14 +280,6 @@ export function CardTransferPanel({
       setPending(false);
     }
   };
-
-  const contactRow = contacts.length > 0 && (
-    <div className="flex flex-wrap gap-2">
-      {contacts.map((contact) => (
-        <ContactLink key={contact.key} contact={contact} />
-      ))}
-    </div>
-  );
 
   const claimLabel = pending ? t("common.sending") : t("payment.claim");
 

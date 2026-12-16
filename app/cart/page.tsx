@@ -690,7 +690,12 @@ export default function CartPage() {
   const payStage = payOrder ? paymentStage(payOrder) : null;
   const payStatus =
     payOrder?.payment && payStage && !paymentDue(payStage)
-      ? paymentStatusText(payOrder.payment, toAmount(payOrder.payable), t)
+      ? paymentStatusText(
+          payOrder.payment,
+          toAmount(payOrder.payable),
+          t,
+          payOrder.status === "Cancelled"
+        )
       : null;
   // With nothing else on the page "Toʼladim" / "Toʼlash" rides above the tab
   // bar; next to a basket that still has lines, the order bar keeps that place.

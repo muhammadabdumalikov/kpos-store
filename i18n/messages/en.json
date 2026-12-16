@@ -224,7 +224,11 @@
     "payFailed": "The payment page did not open, please try again",
     "receipt": "Open receipt",
     "refundedTitle": "Money refunded",
-    "refundedBody": "{amount} went back to your card."
+    "refundedBody": "{amount} went back to your card.",
+    "returnedTitle": "The store sent your money back",
+    "returnedBody": "If it has not reached your card, write to the store.",
+    "keptTitle": "The store still has your payment",
+    "keptBody": "Ask the store about a refund."
   },
   "catalog": {
     "title": "Catalog",

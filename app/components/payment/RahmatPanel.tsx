@@ -12,13 +12,21 @@ import { ClockIcon } from "../icons/DeliveryIcons";
 import { CheckLineIcon } from "../icons/ShopIcons";
 import RahmatIcon from "../icons/RahmatIcon";
 import { Money } from "../checkout/styles";
-import { ContactLink, TONES, paymentStatusText, type CardTransferTone } from "./CardTransferPanel";
+import {
+  ContactLink,
+  TONES,
+  asksShopForMoney,
+  paymentStatusText,
+  type CardTransferTone,
+} from "./CardTransferPanel";
 
 export interface RahmatPanelProps {
   /** The order's `payment` block; the panel is for Rahmat orders. */
   payment: StoreOrderPayment;
   /** The order's whole payable: what Rahmat asks for. */
   payable: number;
+  /** The order was cancelled: money that came in is kept or given back. */
+  cancelled?: boolean;
   /**
    * "Toʼlash": opens Rahmat's payment page. Resolves once the page is on its
    * way (or the order turned out paid); throws a StoreApiError otherwise.
@@ -45,6 +53,7 @@ export interface RahmatPanelProps {
 export function RahmatPanel({
   payment,
   payable,
+  cancelled = false,
   onPay,
   contacts = [],
   tone = "page",
@@ -65,12 +74,12 @@ export function RahmatPanel({
 
   if (payment.mode !== "rahmat" || !payment.state) return null;
 
-  const status = paymentStatusText(payment, payable, t);
+  const status = paymentStatusText(payment, payable, t, cancelled);
   if (status) {
     const receipt = payment.state === "confirmed" ? receiptLink(payment.receiptUrl) : null;
     return (
       <div className={`flex items-start gap-3 ${look.tile}`}>
-        {payment.state === "confirmed" ? (
+        {payment.state === "confirmed" && !cancelled ? (
           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-600 text-white">
             <CheckLineIcon className="h-3.5 w-3.5" strokeWidth={3} />
           </span>
@@ -82,6 +91,13 @@ export function RahmatPanel({
         <div className="min-w-0">
           <p className={look.statusTitle}>{status.title}</p>
           <p className={look.statusBody}>{status.body}</p>
+          {asksShopForMoney(payment, cancelled) && contacts.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {contacts.map((contact) => (
+                <ContactLink key={contact.key} contact={contact} />
+              ))}
+            </div>
+          )}
           {receipt && (
             <a
               href={receipt}

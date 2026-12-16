@@ -224,7 +224,11 @@
     "payFailed": "Toʼlov sahifasi ochilmadi, qayta urinib koʼring",
     "receipt": "Chekni ochish",
     "refundedTitle": "Pul qaytarildi",
-    "refundedBody": "{amount} kartangizga qaytarildi."
+    "refundedBody": "{amount} kartangizga qaytarildi.",
+    "returnedTitle": "Doʼkon pulni qaytardi",
+    "returnedBody": "Pul kartangizga tushmagan boʼlsa, doʼkonga yozing.",
+    "keptTitle": "Toʼlov doʼkonda qoldi",
+    "keptBody": "Pulni qaytarish haqida doʼkon bilan gaplashing."
   },
   "catalog": {
     "title": "Katalog",
