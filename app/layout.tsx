@@ -12,6 +12,7 @@ import { Tracking } from "./components/Tracking";
 import { getStoreInfo } from "../lib/store-api";
 import { storeAccentCss } from "../lib/store-accent";
 import { getStoreSlugServer } from "../lib/store-slug-server";
+import { FALLBACK_DESCRIPTION, FALLBACK_TITLE, shopWords } from "../lib/page-meta";
 import { BODY_SCROLL_SCRIPT } from "../lib/page-scroll";
 import { getSiteOrigin } from "../lib/site-url";
 import { SOHA_LOOKS, type SohaKey } from "../lib/soha-looks";
@@ -49,9 +50,6 @@ import {
 } from "./fonts";
 import "./globals.css";
 
-const FALLBACK_TITLE = "KPOS — Do‘kon";
-const FALLBACK_DESCRIPTION = "Mahsulotlar va xizmatlar";
-
 /**
  * The shop's name and tagline for the tab, search results and link previews
  * (Telegram, Instagram). Pages add their own title in front of the shop's
@@ -68,13 +66,7 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     return { ...base, title: FALLBACK_TITLE, description: FALLBACK_DESCRIPTION };
   }
-  const name = info.name?.trim() || FALLBACK_TITLE;
-  const description =
-    info.tagline?.trim() ||
-    (info.mode === "menu"
-      ? `${name} — menyu: taomlar, narxlar va kaloriya.`
-      : `${name} — onlayn do‘kon: mahsulotlar, narxlar va buyurtma.`);
-  const image = info.cover || info.logo || null;
+  const { name, description, image } = shopWords(info);
   return {
     ...base,
     title: { default: name, template: `%s · ${name}` },

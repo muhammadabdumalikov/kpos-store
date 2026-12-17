@@ -19,11 +19,3 @@ export async function getSiteOrigin(): Promise<string | null> {
   const local = hostname.endsWith(".localhost") || hostname.endsWith(".test");
   return `${local ? "http" : "https"}://${host}`;
 }
-
-/**
- * A string made safe to sit inside `<script type="application/ld+json">`:
- * JSON.stringify leaves `<`, which could close the script tag early.
- */
-export function jsonLd(value: unknown): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
-}

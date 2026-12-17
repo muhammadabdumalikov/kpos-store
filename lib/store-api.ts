@@ -2,7 +2,7 @@ const STORE_API_URL =
   process.env.NEXT_PUBLIC_STORE_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 /** Runtime base URL (client reads the public var; server uses the same). */
-function apiBase(): string {
+export function apiBase(): string {
   return (
     process.env.NEXT_PUBLIC_STORE_API_URL ||
     process.env.NEXT_PUBLIC_API_URL ||
@@ -237,6 +237,9 @@ export interface StoreInfo {
   /** Ad tracker ids (REKLAMA-KUZATUV.md §3). Older backends omit it: all off.
    *  Never used as sent: lib/tracking checks each against its strict format. */
   tracking?: StoreTracking | null;
+  /** The version of the shop's own UI (lib/own-ui), opened in place of these
+   *  pages. Null or absent: the shop has none, or it is switched off. */
+  ui?: string | null;
 }
 
 export interface StoreTracking {
