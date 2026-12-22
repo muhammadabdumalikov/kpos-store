@@ -8,7 +8,7 @@ import { HomeCard, type HomeCategory, type HomeProduct } from "../../HomeContent
 import { CardPhoto, type CardModel } from "../../ProductCard";
 import { StatePanel } from "../../StatePanel";
 import { ArrowRightIcon, BoxIcon } from "../../icons/ShopIcons";
-import { CategoryPhoto, SeeAll, SohaAbout, categoryHref, focus, gridLimits, useShopFace, type HomeProps, type IntroProps, type SohaParts } from "../parts";
+import { CategoryPhoto, CoverImg, SeeAll, SohaAbout, categoryHref, focus, gridLimits, useShopFace, type HomeProps, type IntroProps, type SohaParts } from "../parts";
 
 // Nafis: clothes, an evening menswear house, after the owner's own picture
 // (FORENZO, 2026-12-15), drawn as close to it as the shop's data allows: an
@@ -54,7 +54,7 @@ function CoverWords({ name, tagline }: { name: string; tagline: string | null })
         </p>
       )}
       {tagline && (
-        <p className={`mt-7 max-w-[9.5em] break-words font-head font-medium uppercase tracking-[0.01em] text-on-band lg:mt-10 ${lineSize(tagline)}`}>{tagline}</p>
+        <p className={`${name ? "mt-7 lg:mt-10" : ""} max-w-[9.5em] break-words font-head font-medium uppercase tracking-[0.01em] text-on-band ${lineSize(tagline)}`}>{tagline}</p>
       )}
       <span aria-hidden className="mt-7 block h-px w-14 bg-[#d4ad72]/80 lg:mt-9" />
       <div className="mt-7 lg:mt-9">
@@ -78,19 +78,17 @@ function AfterBar({ info }: IntroProps) {
   if (!covered) {
     return (
       <section className="-mx-4 keep-round bg-band px-6 pb-12 pt-10 lg:mx-0 lg:rounded-[14px] lg:mt-6 lg:px-16 lg:py-20">
-        <CoverWords name={face.name} tagline={face.tagline} />
+        {/* A cover shown apart, just above, has words of its own: the name is not said again under it. */}
+        <CoverWords name={info?.coverWhole ? "" : face.name} tagline={face.tagline} />
       </section>
     );
   }
   return (
     <section className="relative -mx-4 h-[min(68svh,600px)] min-h-[470px] keep-round overflow-hidden bg-band lg:mx-0 lg:mt-6 lg:h-[600px] lg:rounded-[14px] lg:min-h-0">
-      {/* eslint-disable-next-line @next/next/no-img-element -- shop pictures come from whatever host the shop's storage uses */}
-      <img
-        src={face.cover.url ?? undefined}
+      <CoverImg
+        cover={face.cover}
         alt=""
-        decoding="async"
         fetchPriority="high"
-        onError={face.cover.onError}
         className="nafis-photo absolute inset-0 h-full w-full object-cover object-[62%_center] lg:object-[center_22%]"
       />
       <div aria-hidden className="nafis-scrim absolute inset-0" />

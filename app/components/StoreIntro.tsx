@@ -1,7 +1,7 @@
 "use client";
 
 import type { StoreInfo } from "@/lib/store-api";
-import { DeliveryLine, useDeliveryLine, useShopImage } from "./shop-facts";
+import { CoverImg, DeliveryLine, useDeliveryLine, useShopCover, useShopImage } from "./shop-facts";
 import { isLogoOnly } from "./ShopMark";
 
 /**
@@ -74,16 +74,12 @@ export function StoreIntro({ info }: { info: StoreInfo | null }) {
 
 /** The shop's cover as a plain rounded picture under the search bar; no words on it. */
 export function StoreCover({ info }: { info: StoreInfo | null }) {
-  const cover = useShopImage(info?.cover);
-  if (!cover.url) return null;
+  const cover = useShopCover(info);
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={cover.url}
+    <CoverImg
+      cover={cover}
       alt=""
-      decoding="async"
       fetchPriority="high"
-      onError={cover.onError}
       className="mt-1 aspect-[358/190] w-full rounded-[16px] bg-gray-900/[0.035] object-cover lg:mt-6 lg:aspect-[4/1] lg:rounded-[28px]"
     />
   );

@@ -87,33 +87,39 @@ export type SohaLook = {
    * thumbnails under it.
    */
   gallery?: "side";
+  /**
+   * The block under the search bar finishes the bar's own band (Tuhfa's lid,
+   * Garaj's charcoal) or comes before the cover (Kitob's epigraph): a cover
+   * shown apart (app/components/WholeCover) then follows it, not the bar.
+   */
+  coverAfterBar?: boolean;
 };
 
 export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   // Oziq-ovqat: a delivery app. No hero; category tiles, three goods a row, price first.
-  bozor: { scheme: "light", page: "#ffffff", accent: "green", corner: "soft", bar: "field", phoneCols: 3, cols: 6 },
+  bozor: { scheme: "light", page: "#ffffff", accent: "green", corner: "soft", bar: "field", phoneCols: 3, cols: 6, coverAfterBar: true },
   // Qurilish mollari: a builders' merchant. Black band, yellow fields, square, ruled cells.
-  usta: { scheme: "light", page: "#ffffff", accent: "orange", corner: "square", bar: "field", phoneCols: 2, cols: 5 },
+  usta: { scheme: "light", page: "#ffffff", accent: "orange", corner: "square", bar: "field", phoneCols: 2, cols: 5, coverAfterBar: true },
   // Gul do'koni: the photo, a berry block under it, large pictures to swipe.
   guldasta: { scheme: "light", page: "#fbf7f1", accent: "rose", corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
   // Kosmetika: white and nude, a flared sans, small shelves with an outlined button.
   mayin: { scheme: "light", page: "#ffffff", accent: "rose", corner: "round", bar: "field", phoneCols: 2, cols: 5 },
   // Bolalar mahsulotlari: a violet band, pastel category squares, white cards in grey panels.
-  oynoqi: { scheme: "light", page: "#ffffff", accent: "violet", corner: "round", bar: "field", phoneCols: 2, cols: 5 },
+  oynoqi: { scheme: "light", page: "#ffffff", accent: "violet", corner: "round", bar: "field", phoneCols: 2, cols: 5, coverAfterBar: true },
   // Telefon va elektronika: a local electronics shop. Banner, framed deals, dense bordered cards.
   texno: { scheme: "light", page: "#ffffff", accent: "blue", corner: "soft", bar: "field", phoneCols: 2, cols: 5 },
   // Xo'jalik mollari: a price-led household shop. Quick links, a deals panel, price tags.
   rozgor: { scheme: "light", page: "#fffaf3", accent: "orange", corner: "soft", bar: "field", phoneCols: 2, cols: 5 },
   // Kitob do'koni: a book page. The tagline as an epigraph, covers on shelf lines, a serif throughout.
-  kitob: { scheme: "light", page: "#f7f1e5", accent: "red", corner: "soft", bar: "field", phoneCols: 3, cols: 6, searchHint: "home.bookSearch" },
+  kitob: { scheme: "light", page: "#f7f1e5", accent: "red", corner: "soft", bar: "field", phoneCols: 3, cols: 6, searchHint: "home.bookSearch", coverAfterBar: true },
   // Sport: a full photo with slanted condensed caps, edge-to-edge tiles.
   marafon: { scheme: "light", page: "#ffffff", accent: "graphite", corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
   // Sovg'alar: a ribbon-red lid, tall occasion cards hanging over its edge.
-  tuhfa: { scheme: "light", page: "#fbf4ea", accent: "red", corner: "round", bar: "field", phoneCols: 2, cols: 4 },
+  tuhfa: { scheme: "light", page: "#fbf4ea", accent: "red", corner: "round", bar: "field", phoneCols: 2, cols: 4, coverAfterBar: true },
   // Mebel: a quiet showroom. A room photo with light caps, photo tiles under label bars.
   uy: { scheme: "light", page: "#f6f3ee", accent: "graphite", corner: "square", bar: "field", phoneCols: 2, cols: 4 },
   // Avto ehtiyot qismlar: a parts counter. The search as the tool, a grouped catalogue, list rows.
-  garaj: { scheme: "light", page: "#ffffff", accent: "orange", corner: "soft", bar: "field", phoneCols: 1, cols: 3, counts: true, searchHint: "home.partSearchHint" },
+  garaj: { scheme: "light", page: "#ffffff", accent: "orange", corner: "soft", bar: "field", phoneCols: 1, cols: 3, counts: true, searchHint: "home.partSearchHint", coverAfterBar: true },
   // Kanselyariya: bright category tiles first, marker titles, ink-outlined cards.
   daftar: { scheme: "light", page: "#ffffff", accent: "blue", corner: "soft", bar: "field", phoneCols: 2, cols: 5 },
   // Kiyim: a shop app. The name centred, big category photos first, grey packshot tiles, black buttons.

@@ -10,7 +10,7 @@ import { storeContacts, type StoreContact } from "@/lib/store-contacts";
 import { onOrderLabel, stockOf } from "@/lib/stock";
 import type { HomeCategory, HomeProduct, HomeSection } from "../HomeContent";
 import type { CardModel } from "../ProductCard";
-import { useDeliveryLine, useFulfilmentLines, useShopImage, type FulfilmentLine } from "../shop-facts";
+import { CoverImg, useDeliveryLine, useFulfilmentLines, useShopCover, useShopImage, type FulfilmentLine, type ShopCover } from "../shop-facts";
 import { ClockIcon, PhoneIcon, StoreIcon, TruckIcon } from "../icons/DeliveryIcons";
 import { GridIcon, InstagramIcon, TelegramIcon } from "../icons/ShopIcons";
 
@@ -57,7 +57,7 @@ export type SohaParts = {
 };
 
 // The shop's facts live in ../shop-facts; a theme's file takes them from here.
-export { DeliveryLine, useDeliveryLine, useShopImage } from "../shop-facts";
+export { CoverImg, DeliveryLine, useDeliveryLine, useShopImage } from "../shop-facts";
 
 export const focus =
   "outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-page";
@@ -69,7 +69,7 @@ export function useShopFace(info: StoreInfo | null, orderLead: string | null = n
   const { t } = useTranslations();
   const handover = useFulfilmentLines(info);
   const delivery = useDeliveryLine(info);
-  const cover = useShopImage(info?.cover);
+  const cover = useShopCover(info);
   const logo = useShopImage(info?.logo);
   const facts: FulfilmentLine[] =
     orderLead === null
@@ -111,15 +111,12 @@ export function CategoryPhoto({ src, className, fit = "cover" }: { src: string |
 }
 
 /** The shop's cover as a plain picture: never any text on it. */
-export function CoverPhoto({ cover, className, priority = true }: { cover: ReturnType<typeof useShopImage>; className: string; priority?: boolean }) {
-  if (!cover.url) return null;
+export function CoverPhoto({ cover, className, priority = true }: { cover: ShopCover; className: string; priority?: boolean }) {
   return (
-    <img
-      src={cover.url}
+    <CoverImg
+      cover={cover}
       alt=""
-      decoding="async"
       {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
-      onError={cover.onError}
       className={`bg-panel object-cover ${className}`}
     />
   );

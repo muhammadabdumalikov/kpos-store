@@ -13,6 +13,7 @@ import {
   type HomeSection,
 } from "./components/HomeContent";
 import { StoreCover, StoreIntro } from "./components/StoreIntro";
+import { WholeCover } from "./components/WholeCover";
 import { MenuView } from "./components/menu/MenuView";
 import { SohaAfterBar, SohaIntro } from "./components/soha/SohaIntro";
 import { AfishaIntro, AfishaTicker, JurnalIntro, JurnalStrip, TungiIntro, TungiTicker } from "./components/themes/HomeTop";
@@ -35,6 +36,7 @@ import { SOHA_LOOKS } from "../lib/soha-looks";
 import { normalizeSohaKey, normalizeStoreTheme } from "../lib/store-theme";
 import { sampleProducts, withDemoPictures } from "../lib/theme-preview";
 import { getThemePreview } from "../lib/theme-preview-server";
+import { themeInfo } from "../lib/whole-cover";
 
 const HOME_PRODUCTS = 10;
 // Most categories that may each cost one extra request for a borrowed photo.
@@ -115,6 +117,9 @@ export default async function Home() {
 
   const savedInfo: StoreInfo | null = infoRes.status === "fulfilled" ? infoRes.value : null;
   const info: StoreInfo | null = savedInfo && preview ? { ...savedInfo, theme: preview } : savedInfo;
+  // A cover with words of its own is shown apart, whole; the theme then draws
+  // itself as for a shop without one.
+  const face = themeInfo(info);
   const theme = normalizeStoreTheme(info?.theme);
   // A trade theme (lib/soha-looks) draws its own top; `theme` is then "default".
   const soha = normalizeSohaKey(info?.theme);
@@ -213,7 +218,7 @@ export default async function Home() {
           delivery terms and carries the shop's name. */}
       {soha && (
         <>
-          <SohaIntro info={info} orderLead={sharedLead} />
+          <SohaIntro info={face} orderLead={sharedLead} />
           <MobileHeader store={info} home />
         </>
       )}
@@ -226,15 +231,16 @@ export default async function Home() {
       {theme === "jurnal" && (
         <>
           <JurnalStrip info={info} />
-          <MobileHeader store={info} overlay={Boolean(info?.cover)} />
-          <JurnalIntro info={info} />
+          <MobileHeader store={info} overlay={Boolean(face?.cover)} />
+          <WholeCover info={info} />
+          <JurnalIntro info={face} />
         </>
       )}
       {theme === "afisha" && (
         <>
           <AfishaTicker info={info} orderLead={sharedLead} />
           <MobileHeader store={info} />
-          <AfishaIntro info={info} />
+          <AfishaIntro info={face} />
         </>
       )}
       {theme === "tungi" && (
@@ -245,8 +251,12 @@ export default async function Home() {
       )}
 
       <main className="mx-auto max-w-7xl px-4 pb-[calc(var(--nav-total)_+_24px)] lg:pb-16">
-        {soha && !failed && <SohaAfterBar info={info} orderLead={sharedLead} />}
-        {theme === "default" && !soha && !failed && <StoreCover info={info} />}
+        {soha && !failed && !SOHA_LOOKS[soha].coverAfterBar && <WholeCover info={info} className="r-card mt-3 lg:mt-6" />}
+        {soha && !failed && <SohaAfterBar info={face} orderLead={sharedLead} />}
+        {soha && !failed && SOHA_LOOKS[soha].coverAfterBar && <WholeCover info={info} className="r-card mt-3 lg:mt-6" />}
+        {theme === "default" && !soha && !failed && <StoreCover info={face} />}
+        {/* Jurnal shows it under its header, above the headline. */}
+        {theme !== "jurnal" && !soha && !failed && <WholeCover info={info} className="mt-1 rounded-[16px] lg:mt-6 lg:rounded-[28px]" />}
         {theme === "tungi" && !failed && <TungiIntro info={info} product={tungiHero} />}
         {/* Not when the shop could not be opened: the error panel stands alone. */}
         {!failed && <BannerCarousel banners={banners} />}
@@ -259,7 +269,7 @@ export default async function Home() {
           sharedLead={sharedLead}
           counts={counts}
           hero={tungiHero}
-          info={info}
+          info={face}
         />
         <PlatformCredit store={info} phone />
         <CartBar />

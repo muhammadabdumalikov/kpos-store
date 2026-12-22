@@ -8,7 +8,7 @@ import { HomeCard, type HomeCategory, type HomeProduct } from "../../HomeContent
 import { CardPhoto, type CardModel } from "../../ProductCard";
 import { StatePanel } from "../../StatePanel";
 import { ArrowRightIcon, BoxIcon } from "../../icons/ShopIcons";
-import { CategoryPhoto, SeeAll, SohaAbout, categoryHref, focus, gridLimits, useShopFace, type HomeProps, type IntroProps, type SohaParts } from "../parts";
+import { CategoryPhoto, CoverImg, SeeAll, SohaAbout, categoryHref, focus, gridLimits, useShopFace, type HomeProps, type IntroProps, type SohaParts } from "../parts";
 
 // Atelye: clothes, after the tailoring houses' own shops (references from the
 // owner's research, 2026-12-15: Zegna Su Misura, VELMONT, Vörd, NORVEN,
@@ -75,8 +75,7 @@ function AfterBar({ info }: IntroProps) {
   return (
     <section className="relative -mx-4 h-[min(72svh,600px)] min-h-[440px] overflow-hidden bg-band lg:mx-0 lg:mt-6 lg:h-[560px] lg:min-h-0">
       {/* A wide screen crops a shop's upright photo hard: keep the upper part, where a model's face is. */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- shop pictures come from whatever host the shop's storage uses */}
-      <img src={face.cover.url ?? undefined} alt="" decoding="async" fetchPriority="high" onError={face.cover.onError} className="absolute inset-0 h-full w-full object-cover lg:object-[center_22%]" />
+      <CoverImg cover={face.cover} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover lg:object-[center_22%]" />
       <div aria-hidden className="atelye-scrim absolute inset-0" />
       <div className="absolute inset-x-0 bottom-0 px-4 pb-7 lg:inset-y-0 lg:flex lg:max-w-[52%] lg:flex-col lg:items-start lg:justify-center lg:px-14 lg:pb-0">
         {line}

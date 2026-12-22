@@ -222,6 +222,14 @@ export interface StoreInfo {
   logoOnly?: boolean;
   /** Wide picture across the top of the home page. */
   cover?: string | null;
+  /** The cover has text on it: it is shown uncropped, with nothing over it
+   *  (app/components/WholeCover). Older backends omit it; false without a cover. */
+  coverWhole?: boolean;
+  /** The uncropped cover's size, so its place is kept while it loads. */
+  coverSize?: { width: number; height: number } | null;
+  /** Shown in place of the cover on phones; null or absent = the cover there too. */
+  coverPhone?: string | null;
+  coverPhoneSize?: { width: number; height: number } | null;
   /** One line under the name, up to 140 characters. */
   tagline?: string | null;
   /** `instagram` and `telegram` are bare usernames, no "@" and no URL. */

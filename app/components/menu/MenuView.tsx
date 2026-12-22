@@ -16,8 +16,9 @@ import { PhoneIcon, PinIcon } from "../icons/DeliveryIcons";
 import { CloseIcon, CloudOffIcon, InstagramIcon, TelegramIcon } from "../icons/ShopIcons";
 import { PlatformCredit } from "../PlatformCredit";
 import { isLogoOnly } from "../ShopMark";
-import { useShopImage } from "../shop-facts";
+import { CoverImg, useShopCover, useShopImage } from "../shop-facts";
 import { StatePanel, pillSecondary } from "../StatePanel";
+import { WholeCoverPhoto } from "../WholeCover";
 
 /**
  * A kitchen's menu (lib/menu): the page the QR code on the table opens. Read
@@ -163,7 +164,10 @@ function useKcalLabel() {
 function MenuHeader({ info }: { info: StoreInfo | null }) {
   const { t } = useTranslations();
   const logo = useShopImage(info?.logo);
-  const cover = useShopImage(info?.cover);
+  const cover = useShopCover(info);
+  // A cover with words of its own: all of it, and nothing lies over its foot.
+  const whole = info?.coverWhole && cover.url ? info : null;
+  const lift = whole ? "mt-4" : "-mt-9 lg:-mt-12";
   const name = info?.name?.trim() || t("menu.title");
   const tagline = info?.tagline?.trim() || null;
   // A logo that spells the name stands alone; the name stays for screen readers.
@@ -184,24 +188,28 @@ function MenuHeader({ info }: { info: StoreInfo | null }) {
   return (
     <header className="relative">
       {/* The band is always there: the cover when the kitchen has one, else its brand colour. */}
-      <div
-        className={`relative overflow-hidden bg-gradient-to-br from-brand-500/30 to-brand-500/[0.08] dark:from-brand-400/30 dark:to-brand-400/[0.08] lg:mx-4 lg:mt-4 lg:rounded-[28px] ${
-          cover.url ? "h-[176px] sm:h-[220px] lg:h-[280px]" : "h-[104px] lg:h-[140px]"
-        }`}
-      >
-        {cover.url && (
-          // Plain <img>: shop pictures come from whatever host the shop's storage uses.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover.url} alt="" decoding="async" onError={cover.onError} className="h-full w-full object-cover" />
-        )}
-      </div>
+      {whole ? (
+        <div className="lg:mx-4 lg:mt-4">
+          <WholeCoverPhoto info={whole} cover={cover} className="lg:rounded-[28px]" />
+        </div>
+      ) : (
+        <div
+          className={`relative overflow-hidden bg-gradient-to-br from-brand-500/30 to-brand-500/[0.08] dark:from-brand-400/30 dark:to-brand-400/[0.08] lg:mx-4 lg:mt-4 lg:rounded-[28px] ${
+            cover.url ? "h-[176px] sm:h-[220px] lg:h-[280px]" : "h-[104px] lg:h-[140px]"
+          }`}
+        >
+          {cover.url && (
+            <CoverImg cover={cover} alt="" className="h-full w-full object-cover" />
+          )}
+        </div>
+      )}
       {/* Over the picture, so on a plate of their own. */}
       <div className="absolute right-3 top-3 z-10 flex items-center gap-0.5 rounded-full bg-white/90 p-0.5 shadow-sm backdrop-blur dark:bg-gray-900/85 lg:right-7 lg:top-7">
         <ThemeToggleButton />
         <LocaleSwitcher />
       </div>
 
-      <div className="relative -mt-6 rounded-t-[28px] bg-white px-4 dark:bg-gray-900 lg:mt-0 lg:rounded-none">
+      <div className={`relative bg-white px-4 dark:bg-gray-900 ${whole ? "" : "-mt-6 rounded-t-[28px] lg:mt-0 lg:rounded-none"}`}>
         {logo.url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -211,14 +219,14 @@ function MenuHeader({ info }: { info: StoreInfo | null }) {
             onError={logo.onError}
             className={
               logoOnly
-                ? "relative -mt-9 h-[72px] w-auto max-w-[220px] rounded-[20px] bg-white object-contain p-2 shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12"
-                : "relative -mt-9 h-[84px] w-[84px] rounded-full bg-white object-cover shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12 lg:h-24 lg:w-24"
+                ? `relative ${lift} h-[72px] w-auto max-w-[220px] rounded-[20px] bg-white object-contain p-2 shadow-sm ring-4 ring-white dark:ring-gray-900`
+                : `relative ${lift} h-[84px] w-[84px] rounded-full bg-white object-cover shadow-sm ring-4 ring-white dark:ring-gray-900 lg:h-24 lg:w-24`
             }
           />
         ) : (
           <div
             aria-hidden
-            className="relative -mt-9 flex h-[84px] w-[84px] items-center justify-center rounded-full bg-brand-500 text-[34px] font-extrabold leading-none text-white shadow-sm ring-4 ring-white dark:ring-gray-900 lg:-mt-12 lg:h-24 lg:w-24 lg:text-[38px]"
+            className={`relative ${lift} flex h-[84px] w-[84px] items-center justify-center rounded-full bg-brand-500 text-[34px] font-extrabold leading-none text-white shadow-sm ring-4 ring-white dark:ring-gray-900 lg:h-24 lg:w-24 lg:text-[38px]`}
           >
             {initial}
           </div>

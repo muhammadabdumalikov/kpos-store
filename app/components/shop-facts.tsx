@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
 import { normalizeFulfillment } from "@/lib/fulfillment";
@@ -58,6 +58,48 @@ export function useFulfilmentLines(info: StoreInfo | null): FulfilmentLine[] {
 export function useShopImage(src: string | null | undefined) {
   const [broken, setBroken] = useState(false);
   return { url: src && !broken ? src : null, onError: () => setBroken(true) };
+}
+
+export type ShopCover = { url: string | null; phone: string | null; onError: () => void };
+
+/**
+ * The shop's cover with the picture that stands in for it on phones, if the
+ * shop has one. A picture that fails gives way to the cover, a cover that
+ * fails to nothing.
+ */
+export function useShopCover(info: StoreInfo | null | undefined): ShopCover {
+  const [failed, setFailed] = useState(0);
+  const phone = (info?.cover && info.coverPhone) || null;
+  return {
+    url: info?.cover && failed < (phone ? 2 : 1) ? info.cover : null,
+    phone: failed === 0 ? phone : null,
+    // The step after the one on screen, so one failure reported twice counts once.
+    onError: () => setFailed(failed + 1),
+  };
+}
+
+/** The cover as an <img>: the phone's own picture up to the wide layout (1024px). */
+export function CoverImg({ cover, size, ...img }: { cover: ShopCover; size?: { width: number; height: number } | null } & React.ImgHTMLAttributes<HTMLImageElement>) {
+  const ref = useRef<HTMLImageElement>(null);
+  const { url, phone, onError } = cover;
+  // The page arrives drawn: a picture that failed before React took over has
+  // already sent its error event, to nobody.
+  useEffect(() => {
+    const el = ref.current;
+    if (el?.currentSrc && el.complete && el.naturalWidth === 0) onError();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the picture changes
+  }, [url, phone]);
+  if (!url) return null;
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- shop pictures come from whatever host the shop's storage uses; the caller passes the alt
+  const picture = <img ref={ref} src={url} onError={onError} decoding="async" {...img} />;
+  if (!phone) return picture;
+  return (
+    // "contents": the <img> stays the layout's own child, as without a phone picture.
+    <picture className="contents">
+      <source media="(max-width: 1023px)" srcSet={phone} width={size?.width} height={size?.height} />
+      {picture}
+    </picture>
+  );
 }
 
 /**

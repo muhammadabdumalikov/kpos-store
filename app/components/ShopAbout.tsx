@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- shop pictures come from whatever host the shop's storage uses */
 
 import { useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
@@ -8,6 +7,7 @@ import type { StoreInfo } from "@/lib/store-api";
 import type { StoreTheme } from "@/lib/store-theme";
 import { PhoneIcon, StoreIcon, TruckIcon } from "./icons/DeliveryIcons";
 import { InstagramIcon, TelegramIcon } from "./icons/ShopIcons";
+import { CoverImg } from "./shop-facts";
 import { useShopFace } from "./soha/parts";
 import { afishaCaps, jurnalCaps } from "./themes/classes";
 
@@ -75,7 +75,7 @@ export function ShopAbout({ info, orderLead = null }: { info: StoreInfo | null; 
   return (
     <section aria-labelledby="home-about" className={look.wrap}>
       {cover?.url && (
-        <img src={cover.url} alt="" loading="lazy" decoding="async" onError={cover.onError} className="mb-4 aspect-[5/2] w-full rounded-[18px] object-cover lg:aspect-[5/1]" />
+        <CoverImg cover={cover} alt="" loading="lazy" className="mb-4 aspect-[5/2] w-full rounded-[18px] object-cover lg:aspect-[5/1]" />
       )}
       <h2 id="home-about" className={look.title}>
         {t("home.about")}

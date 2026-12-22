@@ -10,7 +10,7 @@ import type { StoreInfo } from "@/lib/store-api";
 import { onOrderLabel } from "@/lib/stock";
 import type { HomeProduct } from "../HomeContent";
 import { STORE_HERO_ID } from "../MobileHeader";
-import { useDeliveryLine, useFulfilmentLines, useShopImage } from "../shop-facts";
+import { CoverImg, useDeliveryLine, useFulfilmentLines, useShopCover } from "../shop-facts";
 
 // The top of the home page in each storefront theme: the shop's face, from
 // the shop's own data only. Every block hides when its data is missing. How
@@ -60,7 +60,7 @@ function headlineSize(text: string) {
  */
 export function JurnalIntro({ info }: { info: StoreInfo | null }) {
   const { t } = useTranslations();
-  const cover = useShopImage(info?.cover);
+  const cover = useShopCover(info);
   if (!info?.name) return null;
 
   const tagline = info.tagline?.trim() || null;
@@ -87,12 +87,10 @@ export function JurnalIntro({ info }: { info: StoreInfo | null }) {
         // The box keeps the white header readable even if the photo fails.
         <div id={STORE_HERO_ID} className="relative h-[min(82svh,560px)] min-h-[420px] w-full overflow-hidden bg-gray-900 lg:h-[min(76vh,720px)]">
           {cover.url && (
-            <img
-              src={cover.url}
+            <CoverImg
+              cover={cover}
               alt=""
-              decoding="async"
               fetchPriority="high"
-              onError={cover.onError}
               className="absolute inset-0 h-full w-full object-cover"
             />
           )}
@@ -169,7 +167,7 @@ export function AfishaTicker({ info, orderLead = null }: { info: StoreInfo | nul
  * cover edge to edge between rules. No photo text, no button.
  */
 export function AfishaIntro({ info }: { info: StoreInfo | null }) {
-  const cover = useShopImage(info?.cover);
+  const cover = useShopCover(info);
   if (!info?.name) return null;
   const tagline = info.tagline?.trim() || null;
 
@@ -192,12 +190,10 @@ export function AfishaIntro({ info }: { info: StoreInfo | null }) {
         </div>
       </div>
       {cover.url && (
-        <img
-          src={cover.url}
+        <CoverImg
+          cover={cover}
           alt=""
-          decoding="async"
           fetchPriority="high"
-          onError={cover.onError}
           className="block aspect-[3/2] w-full border-b border-gray-900 object-cover lg:aspect-[7/2]"
         />
       )}
