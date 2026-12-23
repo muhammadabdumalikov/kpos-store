@@ -1,8 +1,9 @@
 // A theme's own pictures. A theme like Javon is built around a few campaign
 // photos, each in a fixed place ("slot") on the home page. The shop fills them
 // with its own goods: the AI image generator sets one of the shop's products in
-// a scene, from the product's photo (the prompts live with the backend). Every
-// picture therefore shows something the shop sells, and leads to it.
+// a scene, from the product's photo (the prompts live with the backend), and
+// the picture leads to that product. Or the shop puts in a picture of its own,
+// which may name a product or not.
 //
 // A slot is a place and a shape, never a scene. The scene follows from the
 // product, or the picture is a lie the shopper sees at once: a fabric runner
@@ -19,18 +20,21 @@
 import type { StoreInfo } from "./store-api";
 
 /** `hero`: a cut-out, 1:1. `wide`: the width of the screen, 16:9. `first`, `second`: among the cards, 4:5. */
-export type MediaSlot = "hero" | "wide" | "first" | "second";
+export const MEDIA_SLOTS = ["hero", "wide", "first", "second"] as const;
+export type MediaSlot = (typeof MEDIA_SLOTS)[number];
 
 export type ThemeShot = {
   src: string;
-  /** The product in the picture; null for a template's sample. */
+  /** The product in the picture; null when it names none. */
   productId: string | null;
   /**
-   * `hero` only: how far down the picture the subject starts, 0–1. The picture
-   * comes with its backdrop taken off: the page paints the theme's own studio
-   * colour, at any width, and the shop's name stands between the two.
+   * `hero` only: how far down the picture the subject starts, 0–1. It comes cut
+   * out of its backdrop: the page paints the theme's own studio colour, at any
+   * width, and the shop's name stands between the two.
    */
   top?: number | null;
+  /** The shop's own picture: whole, with its background and in its own colours. */
+  own?: boolean;
 };
 
 export type ThemeMedia = Partial<Record<MediaSlot, ThemeShot | null>>;
@@ -51,9 +55,12 @@ const TEMPLATE_MEDIA: Record<string, ThemeMedia> = {
   },
 };
 
-/** The pictures this page draws: the shop's own, else the samples in a preview. */
-export function themeMedia(info: StoreInfo | null | undefined, preview: string | null): ThemeMedia {
-  const own = info?.themeMedia;
+/**
+ * The pictures this page draws: the shop's own, else the samples in a preview.
+ * `picked`: the combination the owner is trying in the preview (lib/preview-media).
+ */
+export function themeMedia(info: StoreInfo | null | undefined, preview: string | null, picked: ThemeMedia | null = null): ThemeMedia {
+  const own = picked ?? info?.themeMedia;
   if (own && Object.values(own).some(Boolean)) return own;
   return (preview && TEMPLATE_MEDIA[preview]) || {};
 }

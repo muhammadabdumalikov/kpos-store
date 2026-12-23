@@ -3,12 +3,11 @@
 
 import Link from "@/app/components/ShopLink";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { usePreviewTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import { cutout, type Cutout } from "@/lib/cutout";
 import { stockOf } from "@/lib/stock";
 import type { StoreInfo } from "@/lib/store-api";
-import { themeMedia } from "@/lib/theme-media";
+import { useThemeMedia } from "@/lib/preview-media";
 import type { HomeProduct } from "../../HomeContent";
 import { STORE_HERO_ID } from "../../MobileHeader";
 import { ChevronRightIcon } from "../../icons/ShopIcons";
@@ -26,14 +25,18 @@ import { PairLabel, useShotPair } from "./javon-pair";
 // product in the same place at the same size (--product in soha/javon.css). A shop that has not made the picture yet gets the newest pair whose
 // photo can be cut out in the browser (lib/cutout), in a light studio: what a
 // quick cut leaves of the photo's white ground does not show there.
+//
+// The shop may put in a photo of its own instead. It keeps its background and
+// fills the whole top, darkened a little, and the name and the header are white
+// on it.
 
 /** Products tried for the stand-in, newest first. */
 const CANDIDATES = 8;
 
 export function JavonHero({ info, products }: { info: StoreInfo; products: HomeProduct[] }) {
   const { t } = useTranslations();
-  const preview = usePreviewTheme();
-  const shot = themeMedia(info, preview).hero ?? null;
+  const shot = useThemeMedia(info).hero ?? null;
+  const photo = shot?.own === true;
   const shown = useShotPair(shot, products);
   const stand = useStandIn(products, shot === null);
   const pair = shot ? shown : (stand?.product ?? null);
@@ -44,12 +47,20 @@ export function JavonHero({ info, products }: { info: StoreInfo; products: HomeP
       id={STORE_HERO_ID}
       aria-label={t("home.newArrivals")}
       className="hero -mx-4 lg:mx-0"
+      data-photo={photo || undefined}
     >
-      <div className="hero-scene" style={shot ? ({ "--top": shot.top ?? 0.24 } as CSSProperties) : undefined}>
+      <div className="hero-scene" style={shot && !photo ? ({ "--top": shot.top ?? 0.24 } as CSSProperties) : undefined}>
         {info.name && <JavonName text={info.name} />}
         {shot && (
           <Picture href={pair && `/products/${pair.id}`} name={pair?.name}>
-            <img className="hero-shot" src={shot.src} alt={pair?.name ?? ""} fetchPriority="high" draggable={false} />
+            <img
+              key={shot.src}
+              className={photo ? "hero-photo" : "hero-shot"}
+              src={shot.src}
+              alt={pair?.name ?? ""}
+              fetchPriority="high"
+              draggable={false}
+            />
           </Picture>
         )}
         {!shot && stand && (

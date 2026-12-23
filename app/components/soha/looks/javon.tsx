@@ -3,12 +3,12 @@
 /* eslint-disable @next/next/no-img-element -- campaign pictures, stored at the size of their place */
 
 import Link from "@/app/components/ShopLink";
-import type { CSSProperties } from "react";
-import { usePreviewTheme } from "@/context/StoreThemeContext";
+import { useEffect, type CSSProperties } from "react";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
 import { formatAmount } from "@/lib/format";
-import { themeMedia, type ThemeShot } from "@/lib/theme-media";
+import { usePickedMedia, useThemeMedia } from "@/lib/preview-media";
+import type { MediaSlot, ThemeShot } from "@/lib/theme-media";
 import { AddControl, CartCount } from "../../AddControl";
 import { HomeCard, type HomeProduct } from "../../HomeContent";
 import { CardPhoto, type CardModel } from "../../ProductCard";
@@ -114,15 +114,22 @@ function Sort() {
 }
 
 /** A picture of one of the shop's pairs, its name and price on it, leading to it. */
-function Shot({ shot, held, className, big = false }: { shot: ThemeShot; held: HomeProduct[]; className: string; big?: boolean }) {
+function Shot({ slot, shot, held, className, big = false }: { slot: MediaSlot; shot: ThemeShot; held: HomeProduct[]; className: string; big?: boolean }) {
   const { t } = useTranslations();
   const { format, partsFrom } = usePrice();
   const pair = useShotPair(shot, held);
   const from = pair?.priceFrom ? partsFrom(pair.price) : null;
   const picture = <img src={shot.src} alt="" loading="lazy" decoding="async" draggable={false} />;
-  if (!pair) return <div className={`shot ${className}`}>{picture}</div>;
+  const place = { "data-slot": slot, "data-own": shot.own || undefined };
+  if (!pair) {
+    return (
+      <div className={`shot ${className}`} {...place}>
+        {picture}
+      </div>
+    );
+  }
   return (
-    <Link href={`/products/${pair.id}`} className={`shot ${className} ${focus}`}>
+    <Link href={`/products/${pair.id}`} className={`shot ${className} ${focus}`} {...place}>
       {picture}
       <span className="shot-what">
         <strong className="line-clamp-3 break-words">{pair.name}</strong>
@@ -138,15 +145,26 @@ function Shot({ shot, held, className, big = false }: { shot: ThemeShot; held: H
   );
 }
 
+/** In the dashboard's preview: goes to the place whose picture the owner has just changed. */
+function useLook() {
+  const { look } = usePickedMedia();
+  useEffect(() => {
+    if (!look) return;
+    if (look.slot === "hero") window.scrollTo({ top: 0, behavior: "smooth" });
+    else document.querySelector(`[data-slot="${look.slot}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [look]);
+}
+
 /** Cards beside a tall picture on a wide screen: two rows of two. */
 const BESIDE = 4;
 const COLS = 4;
 
 function Home({ info, categories, products, sections, total, sharedLead, banners = [] }: HomeProps) {
   const { t } = useTranslations();
-  const media = themeMedia(info, usePreviewTheme());
+  const media = useThemeMedia(info);
+  useLook();
   const held = [...products, ...sections.flatMap((s) => s.products)];
-  const tall = [media.first, media.second].filter((s): s is ThemeShot => Boolean(s));
+  const tall = (["first", "second"] as const).flatMap((slot) => (media[slot] ? [{ slot, shot: media[slot] }] : []));
   // A tall picture needs its four cards beside it, or the grid has holes.
   const shots = tall.slice(0, Math.floor(products.length / BESIDE));
   const rest = (products.length - shots.length * BESIDE) % COLS;
@@ -185,9 +203,9 @@ function Home({ info, categories, products, sections, total, sharedLead, banners
         )}
         {products.length > 0 ? (
           <div className="javon-grid">
-            {shots.flatMap((shot, i) => [
+            {shots.flatMap(({ slot, shot }, i) => [
               ...products.slice(i * BESIDE, (i + 1) * BESIDE).map(card),
-              <Shot key={shot.src} shot={shot} held={held} className={`shot--tall shot--tall-${i + 1}`} />,
+              <Shot key={slot} slot={slot} shot={shot} held={held} className={`shot--tall shot--tall-${i + 1}`} />,
             ])}
             {products.slice(shots.length * BESIDE).map(card)}
             {total > products.length && (
@@ -203,7 +221,7 @@ function Home({ info, categories, products, sections, total, sharedLead, banners
         )}
       </section>
 
-      {media.wide && <Shot shot={media.wide} held={held} className="shot--wide" big />}
+      {media.wide && <Shot slot="wide" shot={media.wide} held={held} className="shot--wide" big />}
       <JavonBanners banners={banners} />
       <SohaAbout info={info} orderLead={sharedLead} />
     </>

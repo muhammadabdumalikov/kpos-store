@@ -18,6 +18,8 @@ export const PREVIEW_PARAM = "preview_theme";
 export const PREVIEW_HEADER = "x-kpos-preview-theme";
 /** What the previewed page tells the dashboard once it has drawn itself. */
 export const PREVIEW_MESSAGE = "kpos-theme-preview";
+/** What the dashboard tells the page: the theme pictures to try, by id (lib/preview-media). */
+export const PREVIEW_MEDIA_MESSAGE = "kpos-theme-media";
 
 /** A theme key the storefront can draw ("default" included), or null. */
 export function previewThemeKey(value: unknown): string | null {

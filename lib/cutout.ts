@@ -18,15 +18,19 @@
 //   its bottom edge is given back.
 // - What is left is tidied as a shape: crumbs dropped, bites closed, the edge
 //   softened.
+// - Where the product meets the ground its shadow cannot be told from the
+//   product, and a cut there leaves pale and ragged patches. On a pale ground
+//   that strip is not cut: the photo is laid over the studio like a
+//   transparency (multiply), where white is nothing and a shadow only darkens.
 // - When much of the product went with the background all the same (a white
 //   shoe on light grey), the cut is thrown away: null, as above.
 // - The result is trimmed to the product, so every product stands at the same
 //   width whatever margin its photo had.
 
 export type Cutout = {
-  /** An object URL of the trimmed product on transparency. */
+  /** An object URL of the trimmed product, with its shadow on a pale ground, on transparency. */
   url: string;
-  /** Height over width of the trimmed product. */
+  /** Height over width of the trimmed picture. */
   ratio: number;
 };
 
@@ -47,6 +51,16 @@ const CRUMB = 0.05; // a piece smaller than this share of the largest one is not
 const CLOSE = 7; // bites and slits up to twice this wide are filled back (at 520 px)
 const RIM = 1.6; // the background's light rim taken off all round (at 520 px)
 const LOST = 0.2; // more than this much shaded picture lost beside the product's upper half: a cut gone wrong
+const GROUND = [0xd5, 0xda, 0xdc]; // the studio: --ground in app/soha/javon.css
+// The strip left to the blend, up from the shape's lower edge, as a share of the
+// product's height: all of it below the first, none above the second.
+const STRIP = [0.1, 0.2];
+const STRIP_SOFT = 6; // passes of smoothing over the strip
+const PALE = 185; // a ground darker than this in any channel hides its shadows: cut as it is
+const NEUTRAL = 14; // ... and so does one with a colour of its own
+const NOISE = 0.035; // darker than the ground by less than this is the ground
+const FADE = 0.08; // the blend fades out over this much of the photo at its edges
+const SEEN = 4; // of 255: fainter than this is not part of the picture
 
 const cache = new Map<string, Promise<Cutout | null>>();
 
@@ -145,8 +159,17 @@ function dropCrumbs(mask: Uint8Array, w: number, h: number) {
   for (let i = 0; i < mask.length; i++) if (mask[i] && sizes[label[i]] < least) mask[i] = 0;
 }
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+type Shape = {
+  /** 0–1 per pixel. */
+  mask: Float32Array;
+  /** The background's colour; null = the photo came without one. */
+  bg: number[] | null;
+};
+
 /** The product's shape in a photo as a soft mask (0–1), or null when it cannot be told from the background. */
-function shape(px: Uint8ClampedArray, w: number, h: number): Float32Array | null {
+function shape(px: Uint8ClampedArray, w: number, h: number): Shape | null {
   const n = w * h;
   // The measures above are for a photo of 520 px.
   const zoom = Math.max(w, h) / 520;
@@ -159,7 +182,7 @@ function shape(px: Uint8ClampedArray, w: number, h: number): Float32Array | null
 
   if (border.filter((i) => px[i * 4 + 3] < 16).length >= border.length * BORDER_SHARE) {
     // Already on transparency: its own alpha is the shape.
-    return Float32Array.from({ length: n }, (_, i) => px[i * 4 + 3] / 255);
+    return { mask: Float32Array.from({ length: n }, (_, i) => px[i * 4 + 3] / 255), bg: null };
   }
 
   // Smoothed a little, more in a bigger picture: a JPEG's noise must neither stop the flood nor let it through.
@@ -260,10 +283,28 @@ function shape(px: Uint8ClampedArray, w: number, h: number): Float32Array | null
 
   // The edge, softened and drawn in by half a pixel, off the background's rim.
   const soft = smooth(smooth(Float32Array.from(mask), w, h), w, h);
-  return soft.map((v) => {
-    const k = Math.min(1, Math.max(0, (v - 0.42) / 0.5));
+  const edge = soft.map((v) => {
+    const k = clamp01((v - 0.42) / 0.5);
     return k * k * (3 - 2 * k);
   });
+  return { mask: edge, bg };
+}
+
+/** The strip along the shape's lower edge, where product and shadow meet: 0–1 per pixel. */
+function contact(mask: Float32Array, w: number, h: number, top: number, bottom: number): Float32Array {
+  const tall = bottom - top + 1;
+  let strip: Float32Array = new Float32Array(w * h);
+  for (let x = 0; x < w; x++) {
+    let foot = bottom;
+    while (foot >= top && mask[foot * w + x] < 0.5) foot--;
+    if (foot < top) continue;
+    // Not in the upper half: what ends there is not on the ground.
+    for (let y = Math.ceil(top + tall / 2); y < h; y++) {
+      strip[y * w + x] = clamp01((STRIP[1] - (foot - y) / tall) / (STRIP[1] - STRIP[0]));
+    }
+  }
+  for (let k = 0; k < STRIP_SOFT; k++) strip = smooth(strip, w, h);
+  return strip;
 }
 
 /** The photo drawn with its longest side at most `side`. */
@@ -283,8 +324,9 @@ async function cut(src: string): Promise<Cutout | null> {
   await idle();
   const small = draw(img, SHAPE);
   if (!small) return null;
-  const mask = shape(small.frame.data, small.w, small.h);
-  if (!mask) return null;
+  const found = shape(small.frame.data, small.w, small.h);
+  if (!found) return null;
+  const { mask, bg } = found;
 
   // The product's box, as shares of the photo.
   let [top, bottom, left, right] = [small.h, -1, small.w, -1];
@@ -306,6 +348,11 @@ async function cut(src: string): Promise<Cutout | null> {
   const kx = small.w / full.w;
   const ky = small.h / full.h;
   const px = full.frame.data;
+  const blend = bg !== null && Math.min(...bg) > PALE && Math.max(...bg) - Math.min(...bg) < NEUTRAL;
+  const strip = blend ? contact(mask, small.w, small.h, top, bottom) : null;
+  // The picture's edges, in the photo's own pixels.
+  let [t, b, l, r] = [Math.floor(top / ky), Math.ceil((bottom + 1) / ky), Math.floor(left / kx), Math.ceil((right + 1) / kx)];
+  const lit = [1, 1, 1];
   for (let y = 0; y < full.h; y++) {
     const sy = Math.min(small.h - 1, Math.max(0, (y + 0.5) * ky - 0.5));
     const y0 = Math.floor(sy);
@@ -314,20 +361,46 @@ async function cut(src: string): Promise<Cutout | null> {
       const sx = Math.min(small.w - 1, Math.max(0, (x + 0.5) * kx - 0.5));
       const x0 = Math.floor(sx);
       const x1 = Math.min(small.w - 1, x0 + 1);
-      const up = mask[y0 * small.w + x0] * (1 - sx + x0) + mask[y0 * small.w + x1] * (sx - x0);
-      const down = mask[y1 * small.w + x0] * (1 - sx + x0) + mask[y1 * small.w + x1] * (sx - x0);
-      const o = (y * full.w + x) * 4 + 3;
-      px[o] = Math.min(px[o], Math.round((up * (1 - sy + y0) + down * (sy - y0)) * 255));
+      const at = (v: Float32Array) =>
+        (v[y0 * small.w + x0] * (1 - sx + x0) + v[y0 * small.w + x1] * (sx - x0)) * (1 - sy + y0) +
+        (v[y1 * small.w + x0] * (1 - sx + x0) + v[y1 * small.w + x1] * (sx - x0)) * (sy - y0);
+      const o = (y * full.w + x) * 4;
+      const a = at(mask);
+      if (!strip || !bg) {
+        px[o + 3] = Math.min(px[o + 3], Math.round(a * 255));
+        continue;
+      }
+      const cut = a * (1 - at(strip));
+      // The photo over the studio: how much of the ground's light is left in
+      // each channel, as one see-through colour that gives the same result.
+      for (let c = 0; c < 3; c++) lit[c] = Math.min(1, px[o + c] / bg[c]);
+      const dark = Math.min(lit[0], lit[1], lit[2]);
+      const edge = Math.min(x / full.w, 1 - x / full.w, 1 - y / full.h) / FADE;
+      const under = clamp01((1 - dark - NOISE) / (1 - NOISE)) * clamp01(edge);
+      const alpha = cut + (1 - cut) * under;
+      for (let c = 0; c < 3 && alpha > 0; c++) {
+        // Under a soft edge the background's share of the colour is taken out.
+        const own = a > 0.05 && a < 0.995 ? (px[o + c] - (1 - a) * bg[c]) / a : px[o + c];
+        const tint = dark < 1 ? ((lit[c] - dark) / (1 - dark)) * GROUND[c] : 0;
+        px[o + c] = Math.round((cut * Math.min(255, Math.max(0, own)) + (1 - cut) * under * tint) / alpha);
+      }
+      px[o + 3] = Math.min(px[o + 3], Math.round(alpha * 255));
+      if (px[o + 3] > SEEN) {
+        if (y < t) t = y;
+        if (y >= b) b = y + 1;
+        if (x < l) l = x;
+        if (x >= r) r = x + 1;
+      }
     }
   }
   full.ctx.putImageData(full.frame, 0, 0);
 
   const pad = 2;
-  const x = Math.max(0, Math.floor(left / kx) - pad);
-  const y = Math.max(0, Math.floor(top / ky) - pad);
+  const x = Math.max(0, l - pad);
+  const y = Math.max(0, t - pad);
   const out = document.createElement("canvas");
-  out.width = Math.min(full.w, Math.ceil((right + 1) / kx) + pad) - x;
-  out.height = Math.min(full.h, Math.ceil((bottom + 1) / ky) + pad) - y;
+  out.width = Math.min(full.w, r + pad) - x;
+  out.height = Math.min(full.h, b + pad) - y;
   out.getContext("2d")?.drawImage(full.canvas, x, y, out.width, out.height, 0, 0, out.width, out.height);
   const blob = await new Promise<Blob | null>((resolve) => out.toBlob(resolve, "image/webp", 0.92));
   if (!blob) return null;

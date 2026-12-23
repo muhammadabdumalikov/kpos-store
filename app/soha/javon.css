@@ -534,7 +534,7 @@
   --name-tall: .21;
   --cap: .711; /* the capitals' height in the headline font */
   --track: -.03em;
-  --ground: #d5dadc; /* the theme's studio: the same in every shop */
+  --ground: #d5dadc; /* the theme's studio: the same in every shop (also GROUND in lib/cutout.ts) */
   --product: .5; /* how much of a picture's width the product takes: PRODUCT_WIDTH in pimpo-backend theme-cutout.ts */
   position: relative;
   color: var(--color-ink);
@@ -610,6 +610,36 @@
   translate: -50% 0;
   filter: drop-shadow(0 22px 20px rgb(0 0 0 / .2));
 }
+/* The shop's own photo with its background: it fills the scene, and the name
+   and the header stand on it in white. The shade is what keeps them readable
+   on any photo, a white one included. */
+:root[data-theme="javon"] .hero[data-photo] .hero-scene {
+  background: #2a2d30;
+  color: #fff;
+}
+:root[data-theme="javon"] .hero[data-photo] .hero-picture {
+  z-index: -1;
+}
+:root[data-theme="javon"] .hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="javon"] .hero[data-photo] .hero-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(12 13 15 / .62), rgb(12 13 15 / .4) 34%, rgb(12 13 15 / .06) 62%, transparent);
+}
+/* The name is not in the way of the photo's link. */
+:root[data-theme="javon"] .hero[data-photo] .hero-name {
+  pointer-events: none;
+}
+:root[data-theme="javon"] body:has(.hero[data-photo]) .javon-bar[data-dark] {
+  color: #fff;
+}
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme="javon"] .hero-name[data-ready] .hero-line > span {
     animation: hero-name .8s var(--javon-ease) both;
@@ -621,7 +651,7 @@
   }
   /* The letters sink behind the shoes as the page moves on. */
   @supports (animation-timeline: scroll()) {
-    :root[data-theme="javon"] .hero-name {
+    :root[data-theme="javon"] .hero:not([data-photo]) .hero-name {
       animation: hero-sink linear both;
       animation-timeline: scroll(root);
       animation-range: 0 90svh;
@@ -803,6 +833,20 @@
   :root[data-theme="javon"] .hero-stand {
     bottom: 9%;
     width: min(56%, calc(56svh / var(--ratio)));
+  }
+  /* Clear of the price card in the corner. */
+  :root[data-theme="javon"] .hero:has(.pair-label) .hero-stand {
+    left: 46%;
+    width: min(50%, calc(56svh / var(--ratio)));
+  }
+  /* Here the shop's line stands on the photo too. */
+  :root[data-theme="javon"] .hero[data-photo] {
+    color: #fff;
+  }
+  :root[data-theme="javon"] .hero[data-photo] .hero-picture::after {
+    background:
+      linear-gradient(180deg, rgb(12 13 15 / .62), rgb(12 13 15 / .4) 34%, rgb(12 13 15 / .04) 58%, transparent),
+      linear-gradient(20deg, rgb(12 13 15 / .6), transparent 34%);
   }
   :root[data-theme="javon"] .hero-side {
     position: absolute;
@@ -1271,6 +1315,28 @@
   font-size: clamp(30px, 8.4vw, 42px);
   line-height: 1.02;
 }
+/* The shop's own pictures: in their own colours, and whole. On a narrow screen
+   the wide one stands above its words, not cut to an upright frame. */
+:root[data-theme="javon"] .shot[data-own] > img {
+  filter: none;
+}
+:root[data-theme="javon"] .shot--wide[data-own] {
+  aspect-ratio: auto;
+}
+:root[data-theme="javon"] .shot--wide[data-own] > img {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+:root[data-theme="javon"] .shot--wide[data-own]::after {
+  content: none;
+}
+:root[data-theme="javon"] .shot--wide[data-own] .shot-what {
+  position: static;
+  padding: 22px 16px 28px;
+}
 :root[data-theme="javon"] .shot-go {
   display: inline-flex;
   align-items: center;
@@ -1300,6 +1366,22 @@
   }
   :root[data-theme="javon"] .shot--wide::after {
     content: none;
+  }
+  :root[data-theme="javon"] .shot--wide[data-own] {
+    aspect-ratio: 16 / 9;
+  }
+  :root[data-theme="javon"] .shot--wide[data-own] > img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  :root[data-theme="javon"] .shot--wide[data-own] .shot-what {
+    position: absolute;
+    padding: 0;
+  }
+  :root[data-theme="javon"] a.shot--wide[data-own]::after {
+    content: "";
+    inset: 0;
+    background: linear-gradient(90deg, rgb(10 11 12 / .66), rgb(10 11 12 / .3) 36%, transparent 62%);
   }
   :root[data-theme="javon"] .shot--wide .shot-what {
     top: 0;
