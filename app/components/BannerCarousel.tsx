@@ -3,6 +3,7 @@
 
 import Link from "@/app/components/ShopLink";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSohaLook } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import type { StoreBanner } from "@/lib/store-api";
 import { ChevronRightIcon } from "./icons/ShopIcons";
@@ -21,6 +22,7 @@ const ROTATE_MS = 5000;
  * shows here: 2:1 on a phone, cropped to 3:1 on a wide screen.
  */
 export function BannerCarousel({ banners }: { banners: StoreBanner[] }) {
+  const soha = useSohaLook();
   const { t } = useTranslations();
   const stripRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -54,7 +56,8 @@ export function BannerCarousel({ banners }: { banners: StoreBanner[] }) {
     return () => clearInterval(timer);
   }, [many, paused, index, goTo]);
 
-  if (banners.length === 0) return null;
+  // A theme with a frame of its own (Javon) places the banners itself, after its catalogue.
+  if (banners.length === 0 || soha?.bar === "over") return null;
 
   return (
     <section

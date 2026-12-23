@@ -21,7 +21,9 @@
     "favorites": "Избранное",
     "profile": "Профиль",
     "mainNav": "Основная навигация",
-    "orders": "Заказы"
+    "orders": "Заказы",
+    "menu": "Меню",
+    "search": "Поиск"
   },
   "header": {
     "login": "Войти",
@@ -68,7 +70,8 @@
     "partSearch": "Название или код запчасти",
     "partSearchHint": "Например: 5W-30 или 225/45 R18",
     "askTelegram": "Не нашли? Спросите в Telegram",
-    "bookSearch": "Название книги или автор"
+    "bookSearch": "Название книги или автор",
+    "wholeCatalog": "Весь каталог"
   },
   "product": {
     "fromAmount": "от {n}",
@@ -353,6 +356,7 @@
     "emptyBody": "Скоро здесь появятся блюда."
   },
   "footer": {
-    "poweredBy": "Работает на KPOS"
+    "poweredBy": "Работает на KPOS",
+    "up": "Наверх"
   }
 }

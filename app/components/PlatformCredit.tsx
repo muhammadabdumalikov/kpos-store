@@ -1,5 +1,6 @@
 "use client";
 
+import { useSohaLook } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import { platformCreditUrl } from "@/lib/platform-credit";
 import type { StoreInfo } from "@/lib/store-api";
@@ -20,6 +21,7 @@ export function PlatformCredit({
   phone?: boolean;
 }) {
   const { t } = useTranslations();
+  const soha = useSohaLook();
   const info = useStoreInfo(store);
   const link = (
     <a
@@ -35,5 +37,7 @@ export function PlatformCredit({
     </a>
   );
   if (!phone) return link;
+  // A theme with a frame of its own (Javon) says it in its footer, on the phone too.
+  if (soha?.bar === "over") return null;
   return <div className="mt-8 flex justify-center lg:hidden">{link}</div>;
 }

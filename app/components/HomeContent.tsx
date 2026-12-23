@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
-import type { StoreInfo } from "@/lib/store-api";
+import type { StoreBanner, StoreInfo } from "@/lib/store-api";
 import { CategoryCard } from "./CategoryCard";
 import { ChipLink } from "./Chip";
 import { ProductCard } from "./ProductCard";
@@ -78,6 +78,7 @@ export function HomeContent({
   counts = {},
   hero = null,
   info = null,
+  banners = [],
 }: {
   categories: HomeCategory[];
   products: HomeProduct[];
@@ -95,6 +96,8 @@ export function HomeContent({
   hero?: HomeProduct | null;
   /** The shop, for a trade theme's "Do'kon haqida" and delivery lines. */
   info?: StoreInfo | null;
+  /** The shop's banners, for a trade theme that places them itself. */
+  banners?: StoreBanner[];
 }) {
   const { t } = useTranslations();
   const theme = useStoreTheme();
@@ -134,6 +137,7 @@ export function HomeContent({
         total={total}
         sharedLead={sharedLead}
         counts={counts}
+        banners={banners}
       />
     );
   }

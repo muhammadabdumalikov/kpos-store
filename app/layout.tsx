@@ -39,6 +39,9 @@ import {
   plexSans,
   prata,
   raleway,
+  geist,
+  robotoFlexCyrillic,
+  robotoFlexLatin,
   rubik,
   shantell,
   sofia,
@@ -157,6 +160,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   butik: manrope.variable,
   atelye: `${ebGaramond.variable} ${manrope.variable}`,
   nafis: `${cormorant.variable} ${manrope.variable}`,
+  javon: `${robotoFlexLatin.variable} ${robotoFlexCyrillic.variable} ${geist.variable}`,
 };
 
 export default async function RootLayout({

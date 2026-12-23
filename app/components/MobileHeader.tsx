@@ -60,6 +60,8 @@ export function MobileHeader({
   if (soha?.bar === "wordmark") {
     return <SohaWordmarkBar store={store} home={home} scrolled={scrolled} />;
   }
+  // A theme with a frame of its own (Javon) draws its bar from DesktopHeader, for every width.
+  if (soha?.bar === "over") return null;
 
   return (
     <header

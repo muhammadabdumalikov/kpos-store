@@ -210,7 +210,7 @@ export default async function Home() {
 
   return (
     <AuthDrawerProvider>
-      <DesktopHeader store={info} />
+      <DesktopHeader store={info} home />
       {/* On the phone the shop's name opens the page and scrolls away; the
           search under it then sticks to the top. A storefront theme orders
           its own top: Jurnal's header lies over its cover, Afisha's stands
@@ -252,7 +252,7 @@ export default async function Home() {
 
       <main className="mx-auto max-w-7xl px-4 pb-[calc(var(--nav-total)_+_24px)] lg:pb-16">
         {soha && !failed && !SOHA_LOOKS[soha].coverAfterBar && <WholeCover info={info} className="r-card mt-3 lg:mt-6" />}
-        {soha && !failed && <SohaAfterBar info={face} orderLead={sharedLead} />}
+        {soha && !failed && <SohaAfterBar info={face} orderLead={sharedLead} products={heldProducts(products, sections)} />}
         {soha && !failed && SOHA_LOOKS[soha].coverAfterBar && <WholeCover info={info} className="r-card mt-3 lg:mt-6" />}
         {theme === "default" && !soha && !failed && <StoreCover info={face} />}
         {/* Jurnal shows it under its header, above the headline. */}
@@ -270,6 +270,7 @@ export default async function Home() {
           counts={counts}
           hero={tungiHero}
           info={face}
+          banners={banners}
         />
         <PlatformCredit store={info} phone />
         <CartBar />
@@ -279,6 +280,12 @@ export default async function Home() {
       <DesktopFooter store={info} />
     </AuthDrawerProvider>
   );
+}
+
+/** Every product the home page holds, each once: the newest, then each shelf's. */
+function heldProducts(products: HomeProduct[], sections: { products: HomeProduct[] }[]): HomeProduct[] {
+  const seen = new Set<string>();
+  return [...products, ...sections.flatMap((s) => s.products)].filter((p) => !seen.has(p.id) && Boolean(seen.add(p.id)));
 }
 
 /** Promise.allSettled for one promise, so the tuple above keeps its types. */

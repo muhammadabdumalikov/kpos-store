@@ -1,3 +1,5 @@
+import type { ThemeMedia } from "./theme-media";
+
 const STORE_API_URL =
   process.env.NEXT_PUBLIC_STORE_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
@@ -248,6 +250,9 @@ export interface StoreInfo {
   /** The version of the shop's own UI (lib/own-ui), opened in place of these
    *  pages. Null or absent: the shop has none, or it is switched off. */
   ui?: string | null;
+  /** The theme's pictures filled with the shop's own goods (lib/theme-media).
+   *  Absent on a backend that predates them, null until the shop fills any. */
+  themeMedia?: ThemeMedia | null;
 }
 
 export interface StoreTracking {

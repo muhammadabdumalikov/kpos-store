@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/app/components/ShopLink";
-import { useStoreTheme } from "@/context/StoreThemeContext";
+import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
 import { summarizeCart, useCart } from "@/lib/cart-store";
@@ -42,12 +42,16 @@ export function CartBar() {
   const { t } = useTranslations();
   const { parts } = usePrice();
   const theme = useStoreTheme();
+  const soha = useSohaLook();
   const summary = summarizeCart(useCart());
   const visible = summary.lines > 0;
   const total = summary.total !== null ? parts(summary.total) : null;
   const label = `${t("cartBar.open")}: ${t("cartBar.items").replace("{count}", String(summary.units))}${
     total ? `, ${total.amount} ${total.suffix}` : ""
   }`;
+
+  // A theme with a frame of its own (Javon) counts the cart on the bag in its bar.
+  if (soha?.bar === "over") return null;
 
   if (theme !== "default") {
     const bar = THEMED_BAR[theme];

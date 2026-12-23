@@ -21,7 +21,9 @@
     "favorites": "Sevimlilar",
     "profile": "Profil",
     "mainNav": "Asosiy navigatsiya",
-    "orders": "Buyurtmalar"
+    "orders": "Buyurtmalar",
+    "menu": "Menyu",
+    "search": "Qidiruv"
   },
   "header": {
     "login": "Kirish",
@@ -68,7 +70,8 @@
     "partSearch": "Ehtiyot qism nomi yoki kodi",
     "partSearchHint": "Masalan: 5W-30 yoki 225/45 R18",
     "askTelegram": "Topa olmadingizmi? Telegramda soʼrang",
-    "bookSearch": "Kitob nomi yoki muallif"
+    "bookSearch": "Kitob nomi yoki muallif",
+    "wholeCatalog": "Butun katalog"
   },
   "product": {
     "fromAmount": "{n}",
@@ -353,6 +356,7 @@
     "emptyBody": "Taomlar tez orada shu yerda chiqadi."
   },
   "footer": {
-    "poweredBy": "KPOSʼda ishlaydi"
+    "poweredBy": "KPOSʼda ishlaydi",
+    "up": "Yuqoriga"
   }
 }

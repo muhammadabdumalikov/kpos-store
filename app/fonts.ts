@@ -3,6 +3,7 @@ import {
   Cormorant_Garamond,
   EB_Garamond,
   Exo_2,
+  Geist,
   Geologica,
   Golos_Text,
   IBM_Plex_Mono,
@@ -92,6 +93,48 @@ export const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
   preload: false,
   variable: '--font-jetbrains',
+});
+/**
+ * Javon: the shop's name and headings. Roboto Flex cut down to what the theme
+ * uses (its display cut at weight 500, the width axis alone): Google's file
+ * with the display cut is 195 KB, these are 40 and 17. The width axis lets any
+ * name fill the screen from edge to edge. No fallback faces: the Latin one
+ * would take the Russian letters before the Cyrillic file.
+ */
+export const robotoFlexLatin = localFont({
+  src: './soha/fonts/roboto-flex-display-latin.woff2',
+  weight: '500',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'font-stretch', value: '25% 151%' },
+    {
+      prop: 'unicode-range',
+      value:
+        'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    },
+  ],
+  variable: '--font-flex',
+});
+export const robotoFlexCyrillic = localFont({
+  src: './soha/fonts/roboto-flex-display-cyrillic.woff2',
+  weight: '500',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'font-stretch', value: '25% 151%' },
+    { prop: 'unicode-range', value: 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116' },
+  ],
+  variable: '--font-flex-cyrillic',
+});
+/** Javon: everything but the headings. */
+export const geist = Geist({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-geist',
 });
 /** Tungi: headings and body. */
 export const onest = Onest({

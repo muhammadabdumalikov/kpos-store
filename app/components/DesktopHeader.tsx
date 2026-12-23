@@ -2,7 +2,7 @@
 
 import Link from "@/app/components/ShopLink";
 import { usePathname } from "next/navigation";
-import { useStoreTheme } from "@/context/StoreThemeContext";
+import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { LoginButton } from "./LoginButton";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
@@ -14,6 +14,7 @@ import type { StoreInfo } from "@/lib/store-api";
 import { SearchInput } from "./SearchInput";
 import { ShopMark, isLogoOnly } from "./ShopMark";
 import { BagIcon, GridIcon, ReceiptIcon } from "./icons/ShopIcons";
+import { JavonBar } from "./soha/looks/javon-chrome";
 import { afishaCaps, jurnalCaps } from "./themes/classes";
 
 const quietItem =
@@ -24,7 +25,14 @@ const quietItem =
  * catalogue, search, orders and the cart. The cart is quiet while empty and
  * becomes the one brand-coloured control once it holds something.
  */
-export function DesktopHeader({ store }: { store?: StoreInfo | null }) {
+export function DesktopHeader({
+  store,
+  home = false,
+}: {
+  store?: StoreInfo | null;
+  /** The home page: a trade theme's own bar then names the shop as the page h1. */
+  home?: boolean;
+}) {
   const { t } = useTranslations();
   const { parts } = usePrice();
   const pathname = usePathname();
@@ -38,6 +46,10 @@ export function DesktopHeader({ store }: { store?: StoreInfo | null }) {
     total ? `, ${total.amount} ${total.suffix}` : ""
   }`;
   const units = summary.units > 99 ? "99+" : String(summary.units);
+  const soha = useSohaLook();
+
+  // A trade theme with a frame of its own draws one bar for every width.
+  if (soha?.bar === "over") return <JavonBar store={store} home={home} />;
 
   if (theme === "jurnal") {
     // A masthead: the shop's name centred in the serif, letter-spaced links

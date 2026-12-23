@@ -1,6 +1,6 @@
 // Trade themes ("soha mavzulari"): one ready-made look per kind of shop the
 // landing page lists (food, building goods, flowers, books …), and Butik,
-// Atelye and Nafis, clothes themes built the same way (the dashboard lists
+// Atelye, Nafis and Javon, clothes themes built the same way (the dashboard lists
 // them with the hand-drawn clothes trio).
 //
 // Each is drawn after the real shops of its trade and has a structure of its
@@ -20,7 +20,8 @@
 // Rules every theme keeps (the owner's, 2026-11): only what the shop really
 // has (no ratings, brands, instalments); no button that repeats the tab bar's
 // "Katalog"; no invented copy, only the shop's own words and plain labels; the
-// cover carries text in Marafon, Uy, Atelye and Nafis alone.
+// cover carries text in Marafon, Uy, Atelye and Nafis alone (Javon has no cover:
+// its top is the shop's name and one of its pairs).
 //
 // Never rename a key: shops point at it. The backend keeps the same list
 // (pimpo-backend src/common/store-theme.ts), the dashboard too
@@ -45,6 +46,7 @@ export const SOHA_KEYS = [
   "butik",
   "atelye",
   "nafis",
+  "javon",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -71,9 +73,13 @@ export type SohaLook = {
   /**
    * The phone's sticky bar: "field" is the search field with the language
    * switch; "wordmark" carries the shop's name between a search button and
-   * the language switch (the field opens in the bar itself).
+   * the language switch (the field opens in the bar itself); "over" is the
+   * theme's own frame on every page and every width (Javon, javon-chrome.tsx):
+   * one bar with the shop's mark, its pages, search, sign-in and the bag,
+   * see-through over the theme's top on the home page; a menu panel in
+   * place of the bottom tab bar, no cart bar, and the theme's own footer.
    */
-  bar: "field" | "wordmark";
+  bar: "field" | "wordmark" | "over";
   /** Cards in one row of a product grid on a phone and on a wide screen. */
   phoneCols: 1 | 2 | 3;
   cols: 3 | 4 | 5 | 6;
@@ -89,7 +95,7 @@ export type SohaLook = {
   gallery?: "side";
   /**
    * The block under the search bar finishes the bar's own band (Tuhfa's lid,
-   * Garaj's charcoal) or comes before the cover (Kitob's epigraph): a cover
+   * Garaj's charcoal), lies under it (Javon's top) or comes before the cover (Kitob's epigraph): a cover
    * shown apart (app/components/WholeCover) then follows it, not the bar.
    */
   coverAfterBar?: boolean;
@@ -128,4 +134,7 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   atelye: { scheme: "light", page: "#f4efe7", accent: null, corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
   // Kiyim: an evening menswear house, after the owner's own picture (2026-12-15). Espresso night, gold serif caps, a full photo.
   nafis: { scheme: "dark", page: "#17100a", accent: null, corner: "soft", bar: "wordmark", phoneCols: 2, cols: 4 },
+  // Sport poyabzali: a sneaker shop. The shop's name from edge to edge behind a pair on a studio colour, then the
+  // catalogue as pale boxes on grey paper, with campaign pictures of the shop's own pairs set among them (lib/theme-media).
+  javon: { scheme: "light", page: "#f7f7f6", accent: null, corner: "square", bar: "over", phoneCols: 2, cols: 4, coverAfterBar: true },
 };

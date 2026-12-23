@@ -2,7 +2,7 @@
 
 import Link from "@/app/components/ShopLink";
 import { usePathname } from "next/navigation";
-import { useStoreTheme } from "@/context/StoreThemeContext";
+import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import { LoginButton } from "./LoginButton";
 import { GridIcon, HomeIcon, ReceiptIcon, UserIcon } from "./icons/ShopIcons";
@@ -32,6 +32,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const { t } = useTranslations();
   const theme = useStoreTheme();
+  const soha = useSohaLook();
   // Jurnal draws its icons in hairlines.
   const stroke = (active: boolean) => (theme === "jurnal" ? (active ? 1.7 : 1.3) : active ? 2 : 1.6);
 
@@ -40,6 +41,9 @@ export function MobileNav() {
     { href: "/catalog", labelKey: "nav.catalog", active: pathname.startsWith("/catalog"), Icon: GridIcon },
     { href: "/orders", labelKey: "nav.orders", active: pathname.startsWith("/orders"), Icon: ReceiptIcon },
   ];
+
+  // A theme with a frame of its own (Javon) has these pages in its bar and menu.
+  if (soha?.bar === "over") return null;
 
   return (
     <nav

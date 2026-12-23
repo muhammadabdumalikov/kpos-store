@@ -5,7 +5,7 @@ import Link from "@/app/components/ShopLink";
 import { useState, type ComponentType } from "react";
 import { useTranslations } from "@/hooks/useTranslations";
 import { formatPhone } from "@/lib/format";
-import type { StoreInfo } from "@/lib/store-api";
+import type { StoreBanner, StoreInfo } from "@/lib/store-api";
 import { storeContacts, type StoreContact } from "@/lib/store-contacts";
 import { onOrderLabel, stockOf } from "@/lib/stock";
 import type { HomeCategory, HomeProduct, HomeSection } from "../HomeContent";
@@ -23,6 +23,12 @@ export type IntroProps = {
   info: StoreInfo;
   /** Set when everything on sale comes on order with this one lead time. */
   orderLead: string | null;
+  /**
+   * The products the home page already holds, each once: the newest, then
+   * each shelf's. Only under the bar (AfterBar), for a top made of the
+   * shop's own goods (Javon's wall).
+   */
+  products?: HomeProduct[];
 };
 
 /** The home page body: categories, product sections, the shop's facts. */
@@ -37,6 +43,8 @@ export type HomeProps = {
   sharedLead: string | null;
   /** Products per category, where known (themes with `counts`). */
   counts: Record<string, number>;
+  /** The shop's banners, for a theme that places them itself (Javon, after its catalogue). */
+  banners?: StoreBanner[];
 };
 
 /**

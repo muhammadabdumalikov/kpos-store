@@ -21,7 +21,9 @@
     "favorites": "Favorites",
     "profile": "Profile",
     "mainNav": "Main navigation",
-    "orders": "Orders"
+    "orders": "Orders",
+    "menu": "Menu",
+    "search": "Search"
   },
   "header": {
     "login": "Sign in",
@@ -68,7 +70,8 @@
     "partSearch": "Part name or code",
     "partSearchHint": "For example: 5W-30 or 225/45 R18",
     "askTelegram": "Can't find it? Ask on Telegram",
-    "bookSearch": "Book title or author"
+    "bookSearch": "Book title or author",
+    "wholeCatalog": "Full catalog"
   },
   "product": {
     "fromAmount": "from {n}",
@@ -353,6 +356,7 @@
     "emptyBody": "Dishes will appear here soon."
   },
   "footer": {
-    "poweredBy": "Powered by KPOS"
+    "poweredBy": "Powered by KPOS",
+    "up": "Back to top"
   }
 }
