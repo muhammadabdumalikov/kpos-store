@@ -118,6 +118,10 @@
 :root[data-theme="javon"] .javon-bar[data-home] {
   margin-bottom: calc(-1 * var(--javon-header));
 }
+/* A shop that could not be opened has no hero: its message must not slide under the bar. */
+:root[data-theme="javon"] body:not(:has(.hero)) .javon-bar[data-home] {
+  margin-bottom: 0;
+}
 :root[data-theme="javon"] .javon-bar[data-over] {
   background: transparent;
   box-shadow: none;
