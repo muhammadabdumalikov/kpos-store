@@ -8,6 +8,8 @@
    Parts: app/components/soha/looks/sopol.tsx. The frame (bar, menu, footer) is
    in soha/javon.css, repainted here. */
 :root[data-theme="sopol"] {
+  /* A shop with tall photos: taller than the usual 4/5, so a bag keeps its handles. */
+  --card-portrait: 2/3;
   --font-outfit: 'kpos-apos', var(--font-geist), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
   --font-head: 'kpos-apos', var(--font-prata), Georgia, 'Times New Roman', serif;
   --color-black: #1a1210;
@@ -270,6 +272,15 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* A short shelf leaves no hole: its odd last tile takes the whole row. */
+@media (max-width: 639.98px) {
+  :root[data-theme="sopol"] .sopol-tiles > :last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  :root[data-theme="sopol"] .sopol-tiles > :last-child:nth-child(odd) .sopol-photo {
+    width: 42%;
+  }
+}
 :root[data-theme="sopol"] .sopol-card {
   position: relative;
   display: flex;
@@ -291,6 +302,12 @@
 :root[data-theme="sopol"] .sopol-photo {
   position: static;
   width: 84%;
+}
+/* A studio's pale grey ground is lifted to white first, so multiply melts it
+   into the tile instead of leaving a grey box; the tile darkens the goods back. */
+:root[data-theme="sopol"] :is(.sopol-photo, .product-slide, .cart-thumb) img,
+:root[data-theme="sopol"] .sopol-dot-photo > img {
+  filter: brightness(1.09);
 }
 :root[data-theme="sopol"] .sopol-tag {
   position: absolute;
@@ -594,6 +611,18 @@
 @media (min-width: 640px) {
   :root[data-theme="sopol"] .sopol-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-theme="sopol"] .sopol-tiles:has(> :last-child:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-theme="sopol"] .sopol-tiles:has(> :last-child:nth-child(3)) .sopol-photo {
+    width: 63%;
+  }
+  :root[data-theme="sopol"] .sopol-tiles:has(> :last-child:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme="sopol"] .sopol-tiles:has(> :last-child:nth-child(2)) .sopol-photo {
+    width: 42%;
   }
 }
 @media (min-width: 720px) {

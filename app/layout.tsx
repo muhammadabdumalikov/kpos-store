@@ -103,9 +103,9 @@ async function loadShopLook(preview: string | null): Promise<{ css: string | nul
   const slug = await getStoreSlugServer();
   try {
     const info = await getStoreInfo(slug);
-    // Portrait cards (4:5) for shops that photograph clothes on people; a
-    // fixed string, never API text. Square needs nothing: it is the default.
-    const shape = info.photoShape === "portrait" ? ":root{--card-aspect:4/5}" : "";
+    // Portrait cards (4:5, or the theme's own --card-portrait) for shops that
+    // photograph clothes on people; a fixed string, never API text. Square needs nothing: it is the default.
+    const shape = info.photoShape === "portrait" ? ":root{--card-aspect:var(--card-portrait,4/5)}" : "";
     const key = preview ?? info.theme;
     const soha = normalizeSohaKey(key);
     // A trade theme brings an accent of its own for a shop that chose none.
