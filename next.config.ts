@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { imageHosts } from "./lib/image-hosts";
 
 const nextConfig: NextConfig = {
+  // `next dev` would otherwise write an AGENTS.md of its own into the repo.
+  agentRules: false,
   // Produce a minimal self-contained server for Docker (.next/standalone).
   output: "standalone",
   images: {
