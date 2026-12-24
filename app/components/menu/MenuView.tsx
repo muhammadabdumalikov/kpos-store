@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import LocaleSwitcher from "@/components/common/LocaleSwitcher";
 import { ThemeToggleButton } from "@/components/common/ThemeToggleButton";
+import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
 import { formatPhone } from "@/lib/format";
@@ -30,7 +31,7 @@ import { WholeCoverPhoto } from "../WholeCover";
  */
 export function MenuView({
   info,
-  sections,
+  sections: givenSections,
   failed,
 }: {
   info: StoreInfo | null;
@@ -39,6 +40,7 @@ export function MenuView({
   failed: boolean;
 }) {
   const { t } = useTranslations();
+  const sections = useCategoryNames(givenSections);
   const router = useRouter();
   const [retrying, startRetry] = useTransition();
   const [open, setOpen] = useState<MenuDish | null>(null);

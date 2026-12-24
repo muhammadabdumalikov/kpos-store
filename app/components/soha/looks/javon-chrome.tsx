@@ -2,6 +2,7 @@
 
 import Link from "@/app/components/ShopLink";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
 import { locales, type Locale } from "@/i18n/config";
 import { summarizeCart, useCart } from "@/lib/cart-store";
@@ -50,7 +51,7 @@ function useCategories(): StoreCategory[] {
       live = false;
     };
   }, []);
-  return list;
+  return useCategoryNames(list);
 }
 
 const LANGUAGE_NAMES: Record<Locale, string> = { uz: "Oʻzbekcha", ru: "Русский", en: "English" };

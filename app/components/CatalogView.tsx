@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
 import { usePreviewHref, useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useCatalogPages } from "@/hooks/useCatalogPages";
+import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
 import { CATALOG_PAGE_SIZE, type CatalogProduct } from "@/lib/catalog-pages";
 import { DEFAULT_SORT, type SortValue } from "@/lib/catalog-sort";
@@ -29,7 +30,7 @@ const SKELETON_CARDS = 10;
  * are appended as the shopper nears the end of the list (useCatalogPages).
  */
 export function CatalogView({
-  categories,
+  categories: givenCategories,
   products: initialProducts,
   total: initialTotal,
   category,
@@ -52,6 +53,7 @@ export function CatalogView({
   failed: boolean;
 }) {
   const { t } = useTranslations();
+  const categories = useCategoryNames(givenCategories);
   const router = useRouter();
   const keep = usePreviewHref();
   const [pending, startTransition] = useTransition();

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "@/app/components/ShopLink";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTelegram } from "@/context/TelegramContext";
+import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
 import { isWeighed, usePrice, type QuantityType } from "@/hooks/usePrice";
 import { summarizeCart, useCart, useCartQty, useProductCartQty } from "@/lib/cart-store";
@@ -93,7 +94,7 @@ export function categoryHref(categoryId: string | null | undefined) {
  */
 export function ProductView({
   product,
-  category,
+  category: givenCategory,
   categoryId,
   related,
   info,
@@ -106,6 +107,7 @@ export function ProductView({
   info: StoreInfo | null;
 }) {
   const { t } = useTranslations();
+  const [category = null] = useCategoryNames(useMemo(() => (givenCategory ? [givenCategory] : []), [givenCategory]));
   const { parts, partsFrom } = usePrice();
   const theme = useStoreTheme();
   const soha = useSohaLook();

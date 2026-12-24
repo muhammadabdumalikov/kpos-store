@@ -4,6 +4,7 @@ import Link from "@/app/components/ShopLink";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
+import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
 import type { StoreBanner, StoreInfo } from "@/lib/store-api";
 import { CategoryCard } from "./CategoryCard";
@@ -69,9 +70,9 @@ const seeAll =
   "-mr-2 inline-flex h-11 shrink-0 items-center gap-0.5 rounded-full pl-3 pr-2 text-[14px] font-semibold text-gray-500 transition-colors hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-gray-400 dark:hover:text-white";
 
 export function HomeContent({
-  categories,
+  categories: givenCategories,
   products,
-  sections,
+  sections: givenSections,
   total,
   failed,
   sharedLead = null,
@@ -100,6 +101,8 @@ export function HomeContent({
   banners?: StoreBanner[];
 }) {
   const { t } = useTranslations();
+  const categories = useCategoryNames(givenCategories);
+  const sections = useCategoryNames(givenSections);
   const theme = useStoreTheme();
   const soha = useSohaLook();
   const router = useRouter();
