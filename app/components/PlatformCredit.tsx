@@ -7,6 +7,24 @@ import type { StoreInfo } from "@/lib/store-api";
 import { useStoreInfo } from "@/lib/use-store-info";
 
 /**
+ * The credit's words with our logo standing where the sentence says "KPOS";
+ * every language says it once, each in its own place. Read out as the plain
+ * sentence, the logo's alt being the word it replaces.
+ */
+export function CreditWords() {
+  const { t } = useTranslations();
+  const [before, after] = t("footer.poweredBy").split("KPOS");
+  return (
+    <span className="inline-flex items-center whitespace-pre align-middle">
+      {before}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a small fixed SVG, nothing to optimise */}
+      <img src="/kpos-logo.svg" alt="KPOS" width={67} height={20} loading="lazy" className="mr-[3px] h-5 w-auto shrink-0" />
+      {after}
+    </span>
+  );
+}
+
+/**
  * The small platform credit, as a link: on the desktop it sits in the footer,
  * on the phone — where nearly every shopper is — at the end of the page, above
  * the bottom bar. Quiet on purpose: this is the shop's page, not ours. It
@@ -20,7 +38,6 @@ export function PlatformCredit({
   /** The phone's end-of-page line (hidden on the desktop, which has the footer). */
   phone?: boolean;
 }) {
-  const { t } = useTranslations();
   const soha = useSohaLook();
   const info = useStoreInfo(store);
   const link = (
@@ -33,7 +50,7 @@ export function PlatformCredit({
         phone ? "inline-flex min-h-11 items-center px-3 text-[13px]" : "text-[13px]"
       }`}
     >
-      {t("footer.poweredBy")}
+      <CreditWords />
     </a>
   );
   if (!phone) return link;

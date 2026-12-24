@@ -27,6 +27,8 @@
 // - The result is trimmed to the product, so every product stands at the same
 //   width whatever margin its photo had.
 
+import { loadImage, readable } from "./readable-image";
+
 export type Cutout = {
   /** An object URL of the trimmed product, with its shadow on a pale ground, on transparency. */
   url: string;
@@ -63,22 +65,6 @@ const FADE = 0.08; // the blend fades out over this much of the photo at its edg
 const SEEN = 4; // of 255: fainter than this is not part of the picture
 
 const cache = new Map<string, Promise<Cutout | null>>();
-
-/** The photo through the storefront's image route (same origin), or as it is when it already is same-origin. */
-function readable(src: string): string {
-  if (src.startsWith("/") && !src.startsWith("//")) return src;
-  return `/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`;
-}
-
-function load(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("image"));
-    img.src = src;
-  });
-}
 
 const idle = () =>
   new Promise<void>((resolve) => {
@@ -320,7 +306,7 @@ function draw(img: HTMLImageElement, side: number) {
 }
 
 async function cut(src: string): Promise<Cutout | null> {
-  const img = await load(readable(src));
+  const img = await loadImage(readable(src));
   await idle();
   const small = draw(img, SHAPE);
   if (!small) return null;

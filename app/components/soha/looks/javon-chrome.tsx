@@ -6,6 +6,7 @@ import { useTranslations } from "@/hooks/useTranslations";
 import { locales, type Locale } from "@/i18n/config";
 import { summarizeCart, useCart } from "@/lib/cart-store";
 import { normalizeFulfillment } from "@/lib/fulfillment";
+import { useInkLogo } from "@/lib/ink-logo";
 import { platformCreditUrl } from "@/lib/platform-credit";
 import { apiBase, type StoreCategory, type StoreInfo } from "@/lib/store-api";
 import { storeContacts } from "@/lib/store-contacts";
@@ -14,8 +15,9 @@ import { useStoreInfo } from "@/lib/use-store-info";
 import { useAuthDrawer } from "../../AuthDrawerContext";
 import { LoginButton } from "../../LoginButton";
 import { STORE_HERO_ID } from "../../MobileHeader";
+import { CreditWords } from "../../PlatformCredit";
 import { SearchInput } from "../../SearchInput";
-import { ShopMark } from "../../ShopMark";
+import { ShopMark, isLogoOnly } from "../../ShopMark";
 import { BagIcon, ChevronDownIcon, CloseIcon, SearchIcon, UserIcon } from "../../icons/ShopIcons";
 import { categoryHref, focus } from "../parts";
 
@@ -138,6 +140,7 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
   }, [langs]);
 
   const name = info?.name ?? null;
+  const inkLogo = useInkLogo(isLogoOnly(info) ? info?.logo : null);
   const mark = <ShopMark info={info} logoClassName="javon-logo-img" className="javon-wordmark" />;
   const top = categories.slice(0, 3);
   const close = () => setPanel(null);
@@ -150,6 +153,7 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
         data-over={(home && over) || undefined}
         data-smoked={(home && over && smoked) || undefined}
         data-home={home || undefined}
+        data-ink-logo={inkLogo || undefined}
         data-dark={(home && over && !smoked) || undefined}
         className="javon-bar top-cap"
       >
@@ -333,7 +337,7 @@ export function JavonFooter({ store }: { store?: StoreInfo | null }) {
           </small>
         )}
         <a href={platformCreditUrl(info?.slug)} target="_blank" rel="noopener noreferrer" className={focus}>
-          {t("footer.poweredBy")}
+          <CreditWords />
         </a>
         <a
           href="#"

@@ -104,6 +104,10 @@
 :root[data-theme="sopol"] .javon-bar[data-over] .javon-wordmark {
   opacity: 1;
 }
+/* A logo in dark ink turns light while it lies on the cover. */
+:root[data-theme="sopol"] .javon-bar[data-over][data-ink-logo]:not([data-smoked]) .javon-logo-img {
+  filter: brightness(0) invert(1);
+}
 /* A shop with no line: its name stands large in the hero, so the small one waits. */
 :root[data-theme="sopol"] body:has(.sopol-hero[data-named]) .javon-bar[data-over]:not([data-smoked]) .javon-wordmark {
   opacity: 0;
