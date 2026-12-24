@@ -161,6 +161,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   atelye: `${ebGaramond.variable} ${manrope.variable}`,
   nafis: `${cormorant.variable} ${manrope.variable}`,
   javon: `${robotoFlexLatin.variable} ${robotoFlexCyrillic.variable} ${geist.variable}`,
+  sopol: `${prata.variable} ${geist.variable}`,
 };
 
 export default async function RootLayout({

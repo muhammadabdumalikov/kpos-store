@@ -20,6 +20,7 @@
 @import "./soha/atelye.css";
 @import "./soha/nafis.css";
 @import "./soha/javon.css";
+@import "./soha/sopol.css";
 
 @custom-variant dark (&:is(.dark *));
 

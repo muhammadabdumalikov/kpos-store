@@ -87,24 +87,25 @@
 }
 
 /* ── The frame: one bar, the menu and search panels ─────────────────────── */
+/* Shared with Sopol, which repaints it in its own file (soha/sopol.css). */
 /* No bottom tab bar in this theme: its pages are in the bar and the menu. */
-:root[data-theme="javon"],
-:root.tg[data-theme="javon"] {
+:root:is([data-theme="javon"], [data-theme="sopol"]),
+:root.tg:is([data-theme="javon"], [data-theme="sopol"]) {
   --nav-height: 0px;
   --javon-header: 66px;
 }
 @media (min-width: 701px) {
-  :root[data-theme="javon"] {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) {
     --javon-header: 68px;
   }
 }
 @media (min-width: 720px) and (min-aspect-ratio: 86/100) {
-  :root[data-theme="javon"] {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) {
     --javon-header: clamp(74px, 10svh, 100px);
   }
 }
 /* Paper with a blur behind it; over the hero see-through, in the letters' colour, until the page moves. */
-:root[data-theme="javon"] .javon-bar {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar {
   position: sticky;
   top: 0;
   z-index: 30;
@@ -115,45 +116,45 @@
   -webkit-backdrop-filter: blur(15px);
   transition: background .32s, color .32s, box-shadow .32s;
 }
-:root[data-theme="javon"] .javon-bar[data-home] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar[data-home] {
   margin-bottom: calc(-1 * var(--javon-header));
 }
 /* A shop that could not be opened has no hero: its message must not slide under the bar. */
-:root[data-theme="javon"] body:not(:has(.hero)) .javon-bar[data-home] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) body:not(:has(.hero)) .javon-bar[data-home] {
   margin-bottom: 0;
 }
-:root[data-theme="javon"] .javon-bar[data-over] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar[data-over] {
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-:root[data-theme="javon"] .javon-bar[data-smoked] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar[data-smoked] {
   background: rgb(247 247 246 / 0.7);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
 }
-:root[data-theme="javon"] .javon-barin {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-barin {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--javon-header);
   padding: 0 max(var(--javon-edge), env(safe-area-inset-right)) 0 max(var(--javon-edge), env(safe-area-inset-left));
 }
-:root[data-theme="javon"] .javon-logo {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-logo {
   display: flex;
   align-items: center;
   flex-shrink: 1;
   min-width: 0;
   max-width: clamp(147px, 16vw, 260px);
 }
-:root[data-theme="javon"] .javon-logo-img {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-logo-img {
   height: 34px;
   max-width: 100%;
   border-radius: 6px;
 }
 /* The shop's name as a wordmark, in the hero's letters. */
-:root[data-theme="javon"] .javon-wordmark {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-wordmark {
   display: block;
   overflow: hidden;
   font-family: var(--font-head);
@@ -165,7 +166,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-:root[data-theme="javon"] .javon-nav {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-nav {
   display: flex;
   align-items: center;
   gap: clamp(18px, 2.05vw, 48px);
@@ -173,17 +174,17 @@
   font-size: clamp(.875rem, 1vw, 1.125rem);
   font-weight: 500;
 }
-:root[data-theme="javon"] .javon-nav a {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-nav a {
   white-space: nowrap;
   transition: opacity .25s;
 }
-:root[data-theme="javon"] .javon-bar-tools {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar-tools {
   display: flex;
   align-items: center;
   gap: 5px;
   margin-right: -10px;
 }
-:root[data-theme="javon"] .javon-icon {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-icon {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -194,7 +195,7 @@
   border-radius: 50%;
   transition: background-color .25s;
 }
-:root[data-theme="javon"] .javon-icon b {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-icon b {
   position: absolute;
   top: 2px;
   right: 1px;
@@ -208,21 +209,21 @@
   font-weight: 600;
   line-height: 16px;
 }
-:root[data-theme="javon"] .javon-mobile {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-mobile {
   display: none;
 }
-:root[data-theme="javon"] .javon-language {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-language {
   position: relative;
   margin-right: 13px;
 }
-:root[data-theme="javon"] .javon-langbtn {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-langbtn {
   display: flex;
   align-items: center;
   gap: 5px;
   min-height: 42px;
   font-size: .94rem;
 }
-:root[data-theme="javon"] .javon-langlist {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-langlist {
   position: absolute;
   top: 100%;
   left: -22px;
@@ -233,7 +234,7 @@
   box-shadow: 0 10px 32px #1214161a;
   color: var(--color-ink);
 }
-:root[data-theme="javon"] .javon-langlist button {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-langlist button {
   display: block;
   width: 100%;
   padding: 11px 22px;
@@ -241,100 +242,100 @@
   text-align: left;
   white-space: nowrap;
 }
-:root[data-theme="javon"] .javon-langlist button:hover,
-:root[data-theme="javon"] .javon-langlist button[aria-pressed="true"] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-langlist button:hover,
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-langlist button[aria-pressed="true"] {
   background: var(--color-panel);
 }
 @media (hover: hover) {
-  :root[data-theme="javon"] .javon-nav a:hover,
-  :root[data-theme="javon"] .javon-menulinks a:hover,
-  :root[data-theme="javon"] .javon-footer a:hover,
-  :root[data-theme="javon"] .javon-footer button:hover {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-nav a:hover,
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menulinks a:hover,
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer a:hover,
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer button:hover {
     opacity: .6;
   }
-  :root[data-theme="javon"] .javon-icon:hover {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-icon:hover {
     background: #1214160f;
   }
 }
-:root[data-theme="javon"] .javon-bar[data-over] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar[data-over] {
   color: #fff;
 }
-:root[data-theme="javon"] .javon-bar:is([data-dark], [data-smoked]) {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar:is([data-dark], [data-smoked]) {
   color: var(--color-ink);
 }
 /* The hero itself says the name, large: the small one waits until it has scrolled by. A logo stays. */
-:root[data-theme="javon"] .javon-wordmark {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-wordmark {
   transition: opacity .32s;
 }
-:root[data-theme="javon"] .javon-bar[data-over] .javon-wordmark {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar[data-over] .javon-wordmark {
   opacity: 0;
 }
 /* A wide screen: the pages in the middle whatever the widths of the mark and the tools. */
 @media (min-width: 961px) {
-  :root[data-theme="javon"] .javon-barin {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-barin {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 24px;
   }
-  :root[data-theme="javon"] .javon-bar-tools {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar-tools {
     justify-self: end;
   }
 }
 @media (max-width: 1120px) {
-  :root[data-theme="javon"] .javon-nav {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-nav {
     gap: 1.6vw;
     font-size: .89rem;
   }
-  :root[data-theme="javon"] .javon-bar-tools {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar-tools {
     gap: 2px;
   }
-  :root[data-theme="javon"] .javon-language {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-language {
     margin-right: 4px;
   }
 }
 @media (max-width: 960px) {
-  :root[data-theme="javon"] .javon-desktop {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-desktop {
     display: none;
   }
-  :root[data-theme="javon"] .javon-mobile {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-mobile {
     display: inline-flex;
   }
-  :root[data-theme="javon"] .javon-barin > .javon-mobile {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-barin > .javon-mobile {
     margin-left: -10px;
     margin-right: 14px;
   }
-  :root[data-theme="javon"] .javon-bar-tools {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar-tools {
     margin-left: auto;
   }
 }
 @media (max-width: 700px) {
-  :root[data-theme="javon"] .javon-barin > .javon-mobile {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-barin > .javon-mobile {
     margin-right: 11px;
   }
-  :root[data-theme="javon"] .javon-logo {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-logo {
     max-width: min(46vw, 190px);
   }
-  :root[data-theme="javon"] .javon-logo-img {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-logo-img {
     height: 30px;
   }
-  :root[data-theme="javon"] .javon-wordmark {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-wordmark {
     font-size: 17px;
   }
-  :root[data-theme="javon"] .javon-barin .javon-icon {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-barin .javon-icon {
     width: 38px;
     height: 40px;
   }
-  :root[data-theme="javon"] .javon-barin svg {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-barin svg {
     width: 21px;
     height: 21px;
   }
-  :root[data-theme="javon"] .javon-bar-tools {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-bar-tools {
     gap: 0;
   }
 }
 
 /* The menu and the search: a panel from the right over a blurred page. */
-:root[data-theme="javon"] .javon-panel {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel {
   --pad: 32px;
   width: min(510px, 100%);
   max-width: none;
@@ -348,11 +349,11 @@
   outline: none;
   overscroll-behavior: contain;
 }
-:root[data-theme="javon"] .javon-panel[open] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel[open] {
   display: flex;
   flex-direction: column;
 }
-:root[data-theme="javon"] .javon-panel::backdrop {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel::backdrop {
   background: #12141666;
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
@@ -363,23 +364,23 @@
     opacity: 0;
   }
 }
-:root[data-theme="javon"] .javon-panel-head {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel-head {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   gap: 10px;
   padding: 22px var(--pad);
 }
-:root[data-theme="javon"] .javon-panel-head h2 {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel-head h2 {
   font-size: 1.85rem;
   font-weight: 600;
   letter-spacing: -.045em;
 }
-:root[data-theme="javon"] .javon-panel-head .javon-icon {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel-head .javon-icon {
   margin-left: auto;
   margin-right: -8px;
 }
-:root[data-theme="javon"] .javon-menu-languages {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menu-languages {
   display: flex;
   flex-shrink: 0;
   flex-wrap: wrap;
@@ -387,21 +388,21 @@
   padding: 0 var(--pad) 8px;
   border-bottom: 1px solid var(--color-line);
 }
-:root[data-theme="javon"] .javon-menu-languages button {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menu-languages button {
   min-height: 44px;
 }
-:root[data-theme="javon"] .javon-menu-languages [aria-pressed="true"] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menu-languages [aria-pressed="true"] {
   font-weight: 700;
 }
-:root[data-theme="javon"] .javon-menulinks {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menulinks {
   flex: 1;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
   padding: 4px var(--pad) 24px;
 }
-:root[data-theme="javon"] .javon-menulinks > a,
-:root[data-theme="javon"] .javon-menulinks > button {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menulinks > a,
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-menulinks > button {
   display: block;
   width: 100%;
   padding: 13px 0;
@@ -411,10 +412,10 @@
   text-align: left;
   transition: opacity .25s;
 }
-:root[data-theme="javon"] .javon-searchbox {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-searchbox {
   margin: 0 var(--pad) 22px;
 }
-:root[data-theme="javon"] .javon-searchbox input[type="search"] {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-searchbox input[type="search"] {
   height: 52px;
   border: 1px solid var(--color-line);
   border-radius: 2px;
@@ -423,21 +424,21 @@
   font-size: 16px;
   font-weight: 400;
 }
-:root[data-theme="javon"] .javon-searchbox input[type="search"]:focus {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-searchbox input[type="search"]:focus {
   border-color: var(--color-ink);
   box-shadow: none;
 }
 @media (max-width: 700px) {
-  :root[data-theme="javon"] .javon-panel {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel {
     --pad: 5vw;
   }
-  :root[data-theme="javon"] .javon-panel-head {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-panel-head {
     padding-block: 15px;
   }
 }
 
 /* ── The footer ──────────────────────────────────────────────────────────── */
-:root[data-theme="javon"] .javon-footer {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   align-items: start;
@@ -448,38 +449,38 @@
   color: var(--color-ink);
   font-size: clamp(.9rem, 1.02vw, 1.13rem);
 }
-:root[data-theme="javon"] .javon-foot-brand,
-:root[data-theme="javon"] .javon-foot-links {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-brand,
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
 }
-:root[data-theme="javon"] .javon-foot-logo {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-logo {
   display: block;
   max-width: min(86%, 260px);
   margin: 0 0 15px;
 }
-:root[data-theme="javon"] .javon-foot-tel,
-:root[data-theme="javon"] .javon-foot-address {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-tel,
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-address {
   color: var(--color-muted);
 }
-:root[data-theme="javon"] .javon-foot-tel {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-tel {
   font-size: 1.32em;
   letter-spacing: -.036em;
 }
-:root[data-theme="javon"] .javon-foot-address {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-address {
   font-size: .9em;
 }
-:root[data-theme="javon"] .javon-footer a,
-:root[data-theme="javon"] .javon-footer button {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer a,
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer button {
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
   transition: opacity .25s;
 }
-:root[data-theme="javon"] .javon-foot-legal {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-legal {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
@@ -490,41 +491,41 @@
   color: var(--color-muted);
   font-size: .91em;
 }
-:root[data-theme="javon"] .javon-foot-legal small {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-legal small {
   font-size: 1em;
 }
-:root[data-theme="javon"] .javon-foot-up {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-up {
   margin-left: auto;
 }
-:root[data-theme="javon"] .javon-foot-up::after {
+:root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-up::after {
   content: "↑";
   margin-left: 8px;
 }
 @media (max-width: 860px) {
-  :root[data-theme="javon"] .javon-footer {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer {
     grid-template-columns: 1fr 1fr;
     gap: 32px 20px;
   }
-  :root[data-theme="javon"] .javon-foot-logo {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-logo {
     max-width: min(100%, 190px);
   }
-  :root[data-theme="javon"] .javon-foot-tel {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-tel {
     font-size: clamp(.92rem, 3.7vw, 1.21rem);
     white-space: nowrap;
   }
-  :root[data-theme="javon"] .javon-foot-legal {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-legal {
     gap: 16px;
   }
 }
 @media (max-width: 480px) {
-  :root[data-theme="javon"] .javon-footer {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-footer {
     font-size: .87rem;
   }
-  :root[data-theme="javon"] .javon-foot-legal small {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-legal small {
     width: 100%;
   }
-  :root[data-theme="javon"] .javon-foot-links a,
-  :root[data-theme="javon"] .javon-foot-links button {
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-links a,
+  :root:is([data-theme="javon"], [data-theme="sopol"]) .javon-foot-links button {
     min-height: 26px;
   }
 }

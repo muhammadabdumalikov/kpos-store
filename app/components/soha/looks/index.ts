@@ -13,6 +13,7 @@ import { mayin } from "./mayin";
 import { nafis } from "./nafis";
 import { oynoqi } from "./oynoqi";
 import { rozgor } from "./rozgor";
+import { sopol } from "./sopol";
 import { texno } from "./texno";
 import { tuhfa } from "./tuhfa";
 import { usta } from "./usta";
@@ -37,4 +38,5 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   atelye,
   nafis,
   javon,
+  sopol,
 };
