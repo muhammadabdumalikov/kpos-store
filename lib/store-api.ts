@@ -422,6 +422,9 @@ export interface StoreOrderStatus {
   deliveryAddress: string | null;
   /** Only while Delivering. */
   courier: { name: string; phone: string | null } | null;
+  /** Only while Delivering with a delivery service: its link, or its tracking
+   *  number. Absent from servers older than the tracking release. */
+  tracking?: { url: string | null; code: string | null } | null;
   /** Pickup orders only. */
   pickup: { branchName: string | null; address: string | null } | null;
   cancelReason: StoreCancelReason | string | null;

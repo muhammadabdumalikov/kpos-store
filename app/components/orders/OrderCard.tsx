@@ -11,6 +11,7 @@ import { PhoneIcon, PinIcon, StoreIcon } from "../icons/DeliveryIcons";
 import { CardTransferPanel } from "../payment/CardTransferPanel";
 import { RahmatPanel } from "../payment/RahmatPanel";
 import { StatusStepper } from "./StatusStepper";
+import { TrackingCard } from "./TrackingCard";
 import {
   cancelReasonKey,
   cancelledAt,
@@ -60,7 +61,9 @@ export function OrderCard({
 
   const labelKey = statusLabelKey(status, flow);
   const label = t(labelKey);
-  const noteKey = statusNoteKey(status, flow);
+  const tracking = status === "Delivering" ? order.tracking : null;
+  // With a delivery service there is no "our courier" to announce.
+  const noteKey = tracking ? "orders.deliveringServiceNote" : statusNoteKey(status, flow);
   const reasonKey = cancelled ? cancelReasonKey(order.cancelReason) : null;
   const byCustomer = order.cancelReason === "customer_cancelled";
   const cancelTime = cancelled ? cancelledAt(order) : null;
@@ -177,6 +180,8 @@ export function OrderCard({
           )}
         </div>
       )}
+
+      {tracking && <TrackingCard tracking={tracking} />}
 
       {showPickupCard && order.pickup && (
         <div className="flex items-start gap-3 rounded-xl bg-brand-50 p-3 dark:bg-brand-500/10">
