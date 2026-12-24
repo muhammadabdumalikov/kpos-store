@@ -17,7 +17,16 @@ export const LocaleProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
-    // Initialize locale from localStorage
+    // A link may name its language (?lang=ru): it wins over the saved one and
+    // is kept for the next pages. Then it leaves the address, so a reload does
+    // not undo a language the shopper picks afterwards.
+    const url = new URL(window.location.href);
+    const asked = url.searchParams.get('lang') as Locale | null;
+    if (asked !== null) {
+      url.searchParams.delete('lang');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    if (asked && locales.includes(asked)) localStorage.setItem('locale', asked);
     const savedLocale = localStorage.getItem('locale') as Locale | null;
     if (savedLocale && locales.includes(savedLocale)) {
       setLocaleState(savedLocale);
