@@ -1,4 +1,3 @@
-import { AuthDrawerProvider } from "../../components/AuthDrawerContext";
 import { DesktopFooter } from "../../components/DesktopFooter";
 import { DesktopHeader } from "../../components/DesktopHeader";
 import { MobileNav } from "../../components/MobileNav";
@@ -12,13 +11,13 @@ export default async function ProductNotFoundPage() {
   const info: StoreInfo | null = await getStoreInfo(slug).catch(() => null);
 
   return (
-    <AuthDrawerProvider>
+    <>
       <DesktopHeader store={info} />
       <main className="mx-auto max-w-7xl px-4 pb-[calc(var(--nav-total)_+_24px)] lg:min-h-[70vh] lg:pb-16">
         <ProductNotFound />
       </main>
       <MobileNav />
       <DesktopFooter store={info} />
-    </AuthDrawerProvider>
+    </>
   );
 }

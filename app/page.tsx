@@ -3,7 +3,6 @@ import { PlatformCredit } from "./components/PlatformCredit";
 import { DesktopHeader } from "./components/DesktopHeader";
 import { MobileHeader } from "./components/MobileHeader";
 import { MobileNav } from "./components/MobileNav";
-import { AuthDrawerProvider } from "./components/AuthDrawerContext";
 import { BannerCarousel } from "./components/BannerCarousel";
 import { CartBar } from "./components/CartBar";
 import {
@@ -83,7 +82,7 @@ function onSale(list: StoreProduct[]): StoreProduct[] {
 
 /**
  * A kitchen's address (lib/menu): its whole menu on one page, to read. None
- * of the shop's chrome — no search, cart, orders or sign-in.
+ * of the shop's chrome — no search, cart or orders.
  */
 async function MenuHome({ slug, info }: { slug: string | null; info: StoreInfo }) {
   const [productsRes, categoriesRes] = await Promise.all([settle(getMenuProducts(slug)), settle(getStoreCategories(slug))]);
@@ -209,7 +208,7 @@ export default async function Home() {
   const tungiHero = theme === "tungi" ? (pickNewArrival(products) ?? pickAnyHero(products)) : null;
 
   return (
-    <AuthDrawerProvider>
+    <>
       <DesktopHeader store={info} home />
       {/* On the phone the shop's name opens the page and scrolls away; the
           search under it then sticks to the top. A storefront theme orders
@@ -278,7 +277,7 @@ export default async function Home() {
 
       <MobileNav />
       <DesktopFooter store={info} />
-    </AuthDrawerProvider>
+    </>
   );
 }
 

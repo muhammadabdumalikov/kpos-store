@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "@/app/components/ShopLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AuthDrawerProvider } from "../components/AuthDrawerContext";
 import { useLoading } from "../components/TopLoadingBar";
 import { DesktopFooter } from "../components/DesktopFooter";
 import { DesktopHeader } from "../components/DesktopHeader";
@@ -712,7 +711,7 @@ export default function CartPage() {
   );
 
   return (
-    <AuthDrawerProvider>
+    <>
       <DesktopHeader />
       <MobileHeader />
 
@@ -1166,6 +1165,6 @@ export default function CartPage() {
 
       <MobileNav />
       <DesktopFooter />
-    </AuthDrawerProvider>
+    </>
   );
 }

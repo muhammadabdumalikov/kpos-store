@@ -2,7 +2,6 @@
 
 import Link from "@/app/components/ShopLink";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AuthDrawerProvider } from "../components/AuthDrawerContext";
 import { DesktopFooter } from "../components/DesktopFooter";
 import { DesktopHeader } from "../components/DesktopHeader";
 import { themedTitle } from "../components/themes/classes";
@@ -153,7 +152,7 @@ export default function OrdersPage() {
   );
 
   return (
-    <AuthDrawerProvider>
+    <>
       {/* Stage 3 restyles this page; until then it keeps the old grey ground
           its white cards were drawn against (the body is white now). */}
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -238,6 +237,6 @@ export default function OrdersPage() {
       <MobileNav />
       <DesktopFooter />
       </div>
-    </AuthDrawerProvider>
+    </>
   );
 }

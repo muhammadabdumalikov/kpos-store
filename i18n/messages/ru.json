@@ -19,14 +19,12 @@
     "catalog": "Каталог",
     "cart": "Корзина",
     "favorites": "Избранное",
-    "profile": "Профиль",
     "mainNav": "Основная навигация",
     "orders": "Заказы",
     "menu": "Меню",
     "search": "Поиск"
   },
   "header": {
-    "login": "Войти",
     "searchAria": "Поиск",
     "cartAria": "Корзина"
   },

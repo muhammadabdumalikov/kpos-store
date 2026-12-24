@@ -76,15 +76,6 @@ export function ReceiptIcon({ className = "h-6 w-6", strokeWidth }: IconProps) {
   );
 }
 
-export function UserIcon({ className = "h-6 w-6", strokeWidth }: IconProps) {
-  return (
-    <svg className={className} {...base(strokeWidth)}>
-      <circle cx="12" cy="8" r="3.75" />
-      <path d="M4.5 20a7.5 7.5 0 0115 0" />
-    </svg>
-  );
-}
-
 export function ChevronRightIcon({ className = "h-5 w-5", strokeWidth = 2 }: IconProps) {
   return (
     <svg className={className} {...base(strokeWidth)}>

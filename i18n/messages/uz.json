@@ -19,14 +19,12 @@
     "catalog": "Katalog",
     "cart": "Savat",
     "favorites": "Sevimlilar",
-    "profile": "Profil",
     "mainNav": "Asosiy navigatsiya",
     "orders": "Buyurtmalar",
     "menu": "Menyu",
     "search": "Qidiruv"
   },
   "header": {
-    "login": "Kirish",
     "searchAria": "Qidirish",
     "cartAria": "Savat"
   },

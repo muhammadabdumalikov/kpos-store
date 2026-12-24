@@ -3,7 +3,6 @@ import { PlatformCredit } from "../components/PlatformCredit";
 import { DesktopHeader } from "../components/DesktopHeader";
 import { MobileHeader } from "../components/MobileHeader";
 import { MobileNav } from "../components/MobileNav";
-import { AuthDrawerProvider } from "../components/AuthDrawerContext";
 import { CartBar } from "../components/CartBar";
 import { CatalogView } from "../components/CatalogView";
 import { CATALOG_PAGE_SIZE, toCatalogProduct, type CatalogProduct } from "../../lib/catalog-pages";
@@ -94,7 +93,7 @@ export default async function CatalogPage({
   const hasCategory = Boolean(category) && categories.some((c) => c.id === category);
 
   return (
-    <AuthDrawerProvider>
+    <>
       <DesktopHeader store={info} />
       <MobileHeader />
 
@@ -115,6 +114,6 @@ export default async function CatalogPage({
 
       <MobileNav />
       <DesktopFooter store={info} />
-    </AuthDrawerProvider>
+    </>
   );
 }

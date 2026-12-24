@@ -4,8 +4,7 @@ import Link from "@/app/components/ShopLink";
 import { usePathname } from "next/navigation";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
-import { LoginButton } from "./LoginButton";
-import { GridIcon, HomeIcon, ReceiptIcon, UserIcon } from "./icons/ShopIcons";
+import { GridIcon, HomeIcon, ReceiptIcon } from "./icons/ShopIcons";
 
 // Height and bottom inset live in globals.css (--nav-height / --nav-safe-bottom)
 // because the cart and product pages and the cart bar stack on top of this
@@ -60,12 +59,6 @@ export function MobileNav() {
             </Link>
           </li>
         ))}
-        <li className="min-w-0 flex-1">
-          <LoginButton className={itemClass(false)}>
-            <UserIcon className="h-6 w-6" strokeWidth={stroke(false)} />
-            <span className="max-w-full truncate px-1">{t("nav.profile")}</span>
-          </LoginButton>
-        </li>
       </ul>
     </nav>
   );

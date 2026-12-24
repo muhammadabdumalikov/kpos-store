@@ -76,7 +76,7 @@ export type SohaLook = {
    * switch; "wordmark" carries the shop's name between a search button and
    * the language switch (the field opens in the bar itself); "over" is the
    * theme's own frame on every page and every width (Javon and Sopol, javon-chrome.tsx):
-   * one bar with the shop's mark, its pages, search, sign-in and the bag,
+   * one bar with the shop's mark, its pages, search and the bag,
    * see-through over the theme's top on the home page; a menu panel in
    * place of the bottom tab bar, no cart bar, and the theme's own footer.
    */

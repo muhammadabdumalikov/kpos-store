@@ -19,14 +19,12 @@
     "catalog": "Catalog",
     "cart": "Cart",
     "favorites": "Favorites",
-    "profile": "Profile",
     "mainNav": "Main navigation",
     "orders": "Orders",
     "menu": "Menu",
     "search": "Search"
   },
   "header": {
-    "login": "Sign in",
     "searchAria": "Search",
     "cartAria": "Cart"
   },

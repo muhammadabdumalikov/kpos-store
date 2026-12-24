@@ -13,19 +13,17 @@ import { apiBase, type StoreCategory, type StoreInfo } from "@/lib/store-api";
 import { storeContacts } from "@/lib/store-contacts";
 import { getStoreSlugClient } from "@/lib/store-slug";
 import { useStoreInfo } from "@/lib/use-store-info";
-import { useAuthDrawer } from "../../AuthDrawerContext";
-import { LoginButton } from "../../LoginButton";
 import { STORE_HERO_ID } from "../../MobileHeader";
 import { CreditWords } from "../../PlatformCredit";
 import { SearchInput } from "../../SearchInput";
 import { ShopMark, isLogoOnly } from "../../ShopMark";
-import { BagIcon, ChevronDownIcon, CloseIcon, SearchIcon, UserIcon } from "../../icons/ShopIcons";
+import { BagIcon, ChevronDownIcon, CloseIcon, SearchIcon } from "../../icons/ShopIcons";
 import { categoryHref, focus } from "../parts";
 
 // Javon's own frame around every page, in place of the storefront's header,
 // bottom tab bar, cart bar and footer:
 // - one bar on top: the shop's mark, the catalogue and the shop's first
-//   categories in the middle, the language, search, sign-in and the bag on
+//   categories in the middle, the language, search and the bag on
 //   the right; on a phone a menu button before the mark and only search and
 //   the bag after it. On the home page it lies over the hero, where the name
 //   itself stands large, and turns black once the page moves;
@@ -99,7 +97,6 @@ function Panel({ open, onClose, title, children }: { open: boolean; onClose: () 
 
 export function JavonBar({ store, home = false }: { store?: StoreInfo | null; home?: boolean }) {
   const { t, locale, setLocale } = useTranslations();
-  const { openLogin } = useAuthDrawer();
   const info = useStoreInfo(store);
   const categories = useCategories();
   const units = summarizeCart(useCart()).units;
@@ -217,9 +214,6 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
             <button type="button" onClick={() => setPanel("search")} aria-label={t("header.searchAria")} className={`javon-icon ${focus}`}>
               <SearchIcon className="h-[22px] w-[22px]" strokeWidth={1.65} />
             </button>
-            <LoginButton aria-label={t("nav.profile")} className={`javon-icon javon-desktop ${focus}`}>
-              <UserIcon className="h-[22px] w-[22px]" strokeWidth={1.65} />
-            </LoginButton>
             <Link
               href="/cart"
               aria-label={`${t("nav.cart")}${units ? `: ${t("cartBar.items").replace("{count}", String(units))}` : ""}`}
@@ -255,17 +249,6 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
           <Link href="/cart" onClick={close} className={focus}>
             {t("nav.cart")}
           </Link>
-          <button
-            type="button"
-            onClick={() => {
-              // The sign-in drawer opens under a modal panel: the panel goes first.
-              close();
-              openLogin();
-            }}
-            className={focus}
-          >
-            {t("nav.profile")}
-          </button>
         </div>
       </Panel>
 
@@ -320,7 +303,6 @@ export function JavonFooter({ store }: { store?: StoreInfo | null }) {
         <Link href="/cart" className={focus}>
           {t("nav.cart")}
         </Link>
-        <LoginButton className={focus}>{t("nav.profile")}</LoginButton>
       </div>
       {social.length > 0 && (
         <div className="javon-foot-links">

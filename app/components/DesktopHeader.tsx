@@ -3,7 +3,6 @@
 import Link from "@/app/components/ShopLink";
 import { usePathname } from "next/navigation";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
-import { LoginButton } from "./LoginButton";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
 import { ThemeToggleButton } from "@/components/common/ThemeToggleButton";
@@ -83,9 +82,6 @@ export function DesktopHeader({
           <div className="flex min-w-0 items-center justify-end gap-4">
             <SearchInput className="max-w-[240px]" />
             <LocaleSwitcher buttonClassName="h-11 w-9 text-[12px] font-medium tracking-[0.12em] text-gray-700 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-gray-900" />
-            <LoginButton className={`h-11 shrink-0 ${jurnalCaps} text-gray-700 outline-none hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-gray-900`}>
-              {t("header.login")}
-            </LoginButton>
             <Link
               href="/cart"
               aria-label={summary.lines > 0 ? cartLabel : undefined}
@@ -147,7 +143,6 @@ export function DesktopHeader({
           <div className="flex items-stretch border-l border-gray-900">
             <LocaleSwitcher buttonClassName="h-full w-14 text-[12px] font-bold text-gray-900 hover:bg-gray-900 hover:text-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-900" />
           </div>
-          <LoginButton className={cell(false)}>{t("header.login")}</LoginButton>
         </div>
       </header>
     );
@@ -239,9 +234,6 @@ export function DesktopHeader({
         <div className="flex shrink-0 items-center gap-1.5 border-l border-gray-900/[0.06] pl-3 dark:border-white/[0.08]">
           <ThemeToggleButton />
           <LocaleSwitcher />
-          <LoginButton className="h-11 rounded-full bg-gray-900/[0.05] px-4 text-[14px] font-semibold text-gray-900 transition-colors hover:bg-gray-900/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/10">
-            {t("header.login")}
-          </LoginButton>
         </div>
       </div>
     </header>

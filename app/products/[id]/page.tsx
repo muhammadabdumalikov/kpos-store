@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { AuthDrawerProvider } from "../../components/AuthDrawerContext";
 import { DesktopFooter } from "../../components/DesktopFooter";
 import { DesktopHeader } from "../../components/DesktopHeader";
 import { MobileNav } from "../../components/MobileNav";
@@ -128,7 +127,7 @@ export default async function ProductPage({ params }: Params) {
   const origin = await getSiteOrigin();
 
   return (
-    <AuthDrawerProvider>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(productJsonLd(product, origin, info?.name ?? null, categoryName)) }}
@@ -166,6 +165,6 @@ export default async function ProductPage({ params }: Params) {
 
       <MobileNav />
       <DesktopFooter store={info} />
-    </AuthDrawerProvider>
+    </>
   );
 }
