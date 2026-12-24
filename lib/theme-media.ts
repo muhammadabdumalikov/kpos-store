@@ -19,7 +19,7 @@
 
 import type { StoreInfo } from "./store-api";
 
-/** `hero`: a cut-out, 1:1. `wide`: the width of the screen, 16:9. `first`, `second`: among the cards, 4:5. */
+/** `hero`: a cut-out, 3:2. `wide`: the width of the screen, 16:9. `first`, `second`: among the cards, 4:5. */
 export const MEDIA_SLOTS = ["hero", "wide", "first", "second"] as const;
 export type MediaSlot = (typeof MEDIA_SLOTS)[number];
 
@@ -28,9 +28,10 @@ export type ThemeShot = {
   /** The product in the picture; null when it names none. */
   productId: string | null;
   /**
-   * `hero` only: how far down the picture the subject starts, 0–1. It comes cut
-   * out of its backdrop: the page paints the theme's own studio colour, at any
-   * width, and the shop's name stands between the two.
+   * `hero` only, and only on pictures of a pair being worn (1:1, made until
+   * 2026-12): how far down the picture the subject starts, 0–1. Null = the pair
+   * alone. Both come cut out of their backdrop: the page paints the theme's own
+   * studio colour, at any width, and the shop's name stands between the two.
    */
   top?: number | null;
   /** The shop's own picture: whole, with its background and in its own colours. */
@@ -39,17 +40,16 @@ export type ThemeShot = {
 
 export type ThemeMedia = Partial<Record<MediaSlot, ThemeShot | null>>;
 
-const sample = (theme: string, picture: string, productId: string, top?: number): ThemeShot => ({
+const sample = (theme: string, picture: string, productId: string): ThemeShot => ({
   src: `/theme-media/${theme}/${picture}.webp`,
   productId,
-  top,
 });
 
 /** The sample pictures; `productId`s are lib/theme-preview's sample cards. No
  *  `wide`: the one made showed a fabric shoe in the rain. */
 const TEMPLATE_MEDIA: Record<string, ThemeMedia> = {
   javon: {
-    hero: sample("javon", "hero", "sample-1", 0.24),
+    hero: sample("javon", "pair", "sample-1"),
     first: sample("javon", "steps", "sample-3"),
     second: sample("javon", "court", "sample-4"),
   },

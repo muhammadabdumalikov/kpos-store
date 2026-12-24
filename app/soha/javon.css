@@ -535,7 +535,7 @@
   --cap: .711; /* the capitals' height in the headline font */
   --track: -.03em;
   --ground: #d5dadc; /* the theme's studio: the same in every shop (also GROUND in lib/cutout.ts) */
-  --product: .5; /* how much of a picture's width the product takes: PRODUCT_WIDTH in pimpo-backend theme-cutout.ts */
+  --product: .5; /* .hero-shot: how much of the picture's width the product takes */
   position: relative;
   color: var(--color-ink);
 }
@@ -600,6 +600,18 @@
   aspect-ratio: 1;
   translate: -50% 0;
 }
+/* The pair alone, with its own shadow. FRAME in pimpo-backend theme-cutout.ts:
+   3:2, the product at most 84% wide and 80% tall, its floor 12% above the
+   lower edge. `bottom` is where that floor lies. */
+:root[data-theme="javon"] .hero-pair {
+  position: absolute;
+  bottom: 17%;
+  left: 50%;
+  width: min(108%, 90svh);
+  max-width: none;
+  aspect-ratio: 3 / 2;
+  translate: -50% 12%;
+}
 /* The stand-in: the shop's packshot, cut out, on the light studio. */
 :root[data-theme="javon"] .hero-stand {
   position: absolute;
@@ -645,8 +657,7 @@
     animation: hero-name .8s var(--javon-ease) both;
     animation-delay: calc(var(--i) * 70ms);
   }
-  :root[data-theme="javon"] .hero-shot,
-  :root[data-theme="javon"] .hero-stand {
+  :root[data-theme="javon"] :is(.hero-shot, .hero-pair, .hero-stand) {
     animation: hero-rise .95s .12s cubic-bezier(.16, .84, .3, 1) both;
   }
   /* The letters sink behind the shoes as the page moves on. */
@@ -830,11 +841,19 @@
     min-height: 0;
     max-height: none;
   }
+  :root[data-theme="javon"] .hero-pair {
+    bottom: 9%;
+    width: min(66%, 105svh);
+  }
   :root[data-theme="javon"] .hero-stand {
     bottom: 9%;
     width: min(56%, calc(56svh / var(--ratio)));
   }
   /* Clear of the price card in the corner. */
+  :root[data-theme="javon"] .hero:has(.pair-label) .hero-pair {
+    left: 46%;
+    width: min(59.5%, 105svh);
+  }
   :root[data-theme="javon"] .hero:has(.pair-label) .hero-stand {
     left: 46%;
     width: min(50%, calc(56svh / var(--ratio)));

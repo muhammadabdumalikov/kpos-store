@@ -52,7 +52,9 @@ export function JavonName({ text }: { text: string }) {
       if (w === undefined) {
         ruler.style.fontStretch = `${stretch}%`;
         ruler.textContent = s;
-        known.set(key, (w = ruler.getBoundingClientRect().width / 100));
+        // The browser puts the tracking after the last letter too; on the page that one is taken back.
+        const track = parseFloat(getComputedStyle(ruler).letterSpacing) || 0;
+        known.set(key, (w = (ruler.getBoundingClientRect().width - track) / 100));
       }
       return w;
     };
