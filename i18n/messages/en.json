@@ -178,6 +178,18 @@
     "RAHMAT_CODES_MISSING": "Online payment is not working right now. Please call the shop.",
     "RAHMAT_PAY_LIMIT": "Too many payment attempts. Please call the shop."
   },
+  "points": {
+    "use": "Use my points",
+    "balance": "Your points: {balance}",
+    "balancePart": "Your points: {balance}, {use} go to this order",
+    "shopChecks": "The shop will check your points and take them off the total",
+    "show": "Show my points",
+    "showHint": "Share your Telegram number and your points appear here",
+    "empty": "This number has no points yet",
+    "willUse": "Paid with points",
+    "used": "Paid with points",
+    "waiting": "The shop is checking your points. Once it confirms, the sum to pay goes down."
+  },
   "payment": {
     "title": "Payment",
     "onReceipt": "Pay on receipt",

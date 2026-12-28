@@ -178,6 +178,18 @@
     "RAHMAT_CODES_MISSING": "Onlayn toʼlov hozir ishlamayapti. Doʼkonga qoʼngʼiroq qiling.",
     "RAHMAT_PAY_LIMIT": "Toʼlashga juda koʼp urinildi. Doʼkonga qoʼngʼiroq qiling."
   },
+  "points": {
+    "use": "Ballarimni ishlatish",
+    "balance": "Ballaringiz: {balance}",
+    "balancePart": "Ballaringiz: {balance}, shu buyurtmaga {use} ketadi",
+    "shopChecks": "Doʼkon ballaringizni tekshirib, summadan ayiradi",
+    "show": "Ballarimni koʼrish",
+    "showHint": "Telegram raqamingizni ulang, ballaringiz shu yerda chiqadi",
+    "empty": "Bu raqamda hali ball yoʼq",
+    "willUse": "Ball bilan toʼlanadi",
+    "used": "Ball bilan toʼlandi",
+    "waiting": "Doʼkon ballaringizni tekshiryapti. Tasdiqlasa, toʼlov summasi kamayadi."
+  },
   "payment": {
     "title": "Toʼlov",
     "onReceipt": "Olganda toʼlayman",

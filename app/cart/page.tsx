@@ -11,7 +11,9 @@ import { MobileNav } from "../components/MobileNav";
 import { FulfillmentSection } from "../components/checkout/FulfillmentSection";
 import { OrderSummary } from "../components/checkout/OrderSummary";
 import { PaymentSection } from "../components/checkout/PaymentSection";
+import { PointsRow } from "../components/checkout/PointsRow";
 import { useCheckoutFulfillment } from "../components/checkout/useCheckoutFulfillment";
+import { useCheckoutPoints } from "../components/checkout/useCheckoutPoints";
 import { Money, checkoutTitle, field, panel, pillPrimary } from "../components/checkout/styles";
 import { CardTransferPanel, paymentStatusText } from "../components/payment/CardTransferPanel";
 import { RahmatPanel } from "../components/payment/RahmatPanel";
@@ -57,7 +59,7 @@ import { forgetOrderKey, keyForOrder } from "../../lib/order-key";
 import { getPayingOrderId, saveOrderId, setPayingOrderId } from "../../lib/order-store";
 import { scrollPageTo } from "../../lib/page-scroll";
 import { getStoreSlugClient } from "../../lib/store-slug";
-import { requestTelegramContact } from "../../lib/telegram";
+import { canRequestContact, requestTelegramContact } from "../../lib/telegram";
 import { demoPicture, sampleProduct } from "../../lib/theme-preview";
 import { trackBeginCheckout, trackPurchase } from "../../lib/tracking";
 import { usePreviewTheme } from "@/context/StoreThemeContext";
@@ -164,6 +166,12 @@ function QtyControl({
   );
 }
 
+/** A number in the "+998 XXXXXXXXX" shape the phone field produces. */
+function phoneField(number: string): string {
+  const digits = number.replace(/\D/g, "").replace(/^998/, "");
+  return "+998 " + digits.slice(0, 9);
+}
+
 function persistItems(items: CartItem[]) {
   setCart(
     items.map((i) => ({
@@ -205,6 +213,8 @@ export default function CartPage() {
   // choice between the two methods (null = not chosen yet).
   const [payMethods, setPayMethods] = useState<StorePaymentMethods>(ON_RECEIPT_ONLY);
   const [chosenPayMode, setChosenPayMode] = useState<PaymentMode | null>(null);
+  // Loyalty points may pay part of an order (lib/points), from the same fetch.
+  const [pointsOffered, setPointsOffered] = useState(false);
   const [contacts, setContacts] = useState<StoreContact[]>([]);
   // A card-transfer order whose payment this page is showing: just placed, or
   // still unpaid from before the page was reloaded (the buyer leaves for
@@ -230,6 +240,7 @@ export default function CartPage() {
         if (stale) return;
         setFulfillment(normalizeFulfillment(info));
         setPayMethods(normalizePayment(info));
+        setPointsOffered((info.points?.maxPercent ?? 0) > 0);
         setContacts(storeContacts(info));
       })
       .catch(() => {
@@ -372,24 +383,6 @@ export default function CartPage() {
     if (name) setCustomerName((prev) => prev || name);
   }, [telegramUser]);
 
-  const useTelegramPhone = useCallback(async () => {
-    setContactPending(true);
-    setContactFailed(false);
-    try {
-      const number = await requestTelegramContact();
-      if (!number) {
-        setContactFailed(true);
-        return;
-      }
-      // Normalise to the same "+998 XXXXXXXXX" shape the field produces.
-      const digits = number.replace(/\D/g, "").replace(/^998/, "");
-      setPhone("+998 " + digits.slice(0, 9));
-      setPhoneTouched(true);
-    } finally {
-      setContactPending(false);
-    }
-  }, []);
-
   useEffect(() => {
     const lines = getCart();
     if (lines.length === 0) {
@@ -504,12 +497,48 @@ export default function CartPage() {
   const canSubmit =
     selectedCount > 0 && !placing && fulfillment !== null && !checkout.blocked;
   const payMode = pickPaymentMode(payMethods, chosenPayMode);
-  const prepay =
+  /** What the chosen payment asks for up front, of this much to pay. */
+  const prepayOf = (payable: number) =>
     payMode === "card_transfer"
-      ? prepayAmountFor(checkout.payable, payMethods.prepayPercent)
+      ? prepayAmountFor(payable, payMethods.prepayPercent)
       : payMode === "rahmat"
-        ? checkout.payable
+        ? payable
         : null;
+  // A returning shopper's number, proven earlier: fill in an empty field only.
+  const fillPhone = useCallback((number: string) => {
+    setPhone((prev) => (prev.replace(/\D/g, "").length > 3 ? prev : phoneField(number)));
+  }, []);
+  const points = useCheckoutPoints({
+    offered: pointsOffered,
+    canConnect: isTelegram && canRequestContact(),
+    initData,
+    phone,
+    goods: selectedTotals.total,
+    payable: checkout.payable,
+    prepay: prepayOf(checkout.payable) ?? 0,
+    onPhone: fillPhone,
+  });
+  const payable = checkout.payable - points.used;
+  // Points covered all of it: there is no money to ask for.
+  const prepay = payable > 0 ? prepayOf(payable) : null;
+
+  const onContact = points.onContact;
+  const shareTelegramPhone = useCallback(async () => {
+    setContactPending(true);
+    setContactFailed(false);
+    try {
+      const contact = await requestTelegramContact();
+      onContact(contact);
+      if (!contact) {
+        setContactFailed(true);
+        return;
+      }
+      setPhone(phoneField(contact.phone));
+      setPhoneTouched(true);
+    } finally {
+      setContactPending(false);
+    }
+  }, [onContact]);
 
   const toggleAll = useCallback(() => {
     const next = !allSelected;
@@ -595,6 +624,7 @@ export default function CartPage() {
         // Only to a shop that takes money ahead: an older backend, and a
         // shop without it, get the request they always got.
         ...(payMethods.cardTransfer || payMethods.rahmat ? { paymentMode: payMode } : {}),
+        ...(points.asked ? { usePoints: true } : {}),
       };
       const result = await createStoreOrder(
         {
@@ -607,10 +637,12 @@ export default function CartPage() {
           // Verified server-side; when it checks out the order is bound to this
           // Telegram user for durable history and status notifications.
           initData: initData ?? undefined,
+          ...(points.asked && points.signed ? { contact: points.signed } : {}),
         },
         getStoreSlugClient()
       );
       forgetOrderKey();
+      if (points.asked) points.refresh();
       checkout.remember();
       // Remember the order id so the customer can track its status later.
       saveOrderId(result.id);
@@ -665,6 +697,7 @@ export default function CartPage() {
     checkout,
     payMethods,
     payMode,
+    points,
     locale,
     initData,
     setTopLoading,
@@ -855,6 +888,13 @@ export default function CartPage() {
                       : formatPrice(toAmount(placedOrder.deliveryFee), currency)}
                   </span>
                 )}
+                {toAmount(placedOrder.pointsUsed ?? 0) > 0 ? (
+                  <span className="mt-1 block">
+                    {t("points.used")}: {formatPrice(toAmount(placedOrder.pointsUsed ?? 0), currency)}
+                  </span>
+                ) : (
+                  placedOrder.pointsWaiting && <span className="mt-1 block">{t("points.waiting")}</span>
+                )}
               </>
             }
             action={afterOrderLinks}
@@ -1023,13 +1063,13 @@ export default function CartPage() {
               )}
 
               {/* On receipt or by a transfer to the shop's card */}
-              {fulfillment && (
+              {fulfillment && payable > 0 && (
                 <PaymentSection
                   methods={payMethods}
                   mode={payMode}
                   onSelect={setChosenPayMode}
-                  prepay={prepayAmountFor(checkout.payable, payMethods.prepayPercent)}
-                  payable={checkout.payable}
+                  prepay={prepayAmountFor(payable, payMethods.prepayPercent)}
+                  payable={payable}
                 />
               )}
 
@@ -1066,7 +1106,7 @@ export default function CartPage() {
                     {isTelegram && (
                       <button
                         type="button"
-                        onClick={useTelegramPhone}
+                        onClick={shareTelegramPhone}
                         disabled={contactPending}
                         className={`${pillSecondary} mt-1 h-10 self-start px-4 disabled:opacity-60`}
                       >
@@ -1109,6 +1149,12 @@ export default function CartPage() {
                 count={selectedTotals.qty}
                 model={checkout}
                 prepay={prepay}
+                pointsUsed={points.used}
+                points={
+                  selectedCount > 0 && (
+                    <PointsRow points={points} connecting={contactPending} onConnect={shareTelegramPhone} />
+                  )
+                }
               />
               {/* The phone has its own bar for this, above the tab bar. */}
               <div className="hidden lg:block">
@@ -1144,7 +1190,7 @@ export default function CartPage() {
               >
                 <span className="min-w-0 truncate text-[16px] font-bold">{submitLabel}</span>
                 <Money
-                  value={checkout.payable}
+                  value={payable}
                   currency={currency}
                   className="shrink-0 text-[17px] font-bold tracking-[-0.01em]"
                   suffixClassName="opacity-80"

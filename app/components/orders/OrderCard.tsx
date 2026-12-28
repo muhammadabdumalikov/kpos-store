@@ -71,6 +71,7 @@ export function OrderCard({
   const goods = toAmount(order.totalAmount);
   const fee = toAmount(order.deliveryFee);
   const payable = order.payable !== undefined ? toAmount(order.payable) : goods + fee;
+  const pointsUsed = toAmount(order.pointsUsed ?? 0);
   const showPayment = paymentStage(order) !== null;
 
   const showCourier = status === "Delivering" && order.courier?.name;
@@ -250,7 +251,7 @@ export function OrderCard({
       ) : null}
 
       <div className="flex flex-col gap-1.5 border-t border-dashed border-gray-200 pt-3 dark:border-gray-700">
-        {isDelivery ? (
+        {isDelivery || pointsUsed > 0 ? (
           <>
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-gray-500 dark:text-gray-400">
@@ -260,20 +261,28 @@ export function OrderCard({
                 {formatPrice(goods)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-gray-500 dark:text-gray-400">
-                {t("orders.deliveryFee")}
-              </span>
-              {fee === 0 ? (
-                <span className="font-semibold text-success-600 dark:text-success-400">
-                  {t("orders.free")}
+            {isDelivery && (
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-medium text-gray-500 dark:text-gray-400">
+                  {t("orders.deliveryFee")}
                 </span>
-              ) : (
-                <span className="font-semibold text-gray-900 dark:text-white/90">
-                  {formatPrice(fee)}
-                </span>
-              )}
-            </div>
+                {fee === 0 ? (
+                  <span className="font-semibold text-success-600 dark:text-success-400">
+                    {t("orders.free")}
+                  </span>
+                ) : (
+                  <span className="font-semibold text-gray-900 dark:text-white/90">
+                    {formatPrice(fee)}
+                  </span>
+                )}
+              </div>
+            )}
+            {pointsUsed > 0 && (
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-medium text-gray-500 dark:text-gray-400">{t("points.used")}</span>
+                <span className="font-semibold text-gray-900 dark:text-white/90">−{formatPrice(pointsUsed)}</span>
+              </div>
+            )}
             <div className="flex items-center justify-between pt-1">
               <span className="text-sm font-semibold text-gray-900 dark:text-white/90">
                 {t("orders.payable")}
@@ -292,6 +301,11 @@ export function OrderCard({
               {formatPrice(payable)}
             </span>
           </div>
+        )}
+        {order.pointsWaiting && (
+          <p className="text-[13px] font-medium leading-[18px] text-gray-500 dark:text-gray-400">
+            {t("points.waiting")}
+          </p>
         )}
       </div>
 

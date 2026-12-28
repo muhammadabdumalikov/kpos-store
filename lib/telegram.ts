@@ -165,22 +165,34 @@ export function getInitData(): string | null {
   return wa.initData;
 }
 
+/** The number a Telegram user shared, and Telegram's own signed word for it. */
+export interface TelegramContact {
+  phone: string;
+  /** The raw signed payload, for the backend to check; null on clients that give none. */
+  signed: string | null;
+}
+
+/** Whether this client can ask for the user's phone number at all. */
+export function canRequestContact(): boolean {
+  return typeof getWebApp()?.requestContact === "function";
+}
+
 /**
  * Ask Telegram for the user's phone number (native confirm sheet), so checkout
  * does not need a keyboard. Resolves to the number, or null when the client is
  * too old, the user declines, or the payload carries no readable number — the
  * manual phone field stays the fallback in every one of those cases.
  */
-export function requestTelegramContact(): Promise<string | null> {
+export function requestTelegramContact(): Promise<TelegramContact | null> {
   const wa = getWebApp();
   if (!wa?.requestContact) return Promise.resolve(null);
 
   return new Promise((resolve) => {
     let settled = false;
-    const done = (phone: string | null) => {
+    const done = (contact: TelegramContact | null) => {
       if (settled) return;
       settled = true;
-      resolve(phone);
+      resolve(contact);
     };
     // The sheet can be dismissed in ways that never fire the callback.
     const timer = setTimeout(() => done(null), 90_000);
@@ -190,7 +202,14 @@ export function requestTelegramContact(): Promise<string | null> {
         clearTimeout(timer);
         if (!ok) return done(null);
         const phone = event?.responseUnsafe?.contact?.phone_number ?? null;
-        done(phone ? (phone.startsWith("+") ? phone : `+${phone}`) : null);
+        done(
+          phone
+            ? {
+                phone: phone.startsWith("+") ? phone : `+${phone}`,
+                signed: event?.response || null,
+              }
+            : null
+        );
       });
     } catch {
       clearTimeout(timer);

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { formatAmount } from "@/lib/format";
 import { useTranslations } from "@/hooks/useTranslations";
 import { Money, checkoutTitle, panel } from "./styles";
@@ -16,12 +17,18 @@ export function OrderSummary({
   count,
   model,
   prepay = null,
+  pointsUsed = 0,
+  points = null,
 }: {
   subtotal: number;
   count: number;
   model: CheckoutFulfillment;
   /** Card transfer: the amount to send now. Null when paying on receipt. */
   prepay?: number | null;
+  /** Loyalty points coming off the sum. */
+  pointsUsed?: number;
+  /** The shopper's points and the tick that spends them (PointsRow). */
+  points?: ReactNode;
 }) {
   const { t } = useTranslations();
   const currency = t("common.currency");
@@ -29,7 +36,8 @@ export function OrderSummary({
   const threshold = model.fulfillment.freeDeliveryFrom;
   const showNudge = isDelivery && model.freeShortfall > 0 && threshold !== null;
   const progress = showNudge ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
-  const later = prepay === null ? 0 : Math.max(0, model.payable - prepay);
+  const payable = model.payable - pointsUsed;
+  const later = prepay === null ? 0 : Math.max(0, payable - prepay);
 
   return (
     <section className={`flex flex-col gap-3 p-4 lg:p-5 ${panel}`}>
@@ -87,14 +95,27 @@ export function OrderSummary({
             </div>
           </div>
         )}
+
+        {points}
+
+        {pointsUsed > 0 && (
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-[15px] font-medium text-gray-600 dark:text-gray-300">
+              {t("points.willUse")}
+            </span>
+            <span className="text-[15px] font-bold text-success-600 dark:text-success-400">
+              −<Money value={pointsUsed} currency={currency} suffixClassName="" />
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="flex items-baseline justify-between gap-3 border-t border-gray-900/[0.08] pt-3 dark:border-white/[0.08]">
         <span className="text-[16px] font-bold text-gray-900 dark:text-white/90">
-          {isDelivery ? t("cart.payable") : t("cart.totalPrice")}
+          {isDelivery || pointsUsed > 0 ? t("cart.payable") : t("cart.totalPrice")}
         </span>
         <Money
-          value={model.payable}
+          value={payable}
           currency={currency}
           className="text-[22px] font-bold tracking-[-0.01em] text-gray-900 dark:text-white"
         />

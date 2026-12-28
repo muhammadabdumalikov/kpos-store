@@ -253,6 +253,9 @@ export interface StoreInfo {
   /** The theme's pictures filled with the shop's own goods (lib/theme-media).
    *  Absent on a backend that predates them, null until the shop fills any. */
   themeMedia?: ThemeMedia | null;
+  /** Loyalty points can pay part of an order: up to this share of the goods.
+   *  Null or absent: the shop has no programme, or a backend without it. */
+  points?: { maxPercent: number } | null;
 }
 
 export interface StoreTracking {
@@ -338,6 +341,11 @@ export interface CreateStoreOrderInput {
   locale?: "uz" | "ru" | "en";
   /** Telegram mini-app launch payload; binds the order to that Telegram user. */
   initData?: string;
+  /** Pay part of it with points: at once when `contact` proves the phone is the
+   *  buyer's, else the shop decides. */
+  usePoints?: boolean;
+  /** Telegram's signed word for the buyer's phone (lib/points). */
+  contact?: string;
 }
 
 export interface StoreOrderResult {
@@ -359,6 +367,10 @@ export interface StoreOrderResult {
   /** Rahmat: the payment page to open now; null when it could not be opened
    *  (the order stands, and "Toʼlash" tries again). */
   payUrl?: string | null;
+  /** Points spent on it, in soʼm; already off `payable`. Absent on older backends. */
+  pointsUsed?: string;
+  /** The buyer asked to use points and the shop has not answered yet. */
+  pointsWaiting?: boolean;
 }
 
 /**
@@ -434,6 +446,10 @@ export interface StoreOrderStatus {
   canCancel: boolean;
   /** How the order is paid; null or absent on orders older than card transfer. */
   payment?: StoreOrderPayment | null;
+  /** Points spent on it, in soʼm; already off `payable`. Absent on older backends. */
+  pointsUsed?: string;
+  /** The buyer asked to use points and the shop has not answered yet. */
+  pointsWaiting?: boolean;
   /** Status transitions, oldest first (from order_status_events). */
   timeline: { status: string; at: string }[];
   items: {
@@ -475,6 +491,32 @@ export async function fetchMyTelegramOrders(
     headers: { "X-Telegram-Init-Data": initData },
   });
   if (!res.ok) return null;
+  return res.json();
+}
+
+/** The points on the number Telegram signed for. */
+export interface MyStorePoints {
+  phone: string | null;
+  balance: number;
+  /** The share of the goods they may pay. */
+  maxPercent: number;
+}
+
+/**
+ * Client-side: the shopper's own loyalty points. Both payloads are signed by
+ * Telegram; fails with TELEGRAM_AUTH_INVALID when they do not check out.
+ */
+export async function fetchMyPoints(
+  proof: { initData: string; contact: string },
+  slug?: string | null
+): Promise<MyStorePoints> {
+  const params = withStore(new URLSearchParams(), slug);
+  const res = await fetch(`${apiBase()}/store/my-points?${params.toString()}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(proof),
+  });
+  if (!res.ok) throw await toStoreApiError(res, "Points failed");
   return res.json();
 }
 
