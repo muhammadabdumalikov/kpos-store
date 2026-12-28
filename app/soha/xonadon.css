@@ -686,8 +686,17 @@
     background: var(--color-ink);
     color: #fff;
   }
-  :root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene):hover .xon-pill {
+  :root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene)[data-tone="white"]:hover .xon-pill {
     background: #fff;
+  }
+  /* On a light photo and below one the pill is ink already, or an outline that fills. */
+  :root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene):is([data-tone="ink"], [data-tone="apart"]):hover .xon-pill {
+    background: var(--color-primary-hover);
+  }
+  :root[data-theme="xonadon"] .xon-duo:has([data-tone="apart"]) .xon-scene:not([data-bare]):hover .xon-pill,
+  :root[data-theme="xonadon"] .xon-scene[data-tone="apart"]:hover .xon-pill {
+    background: var(--color-ink);
+    color: #fff;
   }
   :root[data-theme="xonadon"] .xon-all:hover {
     color: var(--color-ink);
