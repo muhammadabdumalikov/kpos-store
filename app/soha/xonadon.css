@@ -1,13 +1,14 @@
 /* Xonadon: home appliances and electronics, shown at home, after Balmuda's own
    shop (the owner's pick of 2026-12-28), drawn anew. White page, warm
-   near-black ink, one quiet grey band; the scenes bring the colour. Literata
-   for the titles of sections and pages, Onest for the goods' names and the
-   rest. Pictures are square-cornered, every button is a pill.
+   near-black ink, one quiet grey band; the scenes bring the colour. Libre
+   Bodoni for the titles and the goods' names, Montserrat for the rest: the
+   open faces nearest to Balmuda's Bodoni PT and Gotham, which are licensed.
+   Pictures are square-cornered, every button is a pill.
    Parts: app/components/soha/looks/xonadon.tsx. The frame (bar, menu, footer)
    is in soha/javon.css, repainted here. */
 :root[data-theme="xonadon"] {
-  --font-outfit: 'kpos-apos', var(--font-onest), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
-  --font-head: 'kpos-apos', var(--font-literata), Georgia, 'Times New Roman', serif;
+  --font-outfit: 'kpos-apos', var(--font-montserrat), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
+  --font-head: 'kpos-apos', 'Libre Bodoni', var(--font-playfair), Georgia, 'Times New Roman', serif;
   --color-black: #262220;
   --color-white: #ffffff;
   --color-gray-25: #fdfcfb;
@@ -63,14 +64,21 @@
   /* The full-width blocks must not push a sideways scroll where the scrollbar takes room. */
   overflow-x: clip;
 }
-:root[data-theme="xonadon"] :is(h1, .font-head) {
+/* Playfair's letters are lower than Bodoni's: "кофемашина Philips" is drawn to one height. */
+:root[data-theme="xonadon"] :is(h1, .font-head, .xon-h2, .xon-scene-name, .xon-plain h3, .xon-card h3, .javon-panel-head h2) {
+  font-size-adjust: from-font;
+}
+:root[data-theme="xonadon"] :is(h1, .font-head, .xon-h2) {
   font-weight: 600;
   letter-spacing: -.01em;
+  word-spacing: .06em;
 }
-/* On its own page a product keeps the letters its name has on the cards. */
-:root[data-theme="xonadon"] h1.text-\[24px\] {
-  font-family: var(--font-outfit);
-  letter-spacing: -.02em;
+/* A product's name is set like a title wherever it is met: in a scene, on a card, on its own page. */
+:root[data-theme="xonadon"] :is(h1.text-\[24px\], .xon-scene-name, .xon-plain h3, .xon-card h3) {
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  word-spacing: .06em;
 }
 /* From one edge of the window to the other, out of the page's column. */
 :root[data-theme="xonadon"] .xon-bleed {
@@ -98,7 +106,7 @@
   transition: background-color .2s, color .2s, border-color .2s;
 }
 
-/* Onest's figures of one width leave holes around a 1: "13 720 000" fell apart. */
+/* Figures of one width leave holes around a 1: "13 720 000" fell apart. */
 :root[data-theme="xonadon"] .tabular-nums {
   font-variant-numeric: normal;
 }
@@ -233,7 +241,6 @@
   flex-direction: column;
 }
 :root[data-theme="xonadon"] .xon-scene-name {
-  font-weight: 500;
   text-wrap: balance;
 }
 :root[data-theme="xonadon"] .xon-scene-lines > span {
@@ -279,7 +286,6 @@
   max-width: 340px;
   font-size: 28px;
   line-height: 1.15;
-  letter-spacing: -.015em;
 }
 :root[data-theme="xonadon"] .xon-hero .xon-scene-name[data-size="m"] {
   font-size: 24px;
@@ -360,7 +366,6 @@
   max-width: 290px;
   font-size: 30px;
   line-height: 1.12;
-  letter-spacing: -.02em;
 }
 :root[data-theme="xonadon"] .xon-scene .xon-scene-name[data-size="m"] {
   font-size: 24px;
@@ -435,7 +440,6 @@
   padding: 0 5px;
   margin-top: 14px;
   font-size: 16px;
-  font-weight: 500;
   line-height: 1.25;
   text-wrap: balance;
 }
@@ -508,7 +512,6 @@
 :root[data-theme="xonadon"] .xon-card h3 {
   margin-top: 12px;
   font-size: 15px;
-  font-weight: 500;
   line-height: 1.3;
 }
 :root[data-theme="xonadon"] .xon-add {
@@ -748,7 +751,6 @@
     max-width: min(520px, 42vw);
     font-size: clamp(40px, 3.9vw, 56px);
     line-height: 1.05;
-    letter-spacing: -.025em;
   }
   :root[data-theme="xonadon"] .xon-hero .xon-scene-name[data-size="m"] {
     font-size: clamp(34px, 3vw, 42px);

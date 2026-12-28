@@ -25,8 +25,8 @@ import { useShotPair } from "./javon-pair";
 // anew. One scene from edge to edge opens the page, a product standing in a
 // kitchen or a room with its name and price; under it six products with no box
 // around them on white; then one scene per product; then a shelf per category,
-// each card with a "Savatga" pill. Literata for the titles, Onest for the
-// goods and the rest. The bar, the menu and the footer are Javon's frame.
+// each card with a "Savatga" pill. Libre Bodoni for the titles and the
+// goods' names, Montserrat for the rest. The bar, the menu and the footer are Javon's frame.
 //
 // The scenes are the theme's places (lib/theme-media): the shop's own photo,
 // or the AI sets one of its products in a home. An empty place leaves no gap,

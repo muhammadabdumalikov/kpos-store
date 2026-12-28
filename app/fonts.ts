@@ -9,13 +9,16 @@ import {
   IBM_Plex_Mono,
   IBM_Plex_Sans,
   JetBrains_Mono,
+  Libre_Bodoni,
   Literata,
   Manrope,
+  Montserrat,
   Mulish,
   Nunito,
   Nunito_Sans,
   Onest,
   Oswald,
+  Playfair,
   Prata,
   Raleway,
   Rubik,
@@ -322,4 +325,34 @@ export const ebGaramond = EB_Garamond({
   display: 'swap',
   preload: false,
   variable: '--font-ebgaramond',
+});
+
+/**
+ * Xonadon's titles and names: the open Bodoni nearest to Bodoni PT, which
+ * Balmuda licenses. It has no Cyrillic: `playfair` draws that. xonadon.css
+ * names the family itself and not this variable, which carries a stand-in
+ * (Times, whatever `adjustFontFallback` says) that would take Russian first.
+ */
+export const libreBodoni = Libre_Bodoni({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-librebodoni',
+});
+
+/** Xonadon's titles in Cyrillic, Uzbek letters included. */
+export const playfair = Playfair({
+  subsets: ['cyrillic', 'cyrillic-ext'],
+  display: 'swap',
+  preload: false,
+  axes: ['opsz'],
+  variable: '--font-playfair',
+});
+
+/** Xonadon: the rest of the text. The open face nearest to Gotham. */
+export const montserrat = Montserrat({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-montserrat',
 });

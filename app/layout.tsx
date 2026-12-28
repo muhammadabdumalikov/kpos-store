@@ -28,13 +28,16 @@ import {
   gilroy,
   golos,
   jetbrainsMono,
+  libreBodoni,
   literata,
   manrope,
+  montserrat,
   mulish,
   nunito,
   nunitoSans,
   onest,
   oswald,
+  playfair,
   plexMono,
   plexSans,
   prata,
@@ -162,7 +165,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   nafis: `${cormorant.variable} ${manrope.variable}`,
   javon: `${robotoFlexLatin.variable} ${robotoFlexCyrillic.variable} ${geist.variable}`,
   sopol: `${prata.variable} ${geist.variable}`,
-  xonadon: `${onest.variable} ${literata.variable}`,
+  xonadon: `${montserrat.variable} ${libreBodoni.variable} ${playfair.variable}`,
 };
 
 export default async function RootLayout({
