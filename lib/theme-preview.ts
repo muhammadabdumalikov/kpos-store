@@ -61,6 +61,7 @@ const DEMO_GROUNDS = new Set([
 /** The stand-in photo for a card that has none, in the previewed theme. */
 export function demoPicture(theme: string): string {
   if (theme === "javon") return "/theme-media/javon/pair-krem.webp";
+  if (theme === "xonadon") return "/theme-media/xonadon/item-kettle.webp";
   return `/theme-demo/${DEMO_GROUNDS.has(theme) ? theme : "white"}.webp`;
 }
 
@@ -74,25 +75,44 @@ const SAMPLE_PRICES = [45_000, 89_000, 120_000, 65_000, 150_000, 38_000, 210_000
 
 const SAMPLE_ID = "sample-";
 
-/** Javon is a sneaker shop's theme: its samples are pairs (our own, unbranded), in the order lib/theme-media names them. */
-const SAMPLE_PAIRS = [
-  { name: "Krem yugurish krossovkasi", price: 690_000, picture: "krem", sizes: ["39", "40", "41", "42", "43"] },
-  { name: "Qora trekking krossovkasi", price: 840_000, picture: "tun", sizes: ["40", "41", "42", "43", "44"] },
-  { name: "Toʻq koʻk zamsh kedi", price: 520_000, picture: "zamsh", sizes: ["38", "39", "40", "41"] },
-  { name: "Oq charm kedi, yashil tovonli", price: 580_000, picture: "kort", sizes: ["36", "37", "38", "39", "40"] },
-  { name: "Baland qoʻnjli bordo kedi", price: 610_000, picture: "baland", sizes: ["37", "38", "39", "40"] },
-];
+type Sample = { name: string; price: number; image: string; sizes?: string[] };
 
-function samplePairs(): StoreProduct[] {
-  return SAMPLE_PAIRS.map((p, i) => ({
+const pair = (picture: string) => `/theme-media/javon/pair-${picture}.webp`;
+const item = (picture: string) => `/theme-media/xonadon/item-${picture}.webp`;
+
+/**
+ * A theme made for one trade shows that trade's goods: pairs in Javon's sneaker
+ * shop, appliances in Xonadon's. All our own and unbranded, in the order
+ * lib/theme-media names them.
+ */
+const TRADE_SAMPLES: Record<string, Sample[]> = {
+  javon: [
+    { name: "Krem yugurish krossovkasi", price: 690_000, image: pair("krem"), sizes: ["39", "40", "41", "42", "43"] },
+    { name: "Qora trekking krossovkasi", price: 840_000, image: pair("tun"), sizes: ["40", "41", "42", "43", "44"] },
+    { name: "Toʻq koʻk zamsh kedi", price: 520_000, image: pair("zamsh"), sizes: ["38", "39", "40", "41"] },
+    { name: "Oq charm kedi, yashil tovonli", price: 580_000, image: pair("kort"), sizes: ["36", "37", "38", "39", "40"] },
+    { name: "Baland qoʻnjli bordo kedi", price: 610_000, image: pair("baland"), sizes: ["37", "38", "39", "40"] },
+  ],
+  xonadon: [
+    { name: "Avtomatik kofe mashinasi", price: 7_490_000, image: item("coffee") },
+    { name: "Soch quritgich, bej", price: 890_000, image: item("dryer") },
+    { name: "Simsiz changyutgich", price: 3_290_000, image: item("stick") },
+    { name: "Robot changyutgich, oq", price: 2_890_000, image: item("robot") },
+    { name: "Elektr choynak, toʻq yashil", price: 590_000, image: item("kettle") },
+    { name: "Havo tozalagich", price: 1_990_000, image: item("air") },
+  ],
+};
+
+function tradeSamples(list: Sample[]): StoreProduct[] {
+  return list.map((p, i) => ({
     id: `${SAMPLE_ID}${i + 1}`,
     name: p.name,
     priceOut: String(p.price),
-    image: `/theme-media/javon/pair-${p.picture}.webp`,
+    image: p.image,
     categoryId: null,
     quantity: 5,
     quantityType: null,
-    options: [{ name: "Oʻlcham", values: p.sizes }],
+    ...(p.sizes ? { options: [{ name: "Oʻlcham", values: p.sizes }] } : {}),
     oldPrice: i === 1 ? String(p.price * 1.25) : null,
     isNew: i === 0,
   }));
@@ -104,7 +124,8 @@ function samplePairs(): StoreProduct[] {
  * to show the labels a theme draws.
  */
 export function sampleProducts(theme: string): StoreProduct[] {
-  if (theme === "javon") return samplePairs();
+  const trade = TRADE_SAMPLES[theme];
+  if (trade) return tradeSamples(trade);
   const image = demoPicture(theme);
   return SAMPLE_PRICES.map((price, i) => ({
     id: `${SAMPLE_ID}${i + 1}`,

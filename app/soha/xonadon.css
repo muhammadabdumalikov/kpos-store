@@ -1,0 +1,972 @@
+/* Xonadon: home appliances and electronics, shown at home, after Balmuda's own
+   shop (the owner's pick of 2026-12-28), drawn anew. White page, warm
+   near-black ink, one quiet grey band; the scenes bring the colour. Literata
+   for the titles of sections and pages, Onest for the goods' names and the
+   rest. Pictures are square-cornered, every button is a pill.
+   Parts: app/components/soha/looks/xonadon.tsx. The frame (bar, menu, footer)
+   is in soha/javon.css, repainted here. */
+:root[data-theme="xonadon"] {
+  --font-outfit: 'kpos-apos', var(--font-onest), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
+  --font-head: 'kpos-apos', var(--font-literata), Georgia, 'Times New Roman', serif;
+  --color-black: #262220;
+  --color-white: #ffffff;
+  --color-gray-25: #fdfcfb;
+  --color-gray-50: #f9f8f6;
+  --color-gray-100: #f4f2ef;
+  --color-gray-200: #e8e4df;
+  --color-gray-300: #d3cec8;
+  --color-gray-400: #a69f98;
+  --color-gray-500: #6b645e; /* 5.2:1 on the band */
+  --color-gray-600: #554f4a;
+  --color-gray-700: #423c38;
+  --color-gray-800: #322d2a;
+  --color-gray-900: #262220;
+  --color-gray-950: #171412;
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-panel: #f4f2ef;
+  --color-line: #dedad5;
+  --color-ink: #262220;
+  --color-muted: #6b645e;
+  --color-band: #f4f2ef;
+  --color-on-band: #262220;
+  --color-spot: #262220;
+  --color-on-spot: #ffffff;
+  --color-error-600: #a1402a;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --r-card: 0px;
+  --r-tile: 0px;
+  --r-ctl: 999px;
+  --color-primary: #262220;
+  --color-primary-hover: #423c38;
+  --color-on-primary: #ffffff;
+  --javon-edge: 16px;
+}
+/* Warm graphite for a shop that chose no accent of its own; :where() leaves it no weight. */
+:where(:root[data-theme="xonadon"]) {
+  --color-brand-25: #fafaf9;
+  --color-brand-50: #f4f2ef;
+  --color-brand-100: #e8e4df;
+  --color-brand-200: #d3cec8;
+  --color-brand-300: #b3aca5;
+  --color-brand-400: #867e77;
+  --color-brand-500: #554f4a;
+  --color-brand-600: #423c38;
+  --color-brand-700: #322d2a;
+  --color-brand-800: #262220;
+  --color-brand-900: #1d1a18;
+  --color-brand-950: #121010;
+}
+:root[data-theme="xonadon"] body {
+  /* The full-width blocks must not push a sideways scroll where the scrollbar takes room. */
+  overflow-x: clip;
+}
+:root[data-theme="xonadon"] :is(h1, .font-head) {
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+/* On its own page a product keeps the letters its name has on the cards. */
+:root[data-theme="xonadon"] h1.text-\[24px\] {
+  font-family: var(--font-outfit);
+  letter-spacing: -.02em;
+}
+/* From one edge of the window to the other, out of the page's column. */
+:root[data-theme="xonadon"] .xon-bleed {
+  margin-inline: calc(50% - 50vw);
+}
+:root[data-theme="xonadon"] .xon-h2 {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+:root[data-theme="xonadon"] .xon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+/* Onest's figures of one width leave holes around a 1: "13 720 000" fell apart. */
+:root[data-theme="xonadon"] .tabular-nums {
+  font-variant-numeric: normal;
+}
+
+/* ── The frame ───────────────────────────────────────────────────────────── */
+:root[data-theme="xonadon"] .javon-bar {
+  background: var(--color-page);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+:root[data-theme="xonadon"] .javon-bar[data-over] {
+  background: transparent;
+  color: var(--color-ink);
+}
+/* On a scene its letters are white, on the band and once the page moves they are ink. */
+:root[data-theme="xonadon"]:has(.xon-hero[data-tone="white"]) .javon-bar[data-over]:not([data-smoked]) {
+  color: #fff;
+}
+:root[data-theme="xonadon"] .javon-bar[data-smoked] {
+  background: var(--color-page);
+}
+:root[data-theme="xonadon"]:has(.xon-hero[data-tone="white"]) .javon-bar[data-over][data-ink-logo]:not([data-smoked]) .javon-logo-img {
+  filter: brightness(0) invert(1);
+}
+:root[data-theme="xonadon"]:has(.xon-hero[data-tone="white"]) .javon-bar[data-over]:not([data-smoked]) .javon-icon b {
+  background: #fff;
+  color: var(--color-ink);
+}
+:root[data-theme="xonadon"] .javon-wordmark {
+  font-family: var(--font-outfit);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+/* The scene names a product, so the shop's name stays in the bar; where it stands large in the scene the small one waits. */
+:root[data-theme="xonadon"] .javon-bar[data-over] .javon-wordmark {
+  opacity: 1;
+}
+:root[data-theme="xonadon"]:has(.xon-hero[data-named]) .javon-bar[data-over]:not([data-smoked]) .javon-wordmark {
+  opacity: 0;
+}
+:root[data-theme="xonadon"] .javon-nav,
+:root[data-theme="xonadon"] .javon-langbtn {
+  font-size: 15px;
+  font-weight: 500;
+}
+:root[data-theme="xonadon"] .javon-icon,
+:root[data-theme="xonadon"] .javon-icon b {
+  border-radius: 50%;
+}
+:root[data-theme="xonadon"] .javon-panel-head h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+:root[data-theme="xonadon"] .javon-menulinks > :is(a, button) {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+:root[data-theme="xonadon"] .javon-searchbox input[type="search"] {
+  border-radius: 999px;
+}
+@media (max-width: 960px) {
+  /* The name in the middle of the screen, whatever stands on its sides. */
+  :root[data-theme="xonadon"] .javon-barin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  }
+  :root[data-theme="xonadon"] .javon-barin > .javon-mobile {
+    justify-self: start;
+  }
+  :root[data-theme="xonadon"] .javon-logo {
+    max-width: 54vw;
+  }
+  :root[data-theme="xonadon"] .javon-bar-tools {
+    justify-self: end;
+  }
+}
+@media (min-width: 961px) {
+  /* The name, then its pages beside it, the tools at the far edge. */
+  :root[data-theme="xonadon"] .javon-barin {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(24px, 3vw, 48px);
+  }
+  :root[data-theme="xonadon"] .javon-logo {
+    max-width: 300px;
+  }
+  :root[data-theme="xonadon"] .javon-wordmark {
+    font-size: 22px;
+  }
+  :root[data-theme="xonadon"] .javon-nav {
+    overflow: hidden;
+  }
+}
+
+/* ── Scenes: a picture from edge to edge, the words on it ────────────────── */
+:root[data-theme="xonadon"] :is(.xon-hero, .xon-scene) {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-band);
+  color: var(--color-ink);
+}
+:root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene) {
+  background: #3a3531;
+  color: #fff;
+}
+:root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene) > img,
+:root[data-theme="xonadon"] .xon-hero[data-scene] > picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The shade the words are read on, over any shop's photo. */
+:root[data-theme="xonadon"] .xon-hero[data-scene]::after,
+:root[data-theme="xonadon"] .xon-scene:not([data-bare])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+:root[data-theme="xonadon"] .xon-words {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+:root[data-theme="xonadon"] .xon-scene-name {
+  font-weight: 500;
+  text-wrap: balance;
+}
+:root[data-theme="xonadon"] .xon-scene-lines > span {
+  display: block;
+}
+:root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene) .xon-pill {
+  border-color: transparent;
+  background: rgb(255 255 255 / .92);
+  color: var(--color-ink);
+}
+
+/* A light photo: ink on a white haze, no dark shade over a white kitchen. */
+:root[data-theme="xonadon"] :is(.xon-hero, .xon-scene):is([data-tone="ink"], [data-tone="apart"]) {
+  color: var(--color-ink);
+}
+:root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene):is([data-tone="ink"], [data-tone="apart"]) .xon-pill {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* The first screen. On a phone the name stands over the product and the pill under it. */
+:root[data-theme="xonadon"] .xon-hero {
+  height: 82svh;
+  min-height: 520px;
+  max-height: 680px;
+}
+/* A made picture keeps its product right of the middle, clear of a wide screen's words. */
+:root[data-theme="xonadon"] .xon-hero[data-scene][data-slot]:not([data-own]) > img {
+  object-position: 84% 50%;
+}
+:root[data-theme="xonadon"] .xon-hero[data-tone="white"]::after {
+  background: linear-gradient(rgb(20 22 24 / .68), rgb(20 22 24 / .5) 24%, transparent 50%);
+}
+:root[data-theme="xonadon"] .xon-hero[data-tone="ink"]::after {
+  background: linear-gradient(rgb(255 255 255 / .72), rgb(255 255 255 / .5) 24%, transparent 50%);
+}
+:root[data-theme="xonadon"] .xon-hero .xon-words {
+  align-items: center;
+  padding: calc(var(--javon-header) + 10px) 20px calc(26px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+:root[data-theme="xonadon"] .xon-hero .xon-scene-name {
+  max-width: 340px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+}
+:root[data-theme="xonadon"] .xon-hero .xon-scene-name[data-size="m"] {
+  font-size: 24px;
+}
+:root[data-theme="xonadon"] .xon-hero .xon-scene-name[data-size="s"] {
+  font-size: 20px;
+  line-height: 1.25;
+}
+:root[data-theme="xonadon"] .xon-hero .xon-scene-lines {
+  margin-top: 8px;
+  font-size: 16px;
+}
+:root[data-theme="xonadon"] .xon-hero .xon-pill {
+  margin-top: auto;
+}
+/* A cover not looked at yet: it stands bare, its words come in once they have their place. */
+:root[data-theme="xonadon"] .xon-hero[data-scene] .xon-words {
+  transition: opacity .25s;
+}
+:root[data-theme="xonadon"] .xon-hero[data-scene]:not([data-tone]) .xon-words {
+  opacity: 0;
+}
+/* A light cover full of things: the words stand under it, the whole as tall as before. */
+:root[data-theme="xonadon"] .xon-hero[data-tone="apart"] {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-band);
+}
+:root[data-theme="xonadon"] .xon-hero[data-tone="apart"] > img,
+:root[data-theme="xonadon"] .xon-hero[data-tone="apart"] > picture {
+  display: block;
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+:root[data-theme="xonadon"] .xon-hero[data-tone="apart"] .xon-words {
+  position: static;
+  padding: 22px 20px 24px;
+}
+:root[data-theme="xonadon"] .xon-hero[data-tone="apart"] .xon-pill {
+  margin-top: 18px;
+}
+/* No scene yet: a product's own packshot on the band, less tall. */
+:root[data-theme="xonadon"] .xon-hero:not([data-scene]) {
+  height: auto;
+  min-height: min(72svh, 560px);
+  max-height: none;
+}
+/* Words alone need no screen of their own. */
+:root[data-theme="xonadon"] .xon-hero:not([data-scene], [data-packshot]) {
+  min-height: 380px;
+}
+:root[data-theme="xonadon"] .xon-hero[data-packshot] > img {
+  position: absolute;
+  inset: calc(var(--javon-header) + 118px) 0 96px;
+  width: 100%;
+  height: calc(100% - var(--javon-header) - 214px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* The others: the words low on the left. */
+:root[data-theme="xonadon"] .xon-scene {
+  height: 540px;
+}
+:root[data-theme="xonadon"] .xon-scene:not([data-bare])::after {
+  background: linear-gradient(transparent 38%, rgb(18 15 13 / .52) 66%, rgb(18 15 13 / .76));
+}
+:root[data-theme="xonadon"] .xon-scene[data-slot="wide"]:not([data-own]) > img {
+  object-position: 76% 50%;
+}
+:root[data-theme="xonadon"] .xon-scene .xon-words {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 20px 28px;
+}
+:root[data-theme="xonadon"] .xon-scene .xon-scene-name {
+  max-width: 290px;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+:root[data-theme="xonadon"] .xon-scene .xon-scene-name[data-size="m"] {
+  font-size: 24px;
+}
+:root[data-theme="xonadon"] .xon-scene .xon-scene-name[data-size="s"] {
+  font-size: 20px;
+  line-height: 1.22;
+}
+:root[data-theme="xonadon"] .xon-scene .xon-scene-lines {
+  margin: 8px 0 18px;
+  font-size: 16px;
+}
+/* A light photo: a haze under the words would wash out the product they lie on, so they stand
+   below the picture on the quiet band. Of two side by side both do, or their words part company. */
+:root[data-theme="xonadon"] .xon-duo:has([data-tone="apart"]) .xon-scene:not([data-bare]),
+:root[data-theme="xonadon"] .xon-scene[data-tone="apart"] {
+  height: auto;
+  background: var(--color-band);
+  color: var(--color-ink);
+}
+:root[data-theme="xonadon"] .xon-duo:has([data-tone="apart"]) .xon-scene:not([data-bare]) > img,
+:root[data-theme="xonadon"] .xon-scene[data-tone="apart"] > img {
+  position: static;
+  height: var(--xon-scene, 440px);
+}
+:root[data-theme="xonadon"] .xon-duo:has([data-tone="apart"]) .xon-scene:not([data-bare])::after,
+:root[data-theme="xonadon"] .xon-scene[data-tone="apart"]:not([data-bare])::after {
+  content: none;
+}
+:root[data-theme="xonadon"] .xon-duo:has([data-tone="apart"]) .xon-scene:not([data-bare]) .xon-words,
+:root[data-theme="xonadon"] .xon-scene[data-tone="apart"] .xon-words {
+  position: static;
+  padding-top: 24px;
+}
+:root[data-theme="xonadon"] .xon-duo:has([data-tone="apart"]) .xon-scene:not([data-bare]) .xon-pill,
+:root[data-theme="xonadon"] .xon-scene[data-tone="apart"] .xon-pill {
+  border-color: var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+/* ── Products with no box around them ────────────────────────────────────── */
+:root[data-theme="xonadon"] .xon-products {
+  padding: 60px 0 64px;
+  text-align: center;
+}
+:root[data-theme="xonadon"] .xon-plains {
+  /* Flex, so an odd last one stands in the middle and not beside a hole. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 14px;
+  margin: 36px 0 44px;
+}
+:root[data-theme="xonadon"] .xon-plains:last-child {
+  margin-bottom: 0;
+}
+:root[data-theme="xonadon"] .xon-plains > li {
+  width: calc(50% - 7px);
+}
+:root[data-theme="xonadon"] .xon-plain > a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+:root[data-theme="xonadon"] .xon-plain-photo {
+  width: 92%;
+}
+:root[data-theme="xonadon"] .xon-plain h3 {
+  max-width: 100%;
+  /* Room for the dots of a cut name: centred, they hang past the line's end. */
+  padding: 0 5px;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+:root[data-theme="xonadon"] :is(.xon-plain, .xon-card) small {
+  display: block;
+  max-width: 100%;
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+:root[data-theme="xonadon"] .xon-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 7px;
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+:root[data-theme="xonadon"] .xon-plain .xon-price {
+  justify-content: center;
+}
+:root[data-theme="xonadon"] .xon-price s {
+  color: var(--color-muted);
+  font-size: .9em;
+  font-weight: 400;
+}
+:root[data-theme="xonadon"] [data-sold] .xon-price {
+  color: var(--color-muted);
+}
+:root[data-theme="xonadon"] .xon-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+:root[data-theme="xonadon"] .xon-tag--sale {
+  background: var(--color-error-600);
+  color: #fff;
+}
+:root[data-theme="xonadon"] .xon-plain-photo .xon-tag {
+  top: 0;
+  left: 0;
+}
+:root[data-theme="xonadon"] .xon-plain-photo .xon-tag:not(.xon-tag--sale) {
+  background: var(--color-band);
+}
+
+/* ── The card with a pill ────────────────────────────────────────────────── */
+:root[data-theme="xonadon"] .xon-card {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+}
+:root[data-theme="xonadon"] .xon-card-body {
+  display: block;
+  min-width: 0;
+}
+:root[data-theme="xonadon"] .xon-photo {
+  background: var(--color-panel);
+}
+:root[data-theme="xonadon"] .xon-card h3 {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+:root[data-theme="xonadon"] .xon-add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Pills of one row stand on one line, whatever the names above them take. */
+  margin-top: auto;
+  padding-top: 12px;
+}
+:root[data-theme="xonadon"] .xon-add .xon-pill,
+:root[data-theme="xonadon"] .xon-add .add-pill {
+  width: auto;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #b9b3ac;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+:root[data-theme="xonadon"] .xon-add .add-pill svg {
+  display: none;
+}
+:root[data-theme="xonadon"] .xon-add .add-stepper {
+  width: 136px;
+}
+/* A photo that is not known yet waits unseen; a packshot stands whole in a wide tile. */
+:root[data-theme="xonadon"] [data-fit] .xon-photo img {
+  transition: opacity .25s, scale .3s;
+}
+:root[data-theme="xonadon"] [data-fit="wait"] .xon-photo img {
+  opacity: 0;
+}
+:root[data-theme="xonadon"] [data-fit="stand"] .xon-photo img {
+  object-fit: contain;
+}
+:root[data-theme="xonadon"] [data-fit="fill"] .xon-photo img {
+  mix-blend-mode: normal;
+}
+
+/* ── A category's shelf ──────────────────────────────────────────────────── */
+:root[data-theme="xonadon"] .xon-shelf {
+  padding: 60px 0 12px;
+}
+:root[data-theme="xonadon"] .xon-products + .xon-shelf {
+  padding-top: 12px;
+}
+:root[data-theme="xonadon"] .xon-shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="xonadon"] .xon-shelf-head > h2 {
+  min-width: 0;
+}
+:root[data-theme="xonadon"] .xon-all {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+:root[data-theme="xonadon"] .xon-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 12px;
+  margin-top: 22px;
+}
+@media (max-width: 899.98px) {
+  /* An odd shelf opens with one card across the screen. */
+  :root[data-theme="xonadon"] .xon-cards:is([data-n="3"], [data-n="5"]) > :first-child {
+    grid-column: 1 / -1;
+  }
+  :root[data-theme="xonadon"] .xon-cards:is([data-n="3"], [data-n="5"]) > :first-child .xon-photo {
+    aspect-ratio: 4 / 3;
+  }
+  /* Only the first shelf shows all five: the ones after it stay short. */
+  :root[data-theme="xonadon"] .xon-shelf ~ .xon-shelf .xon-cards[data-n="5"] > :nth-child(n + 4) {
+    display: none;
+  }
+  :root[data-theme="xonadon"] .xon-cards:is([data-n="3"], [data-n="5"]) > :first-child h3 {
+    font-size: 19px;
+  }
+  :root[data-theme="xonadon"] .xon-cards:is([data-n="3"], [data-n="5"]) > :first-child .xon-price {
+    font-size: 17px;
+  }
+}
+
+/* ── Banners, each whole and its words under it ──────────────────────────── */
+:root[data-theme="xonadon"] .javon-banners {
+  display: flex;
+  gap: 12px;
+  margin: 60px -16px 0;
+  padding: 0 16px;
+  overflow-x: auto;
+  scroll-padding: 16px;
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="xonadon"] .javon-banner {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+}
+:root[data-theme="xonadon"] .javon-banners[data-one] .javon-banner {
+  flex-basis: 100%;
+}
+:root[data-theme="xonadon"] .javon-banner img {
+  width: 100%;
+  height: auto;
+}
+:root[data-theme="xonadon"] .javon-banner :is(strong, span, u) {
+  display: block;
+}
+:root[data-theme="xonadon"] .javon-banner strong {
+  margin-top: 14px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+:root[data-theme="xonadon"] .javon-banner span {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+:root[data-theme="xonadon"] .javon-banner u {
+  margin-top: 10px;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+/* ── The shop's facts: the band from edge to edge ────────────────────────── */
+:root[data-theme="xonadon"] main:has(.soha-about) {
+  padding-bottom: 0;
+}
+:root[data-theme="xonadon"] .soha-about {
+  margin: 64px calc(50% - 50vw) 0;
+  padding: 52px var(--javon-edge) 48px;
+  border: 0;
+  background: var(--color-band);
+}
+:root[data-theme="xonadon"] .soha-about-title {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+:root[data-theme="xonadon"] .soha-about-link {
+  border-color: var(--color-ink);
+  background: transparent;
+  font-weight: 500;
+}
+:root[data-theme="xonadon"] .javon-footer {
+  border-top: 0;
+}
+
+/* ── The other pages ─────────────────────────────────────────────────────── */
+:root[data-theme="xonadon"] .soha-grid {
+  gap: 32px 12px;
+}
+:root[data-theme="xonadon"] :is(.product-slide, .cart-thumb) {
+  background: var(--color-panel);
+}
+:root[data-theme="xonadon"] .cart-thumb img {
+  mix-blend-mode: multiply;
+}
+
+@media (hover: hover) {
+  :root[data-theme="xonadon"] a.xon-pill:hover,
+  :root[data-theme="xonadon"] .xon-hero:not([data-scene]):hover .xon-pill,
+  :root[data-theme="xonadon"] .xon-add .add-pill:hover,
+  :root[data-theme="xonadon"] .soha-about-link:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  :root[data-theme="xonadon"] :is(.xon-hero[data-scene], .xon-scene):hover .xon-pill {
+    background: #fff;
+  }
+  :root[data-theme="xonadon"] .xon-all:hover {
+    color: var(--color-ink);
+  }
+}
+@media (min-width: 640px) and (max-width: 899.98px) {
+  :root[data-theme="xonadon"] .xon-plains > li {
+    width: calc((100% - 28px) / 3);
+  }
+}
+@media (min-width: 720px) {
+  :root[data-theme="xonadon"] {
+    --javon-edge: clamp(24px, 3.3vw, 48px);
+  }
+}
+@media (min-width: 900px) {
+  :root[data-theme="xonadon"] {
+    /* The words of a scene start where the page's column does. */
+    --xon-in: max(32px, calc(50vw - 624px));
+  }
+  :root[data-theme="xonadon"] .xon-h2 {
+    font-size: 42px;
+  }
+
+  :root[data-theme="xonadon"] .xon-hero {
+    height: 86svh;
+    min-height: 560px;
+    /* A square picture as wide as the screen: any lower and its product is cut. */
+    max-height: max(780px, 46vw);
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-scene][data-slot]:not([data-own]) > img {
+    object-position: 50% 78%;
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-tone="white"]::after {
+    background:
+      linear-gradient(rgb(20 22 24 / .5), transparent 130px),
+      linear-gradient(90deg, rgb(20 22 24 / .62), rgb(20 22 24 / .45) 30%, transparent 58%);
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-tone="ink"]::after {
+    background: linear-gradient(90deg, rgb(255 255 255 / .66), rgb(255 255 255 / .45) 30%, transparent 58%);
+  }
+  :root[data-theme="xonadon"] .xon-hero .xon-words {
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--javon-header) 0 40px var(--xon-in);
+    text-align: left;
+  }
+  :root[data-theme="xonadon"] .xon-hero .xon-scene-name {
+    max-width: min(520px, 42vw);
+    font-size: clamp(40px, 3.9vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+  }
+  :root[data-theme="xonadon"] .xon-hero .xon-scene-name[data-size="m"] {
+    font-size: clamp(34px, 3vw, 42px);
+    line-height: 1.12;
+  }
+  :root[data-theme="xonadon"] .xon-hero .xon-scene-name[data-size="s"] {
+    font-size: clamp(26px, 2.2vw, 32px);
+    line-height: 1.2;
+  }
+  :root[data-theme="xonadon"] .xon-hero .xon-scene-lines {
+    max-width: 420px;
+    margin-top: 14px;
+    font-size: 20px;
+  }
+  :root[data-theme="xonadon"] .xon-hero .xon-pill {
+    margin-top: 32px;
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-tone="apart"] .xon-words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 30px var(--xon-in) 34px;
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-tone="apart"] .xon-scene-name {
+    max-width: 760px;
+    font-size: clamp(28px, 2.6vw, 38px);
+    line-height: 1.12;
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-tone="apart"] .xon-scene-lines {
+    grid-row: 2;
+    max-width: 620px;
+    margin-top: 8px;
+    font-size: 18px;
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-tone="apart"] .xon-pill {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+  :root[data-theme="xonadon"] .xon-hero:not([data-scene]) {
+    min-height: min(74svh, 640px);
+  }
+  :root[data-theme="xonadon"] .xon-hero:not([data-scene], [data-packshot]) {
+    min-height: 460px;
+  }
+  :root[data-theme="xonadon"] .xon-hero[data-packshot] > img {
+    inset: calc(var(--javon-header) + 8px) var(--xon-in) 40px auto;
+    width: 46%;
+    height: calc(100% - var(--javon-header) - 48px);
+  }
+
+  :root[data-theme="xonadon"] .xon-scene {
+    --xon-scene: 620px;
+    height: 680px;
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"]:not([data-own]) > img {
+    object-position: 50% 50%;
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"]:not([data-bare])::after {
+    background: linear-gradient(90deg, rgb(18 15 13 / .66), rgb(18 15 13 / .45) 30%, transparent 60%);
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"][data-tone="ink"]:not([data-bare])::after {
+    background: linear-gradient(90deg, rgb(255 255 255 / .7), rgb(255 255 255 / .5) 30%, transparent 60%);
+  }
+  :root[data-theme="xonadon"] .xon-scene .xon-words {
+    padding: 0 40px 52px;
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"] .xon-words {
+    padding: 0 0 84px var(--xon-in);
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"][data-tone="apart"] .xon-words {
+    padding-bottom: 56px;
+  }
+  :root[data-theme="xonadon"] .xon-scene .xon-scene-name {
+    max-width: 460px;
+    font-size: 34px;
+  }
+  :root[data-theme="xonadon"] .xon-scene .xon-scene-name[data-size="m"] {
+    font-size: 28px;
+  }
+  :root[data-theme="xonadon"] .xon-scene .xon-scene-name[data-size="s"] {
+    font-size: 24px;
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"] .xon-scene-name {
+    font-size: 44px;
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"] .xon-scene-name[data-size="m"] {
+    font-size: 36px;
+  }
+  :root[data-theme="xonadon"] .xon-scene[data-slot="wide"] .xon-scene-name[data-size="s"] {
+    font-size: 28px;
+  }
+  :root[data-theme="xonadon"] .xon-scene .xon-scene-lines {
+    margin: 12px 0 26px;
+    font-size: 18px;
+  }
+  :root[data-theme="xonadon"] .xon-duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* A tall picture alone keeps its shape: it takes the right half, its words the band on the left. */
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene {
+    background: var(--color-band);
+    color: var(--color-ink);
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene > img {
+    left: 50%;
+    width: 50%;
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene:not([data-bare])::after {
+    content: none;
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene .xon-words {
+    right: 50%;
+    justify-content: center;
+    padding: 0 40px 0 var(--xon-in);
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene .xon-pill {
+    border-color: var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene:not([data-bare]) {
+    height: min(50vw, 780px);
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene:not([data-bare]) > img {
+    position: absolute;
+    height: 100%;
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene:not([data-bare]) .xon-words {
+    position: absolute;
+    padding-top: 0;
+  }
+  :root[data-theme="xonadon"] .xon-duo[data-one] .xon-scene[data-bare] > img {
+    left: 0;
+    width: 100%;
+  }
+  :root[data-theme="xonadon"] .xon-duo .xon-scene {
+    --xon-scene: min(46vw, 700px);
+    height: min(50vw, 780px);
+  }
+  :root[data-theme="xonadon"] .xon-duo .xon-scene:not([data-own]) > img {
+    object-position: 50% 70%;
+  }
+  :root[data-theme="xonadon"] .xon-duo > :first-child:not(:only-child) .xon-words {
+    padding-left: var(--xon-in);
+  }
+
+  :root[data-theme="xonadon"] .xon-products {
+    padding: 104px 0 108px;
+  }
+  :root[data-theme="xonadon"] .xon-plains {
+    gap: 68px 24px;
+    max-width: 1060px;
+    margin: 60px auto 68px;
+  }
+  :root[data-theme="xonadon"] .xon-plains > li {
+    width: calc((100% - 48px) / 3);
+  }
+  :root[data-theme="xonadon"] .xon-plain-photo {
+    width: 250px;
+    max-width: 100%;
+  }
+  :root[data-theme="xonadon"] .xon-plain h3 {
+    margin-top: 20px;
+    font-size: 19px;
+  }
+  :root[data-theme="xonadon"] .xon-plain small {
+    font-size: 15px;
+  }
+  :root[data-theme="xonadon"] .xon-price {
+    font-size: 16px;
+  }
+
+  :root[data-theme="xonadon"] .xon-shelf {
+    padding: 104px 0 0;
+  }
+  :root[data-theme="xonadon"] .xon-products + .xon-shelf {
+    padding-top: 0;
+  }
+  :root[data-theme="xonadon"] .xon-shelf-head {
+    padding-bottom: 10px;
+  }
+  /* Two wide cards over three; a short shelf keeps to one row. */
+  :root[data-theme="xonadon"] .xon-cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 56px 24px;
+    margin-top: 32px;
+  }
+  :root[data-theme="xonadon"] .xon-cards > li {
+    grid-column: span 2;
+  }
+  :root[data-theme="xonadon"] .xon-cards[data-n="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-theme="xonadon"] .xon-cards[data-n="4"] > li {
+    grid-column: span 1;
+  }
+  :root[data-theme="xonadon"] .xon-cards:is([data-n="2"], [data-n="5"]) > :nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  :root[data-theme="xonadon"] .xon-cards:is([data-n="2"], [data-n="5"]) > :nth-child(-n + 2) .xon-photo {
+    aspect-ratio: 3 / 2;
+  }
+  :root[data-theme="xonadon"] .xon-card h3 {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  :root[data-theme="xonadon"] .javon-banners {
+    gap: 24px;
+    margin: 104px 0 0;
+    padding: 0;
+  }
+  :root[data-theme="xonadon"] .javon-banner {
+    flex-basis: calc(50% - 12px);
+  }
+  :root[data-theme="xonadon"] .soha-about {
+    margin-top: 120px;
+    padding: 88px var(--xon-in) 80px;
+  }
+  :root[data-theme="xonadon"] .soha-about-title {
+    font-size: 42px;
+  }
+  :root[data-theme="xonadon"] .soha-grid {
+    gap: 48px 24px;
+  }
+}

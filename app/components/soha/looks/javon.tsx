@@ -3,11 +3,11 @@
 /* eslint-disable @next/next/no-img-element -- campaign pictures, stored at the size of their place */
 
 import Link from "@/app/components/ShopLink";
-import { useEffect, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { useTranslations } from "@/hooks/useTranslations";
 import { usePrice } from "@/hooks/usePrice";
 import { formatAmount } from "@/lib/format";
-import { usePickedMedia, useThemeMedia } from "@/lib/preview-media";
+import { useLook, useThemeMedia } from "@/lib/preview-media";
 import type { MediaSlot, ThemeShot } from "@/lib/theme-media";
 import { AddControl, CartCount } from "../../AddControl";
 import { HomeCard, type HomeProduct } from "../../HomeContent";
@@ -143,16 +143,6 @@ function Shot({ slot, shot, held, className, big = false }: { slot: MediaSlot; s
       </span>
     </Link>
   );
-}
-
-/** In the dashboard's preview: goes to the place whose picture the owner has just changed. */
-function useLook() {
-  const { look } = usePickedMedia();
-  useEffect(() => {
-    if (!look) return;
-    if (look.slot === "hero") window.scrollTo({ top: 0, behavior: "smooth" });
-    else document.querySelector(`[data-slot="${look.slot}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
-  }, [look]);
 }
 
 /** Cards beside a tall picture on a wide screen: two rows of two. */

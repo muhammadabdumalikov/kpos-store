@@ -18,6 +18,7 @@ import { texno } from "./texno";
 import { tuhfa } from "./tuhfa";
 import { usta } from "./usta";
 import { uy } from "./uy";
+import { xonadon } from "./xonadon";
 
 /** Each trade theme's parts; one file per theme, none knows of another. */
 export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
@@ -39,4 +40,5 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   nafis,
   javon,
   sopol,
+  xonadon,
 };

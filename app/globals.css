@@ -21,6 +21,7 @@
 @import "./soha/nafis.css";
 @import "./soha/javon.css";
 @import "./soha/sopol.css";
+@import "./soha/xonadon.css";
 
 @custom-variant dark (&:is(.dark *));
 

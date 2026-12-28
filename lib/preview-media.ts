@@ -5,7 +5,7 @@
 // pictures by id (PreviewBeacon hears it), the shop's own API says what they
 // are: a page that frames a shop can not put pictures of its choice into it.
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePreviewTheme } from "@/context/StoreThemeContext";
 import { apiBase, type StoreInfo } from "./store-api";
 import { getStoreSlugClient } from "./store-slug";
@@ -60,6 +60,16 @@ export function usePickedMedia(): Picked {
     () => picked,
     () => NOTHING,
   );
+}
+
+/** In the dashboard's preview: goes to the place (`data-slot`) whose picture the owner has just changed. */
+export function useLook(): void {
+  const { look } = usePickedMedia();
+  useEffect(() => {
+    if (!look) return;
+    if (look.slot === "hero") window.scrollTo({ top: 0, behavior: "smooth" });
+    else document.querySelector(`[data-slot="${look.slot}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [look]);
 }
 
 /** The theme's pictures as this page draws them (lib/theme-media), the owner's unsaved choice first. */

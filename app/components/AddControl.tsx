@@ -84,6 +84,7 @@ export function AddControl({
   tone = "quiet",
   shape = "pill",
   glyph = "plus",
+  words,
   options,
   beforeAdd,
 }: {
@@ -102,6 +103,8 @@ export function AddControl({
   /** What the "corner" and "inline" add buttons draw: a plus, or the cart's bag
    *  where a theme's trade says "to cart" (electronics). */
   glyph?: "plus" | "bag";
+  /** The add button's words, for a theme that says it its own way; the tone's otherwise. */
+  words?: string;
   /** The choices this line is for; omit for a product without options. */
   options?: OptionChoice[];
   /** Asked before a new line is added; returning false cancels the add (the
@@ -151,7 +154,7 @@ export function AddControl({
   }
 
   if (!inCart) {
-    const label = tone === "primary" ? t("product.addToCart") : t("product.add");
+    const label = words ?? (tone === "primary" ? t("product.addToCart") : t("product.add"));
     const add = (e: React.MouseEvent) => {
       if (noRoom) return;
       if (beforeAdd && !beforeAdd()) return;

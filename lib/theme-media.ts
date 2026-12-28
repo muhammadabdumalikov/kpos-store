@@ -14,7 +14,7 @@
 //
 // Until a slot is filled, the live shop does without it: the hero is made from
 // the product's own packshot, the other slots are left out. The template's
-// sample pictures (public/theme-media, our own unbranded pairs) are for the
+// sample pictures (public/theme-media, our own unbranded goods) are for the
 // owner trying the theme on, never for shoppers: they show goods nobody sells.
 
 import type { StoreInfo } from "./store-api";
@@ -45,13 +45,19 @@ const sample = (theme: string, picture: string, productId: string): ThemeShot =>
   productId,
 });
 
-/** The sample pictures; `productId`s are lib/theme-preview's sample cards. No
- *  `wide`: the one made showed a fabric shoe in the rain. */
+/** The sample pictures; `productId`s are lib/theme-preview's sample cards.
+ *  Javon has no `wide`: the one made showed a fabric shoe in the rain. */
 const TEMPLATE_MEDIA: Record<string, ThemeMedia> = {
   javon: {
     hero: sample("javon", "pair", "sample-1"),
     first: sample("javon", "steps", "sample-3"),
     second: sample("javon", "court", "sample-4"),
+  },
+  xonadon: {
+    hero: sample("xonadon", "kitchen", "sample-1"),
+    wide: sample("xonadon", "vanity", "sample-2"),
+    first: sample("xonadon", "parquet", "sample-3"),
+    second: sample("xonadon", "rug", "sample-4"),
   },
 };
 
