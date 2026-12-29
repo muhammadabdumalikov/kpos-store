@@ -213,21 +213,27 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  /* The colour that is read on the photos under it; neither is on both: the bar has a ground of its own. */
+  /* The colour that is read on the photos under it; where neither is, the bar has a ground of its own and the photos start below it. */
   @media (max-width: 1023px) {
     & body:has(.juft-open[data-top-phone="white"]) .juft-bar[data-home]:is([data-place="top"], [data-place="away"]) {
       color: #fff;
     }
-    & body:has(.juft-open[data-top-phone="mixed"]) .juft-bar[data-home] .juft-barin {
-      background: var(--juft-glass);
+    & body:has(.juft-open[data-top-phone="mixed"]) .juft-bar[data-home]:is([data-place="top"], [data-place="away"]) .juft-barin {
+      background: #fff;
+    }
+    & .juft-open[data-top-phone="mixed"] .juft-half:first-child .juft-half-photo {
+      border-top: var(--juft-top) solid #fff;
     }
   }
   @media (min-width: 1023.02px) {
     & body:has(.juft-open[data-top="white"]) .juft-bar[data-home]:is([data-place="top"], [data-place="away"]):not([data-open]) {
       color: #fff;
     }
-    & body:has(.juft-open[data-top="mixed"]) .juft-bar[data-home]:not([data-open]) .juft-barin {
-      background: var(--juft-glass);
+    & body:has(.juft-open[data-top="mixed"]) .juft-bar[data-home]:is([data-place="top"], [data-place="away"]):not([data-open]) .juft-barin {
+      background: #fff;
+    }
+    & .juft-open[data-top="mixed"] .juft-half-photo {
+      border-top: var(--juft-top) solid #fff;
     }
   }
   & .juft-side {

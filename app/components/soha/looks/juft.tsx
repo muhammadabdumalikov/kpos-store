@@ -65,34 +65,48 @@ function useMoney() {
   };
 }
 
-/** Where the title, the line under it and the words of the bar stand on a half; the first two grow with the window as `--u` does in juft.css. */
-const partsOf = (_: number, h: number): PlacePart[] => {
-  const u = Math.min(1.4, Math.max(1, 0.04 + window.innerWidth * 0.000667));
-  const up = (px: number) => Math.max(0, 1 - (px * u) / h);
+/** `--u` of juft.css: the words grow with the window. */
+const unit = () => Math.min(1.4, Math.max(1, 0.04 + window.innerWidth * 0.000667));
+
+/** Where the title and the line under it stand on a half. */
+const wordsAt = (_: number, h: number): PlacePart[] => {
+  const up = (px: number) => Math.max(0, 1 - (px * unit()) / h);
   return [
     [0.28, 0.72, up(132), up(106)],
     [0.4, 0.6, up(102), up(78)],
-    // The bar has words along all of it, so a dark spot takes one of them whole.
-    [0, 1, (24 * u) / h, (48 * u) / h, 0.97],
   ];
 };
 
-/** One colour for two parts; `mixed` where each asks for its own. */
-const both = (a: PlainTone | undefined, b: PlainTone | undefined) => (a && b ? (a === b ? a : "mixed") : undefined);
+/** Where the bar's own words lie on the opening pair: the menu and half of the name on the left photo, the other half and the tools on the right. */
+const barAt = (left: boolean) => (w: number, h: number): PlacePart[] => {
+  const u = unit();
+  const on = (from: number, to: number): PlacePart => [from, to, (24 * u) / h, (48 * u) / h, 0.97];
+  // A phone's bar lies on one photo, from edge to edge.
+  if (w > window.innerWidth * 0.75) return [on(0, 1)];
+  return left ? [on(0, (270 * u) / w), on(1 - (150 * u) / w, 1)] : [on(0, (150 * u) / w), on(1 - (215 * u) / w, 1)];
+};
+const BAR_AT = { left: barAt(true), right: barAt(false) };
 
-function Half({ lead, eager, onTop }: { lead: Lead; eager: boolean; onTop?: (tone: PlainTone) => void }) {
+/** One colour for two parts; `mixed` where each asks for its own. */
+const both = (a: PlainTone, b: PlainTone): PlainTone => (a === b ? a : "mixed");
+
+/** `side`: the half opens the page, on that side of the pair; it says what the bar reads on it. */
+function Half({ lead, side = null, onTop }: { lead: Lead; side?: "left" | "right" | null; onTop?: (tone: PlainTone) => void }) {
   const { t } = useTranslations();
   const money = useMoney();
   const ref = useRef<HTMLImageElement>(null);
   const whole = useWhole(ref, lead.image, true);
-  const tones = usePlainTones(ref, lead.image, whole, partsOf);
-  const top = tones?.[2];
+  const words = usePlainTones(ref, lead.image, whole, wordsAt);
+  // Read from the whole place, not from the photo: that one steps down when the bar needs a ground of its own.
+  const place = useRef<HTMLSpanElement>(null);
+  const top = usePlainTones(place, side && lead.image, whole, BAR_AT[side ?? "left"])?.reduce(both);
+  const eager = side !== null;
   useEffect(() => {
     if (top) onTop?.(top);
   }, [top, onTop]);
   return (
-    <Link href={lead.href} className={`juft-half ${focus}`} data-tone={both(tones?.[0], tones?.[1])}>
-      <span className="juft-half-photo">
+    <Link href={lead.href} className={`juft-half ${focus}`} data-tone={words?.reduce(both)}>
+      <span ref={place} className="juft-half-photo">
         <img ref={ref} data-packshot={whole || undefined} src={lead.image} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" draggable={false} />
       </span>
       <span className="juft-words">
@@ -125,6 +139,7 @@ function AfterBar({ info, products = [], categories: given = [] }: IntroProps) {
   const [tops, setTops] = useState<{ left?: PlainTone; right?: PlainTone }>({});
   const onLeft = useCallback((tone: PlainTone) => setTops((v) => ({ ...v, left: tone })), []);
   const onRight = useCallback((tone: PlainTone) => setTops((v) => ({ ...v, right: tone })), []);
+  const over = right ? tops.right : "ink";
   return (
     <section
       id={STORE_HERO_ID}
@@ -132,12 +147,12 @@ function AfterBar({ info, products = [], categories: given = [] }: IntroProps) {
       className="hero juft-pair juft-open juft-bleed"
       // A phone's bar lies on the first alone.
       data-top-phone={left ? tops.left : "ink"}
-      // Over both photos `mixed` gives the bar a ground of its own.
-      data-top={left ? both(tops.left, right ? tops.right : "ink") : "ink"}
+      // `mixed` gives the bar a ground of its own, and the photos start under it.
+      data-top={left ? tops.left && over && both(tops.left, over) : "ink"}
       data-one={!left || undefined}
     >
-      {left && <Half key={left.id} lead={left} eager onTop={onLeft} />}
-      {right ? <Half key={right.id} lead={right} eager onTop={onRight} /> : <Said info={info} />}
+      {left && <Half key={left.id} lead={left} side="left" onTop={onLeft} />}
+      {right ? <Half key={right.id} lead={right} side="right" onTop={onRight} /> : <Said info={info} />}
     </section>
   );
 }
@@ -146,7 +161,7 @@ function Pair({ leads }: { leads: Lead[] }) {
   return (
     <div className="juft-pair juft-bleed">
       {leads.map((l) => (
-        <Half key={l.id} lead={l} eager={false} />
+        <Half key={l.id} lead={l} />
       ))}
     </div>
   );

@@ -220,20 +220,21 @@ function plainTone({ data, w, h }: Pixels, place: number, tile: boolean, [x0, x1
 }
 
 /**
- * In which plain colour words are read on parts of the photo in `ref`, as it
- * is cut there now; one answer per part, null until known. For a theme that
- * sets its words on a photo with nothing under them (Juft). `partsOf` gets
- * the place's size and must not change between renders.
+ * In which plain colour words are read on parts of the photo that fills
+ * `ref`, as it is cut there now; one answer per part, null until known or
+ * without a photo. For a theme that sets its words on a photo with nothing
+ * under them (Juft). `partsOf` gets the place's size and must not change
+ * between renders.
  */
-export function usePlainTones(ref: RefObject<HTMLImageElement | null>, src: string, tile: boolean, partsOf: (width: number, height: number) => PlacePart[]): PlainTone[] | null {
+export function usePlainTones(ref: RefObject<HTMLElement | null>, src: string | null, tile: boolean, partsOf: (width: number, height: number) => PlacePart[]): PlainTone[] | null {
   const [seen, setSeen] = useState<{ src: string; tones: string } | null>(null);
   useEffect(() => {
-    const img = ref.current;
-    if (!img) return;
+    const place = ref.current;
+    if (!place || !src) return;
     let live = true;
     const look = async () => {
       const px = await pixels(src);
-      const { clientWidth: w, clientHeight: h } = img;
+      const { offsetWidth: w, offsetHeight: h } = place;
       if (!live || w === 0 || h === 0) return;
       const tones = partsOf(w, h)
         .map((part) => (px ? plainTone(px, w / h, tile, part) : "mixed"))
@@ -241,11 +242,11 @@ export function usePlainTones(ref: RefObject<HTMLImageElement | null>, src: stri
       setSeen((prev) => (prev?.src === src && prev.tones === tones ? prev : { src, tones }));
     };
     const size = new ResizeObserver(() => void look());
-    size.observe(img);
+    size.observe(place);
     return () => {
       live = false;
       size.disconnect();
     };
   }, [ref, src, tile, partsOf]);
-  return seen?.src === src ? (seen.tones.split(" ") as PlainTone[]) : null;
+  return src && seen?.src === src ? (seen.tones.split(" ") as PlainTone[]) : null;
 }
