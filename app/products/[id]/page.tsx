@@ -5,10 +5,7 @@ import { DesktopHeader } from "../../components/DesktopHeader";
 import { MobileNav } from "../../components/MobileNav";
 import { ProductView, type RelatedProducts } from "../../components/ProductView";
 import { toCatalogProduct } from "../../../lib/catalog-pages";
-import { toAmount } from "../../../lib/format";
-import { toOldPrice } from "../../../lib/product-badges";
-import { optionGroups } from "../../../lib/product-options";
-import { priceVaries, toVariants } from "../../../lib/product-variants";
+import { toProductView } from "../../../lib/product-view";
 import {
   getStoreCategories,
   getStoreInfo,
@@ -138,24 +135,7 @@ export default async function ProductPage({ params }: Params) {
         <ProductView
           // The picked choices are this product's own: start clean on another.
           key={product.id}
-          product={{
-            id: product.id,
-            name: product.name,
-            price: toAmount(product.priceOut),
-            image: product.image ?? null,
-            images: product.images ?? undefined,
-            quantity: product.quantity,
-            quantityType: product.quantityType,
-            preorder: product.preorder === true,
-            leadTime: product.leadTime?.trim() || null,
-            options: optionGroups(product.options),
-            variants: toVariants(product.variants),
-            priceFrom: priceVaries(product.variants),
-            description: product.description ?? null,
-            oldPrice: toOldPrice(product.oldPrice, toAmount(product.priceOut)),
-            isNew: product.isNew === true,
-            popular: product.popular === true,
-          }}
+          product={toProductView(product)}
           category={categoryName && product.categoryId ? { id: product.categoryId, name: categoryName } : null}
           categoryId={product.categoryId ?? null}
           related={related}

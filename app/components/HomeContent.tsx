@@ -24,6 +24,8 @@ export type HomeProduct = {
   image?: string;
   /** The gallery's second photo, for a theme that shows it under the pointer. */
   image2?: string | null;
+  /** Its first few photos, the main one first, for a theme that switches between them. */
+  photos?: string[];
   quantity: number;
   quantityType: string | null;
   /** Taken on order ("Buyurtmaga"), its lead time, and whether it has choices. */
@@ -50,6 +52,7 @@ export function HomeCard({ product: p, sharedLead, variant }: { product: HomePro
       price={p.price}
       image={p.image}
       image2={p.image2}
+      photos={p.photos}
       quantity={p.quantity}
       quantityType={p.quantityType}
       preorder={p.preorder}

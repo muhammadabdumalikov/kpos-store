@@ -47,7 +47,7 @@ export default async function CatalogPage({
   searchParams: Promise<{ category?: string; sort?: string; q?: string; sale?: string }>;
 }) {
   const { category, sort, q, sale } = await searchParams;
-  // The marked-down goods, where a theme's red block leads (lib/soha-looks `shopBar`).
+  // The marked-down goods, where a theme's "Chegirmalar" link leads (lib/soha-looks `deals`).
   const onlySale = sale === "1";
   const sortValue: SortValue = SORT_VALUES.includes(sort as SortValue) ? (sort as SortValue) : DEFAULT_SORT;
   const query = (q ?? "").trim();

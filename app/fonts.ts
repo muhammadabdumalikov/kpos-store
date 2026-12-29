@@ -1,4 +1,5 @@
 import {
+  Alegreya_Sans,
   Comfortaa,
   Cormorant_Garamond,
   EB_Garamond,
@@ -364,4 +365,47 @@ export const interTight = Inter_Tight({
   display: 'swap',
   preload: false,
   variable: '--font-inter-tight',
+});
+
+/**
+ * Qator: all but the headings. Inter with its round one-storey "a" in place of
+ * the usual one (rsms/inter 4.001, cut to weights 400-600), a little smaller:
+ * the open face nearest to the Forma DJR that 2MOOD licenses.
+ */
+export const interRoundLatin = localFont({
+  src: './soha/fonts/inter-round-latin.woff2',
+  weight: '400 600',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'size-adjust', value: '94%' },
+    {
+      prop: 'unicode-range',
+      value:
+        'U+0000-017F, U+018F, U+0259, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2009-2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+20AC, U+20BD, U+2122, U+2190-2193, U+2212, U+2215',
+    },
+  ],
+  variable: '--font-inter-round',
+});
+export const interRoundCyrillic = localFont({
+  src: './soha/fonts/inter-round-cyrillic.woff2',
+  weight: '400 600',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'size-adjust', value: '94%' },
+    { prop: 'unicode-range', value: 'U+0301, U+0400-045F, U+0490-0493, U+049A-049B, U+04B0-04B3, U+2116' },
+  ],
+  variable: '--font-inter-round-cyrillic',
+});
+
+/** Qator's headings: the open face nearest to 2MOOD's Alverata Light. Its letters are small: qator.css sets it larger. */
+export const alegreyaSans = Alegreya_Sans({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  weight: '400',
+  display: 'swap',
+  preload: false,
+  variable: '--font-alegreya-sans',
 });

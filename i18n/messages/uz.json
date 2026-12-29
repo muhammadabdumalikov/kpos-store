@@ -22,7 +22,10 @@
     "mainNav": "Asosiy navigatsiya",
     "orders": "Buyurtmalar",
     "menu": "Menyu",
-    "search": "Qidiruv"
+    "search": "Qidiruv",
+    "more": "Yana",
+    "prev": "Oldingi",
+    "next": "Keyingi"
   },
   "header": {
     "searchAria": "Qidirish",
@@ -100,10 +103,14 @@
     "gallery": "Mahsulot rasmlari",
     "photoN": "{n}-rasm",
     "inStock": "Omborda bor",
-    "toCart": "Savatga",
     "priceOnRequest": "Buyurtmaga",
     "askPrice": "Narxini soʼrash",
-    "askPriceMessage": "Assalomu alaykum! «{name}»{options} narxi qancha?"
+    "askPriceMessage": "Assalomu alaykum! «{name}»{options} narxi qancha?",
+    "quickView": "Tez koʼrish",
+    "details": "Batafsil",
+    "photoPrev": "Oldingi rasm",
+    "photoNext": "Keyingi rasm",
+    "photoOpen": "Rasmni kattalashtirish"
   },
   "cart": {
     "title": "Savat",

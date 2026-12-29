@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/app/components/ShopLink";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
 import { usePreviewHref, useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
@@ -59,6 +60,7 @@ export function CatalogView({
   const categories = useCategoryNames(givenCategories);
   const router = useRouter();
   const keep = usePreviewHref();
+  const soha = useSohaLook();
   const [pending, startTransition] = useTransition();
 
   const go: Go = (next) => {
@@ -109,17 +111,19 @@ export function CatalogView({
   }
 
   return (
-    <div className="pt-2 lg:pt-8">
+    // `catalog-…`: a theme may lay these out itself (Qator).
+    <div className="catalog-page pt-2 lg:pt-8">
+      {soha?.rows && <Crumbs category={category ? (categoryName ?? null) : null} />}
       {/* Phone: the active chip (or the search field) already says what is
           listed, so the title is for assistive tech only. */}
       <h1
-        className={`sr-only line-clamp-2 min-w-0 break-words font-extrabold tracking-[-0.02em] text-gray-900 dark:text-white lg:not-sr-only lg:text-[32px] lg:leading-10 ${themedTitle} jurnal:lg:text-[44px] jurnal:lg:leading-[48px]`}
+        className={`catalog-title sr-only line-clamp-2 min-w-0 break-words font-extrabold tracking-[-0.02em] text-gray-900 dark:text-white lg:not-sr-only lg:text-[32px] lg:leading-10 ${themedTitle} jurnal:lg:text-[44px] jurnal:lg:leading-[48px]`}
       >
         {heading}
       </h1>
 
       {chips.length > 0 && (
-        <div className="lg:mt-3">
+        <div className="catalog-tabs lg:mt-3">
           <CategoryChips
             categories={chips}
             current={sale ? SALE_CHIP : category}
@@ -142,6 +146,24 @@ export function CatalogView({
         go={go}
       />
     </div>
+  );
+}
+
+/** Where the list stands in the shop, above its title (Qator). */
+function Crumbs({ category }: { category: string | null }) {
+  const { t } = useTranslations();
+  return (
+    <nav aria-label={t("nav.catalog")} className="catalog-crumbs">
+      <Link href="/">{t("nav.home")}</Link>
+      <i aria-hidden>/</i>
+      {category ? <Link href="/catalog">{t("nav.catalog")}</Link> : <span aria-current="page">{t("nav.catalog")}</span>}
+      {category && (
+        <>
+          <i aria-hidden>/</i>
+          <span aria-current="page">{category}</span>
+        </>
+      )}
+    </nav>
   );
 }
 
@@ -225,11 +247,11 @@ function CatalogResults({
   return (
     <>
       {products.length > 0 && (
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <p className="text-[14px] font-medium tabular-nums text-gray-500 dark:text-gray-400" aria-live="polite">
+        <div className="catalog-tools mt-2 flex items-center justify-between gap-3">
+          <p className="catalog-count text-[14px] font-medium tabular-nums text-gray-500 dark:text-gray-400" aria-live="polite">
             {t("catalog.count").replace("{count}", String(total))}
           </p>
-          <div className="-mr-2.5">
+          <div className="catalog-sort -mr-2.5">
             <SortMenu current={sort} onSelect={(s) => go({ sort: s })} />
           </div>
         </div>
@@ -238,7 +260,7 @@ function CatalogResults({
       <section
         aria-label={t("catalog.productsAria")}
         aria-busy={pending || undefined}
-        className={`mt-2 transition-opacity duration-150 ${pending ? "opacity-50" : ""}`}
+        className={`catalog-list mt-2 transition-opacity duration-150 ${pending ? "opacity-50" : ""}`}
       >
         {empty ?? (
           <>
@@ -259,6 +281,7 @@ function CatalogResults({
                   price={p.price}
                   image={p.image}
                   image2={p.image2}
+                  photos={p.photos}
                   quantity={p.quantity}
                   quantityType={p.quantityType}
                   preorder={p.preorder}

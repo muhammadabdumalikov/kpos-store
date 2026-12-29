@@ -22,7 +22,10 @@
     "mainNav": "Main navigation",
     "orders": "Orders",
     "menu": "Menu",
-    "search": "Search"
+    "search": "Search",
+    "more": "More",
+    "prev": "Previous",
+    "next": "Next"
   },
   "header": {
     "searchAria": "Search",
@@ -100,10 +103,14 @@
     "gallery": "Product photos",
     "photoN": "Photo {n}",
     "inStock": "In stock",
-    "toCart": "Add to cart",
     "priceOnRequest": "On request",
     "askPrice": "Ask the price",
-    "askPriceMessage": "Hello! How much is “{name}”{options}?"
+    "askPriceMessage": "Hello! How much is “{name}”{options}?",
+    "quickView": "Quick view",
+    "details": "Details",
+    "photoPrev": "Previous photo",
+    "photoNext": "Next photo",
+    "photoOpen": "Enlarge photo"
   },
   "cart": {
     "title": "Cart",

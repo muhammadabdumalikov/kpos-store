@@ -21,6 +21,8 @@ type ProductCardProps = {
   image?: string | null;
   /** The gallery's second photo (trade themes that show it under the pointer). */
   image2?: string | null;
+  /** Its first few photos, the main one first (Qator switches between them). */
+  photos?: string[];
   /** Stock on hand; 0 or less is sold out. Unknown means "no cap". */
   quantity?: number;
   /** "kg" prices per kilogram; anything else is per piece. */
@@ -102,6 +104,7 @@ export function ProductCard({
   price,
   image,
   image2,
+  photos,
   quantity,
   quantityType,
   preorder,
@@ -123,6 +126,7 @@ export function ProductCard({
 
   const { max, soldOut, lowStock, onOrder } = stockOf(quantity, preorder);
   const showImage = Boolean(image) && !broken;
+  const shots = !showImage ? [] : photos?.length ? photos : [image!, ...(image2 ? [image2] : [])];
   // No price: the shop keeps prices in its DMs. The price slot says so and
   // the card has no "+" (AddControl); the product page asks the seller.
   const priceless = price <= 0;
@@ -188,6 +192,7 @@ export function ProductCard({
           stock: soldOut ? "out" : onOrder ? "order" : lowStock ? "low" : "in",
           optionValues: optionValues ?? [],
           image2: showImage ? (image2 ?? null) : null,
+          photos: shots,
           variant,
         }}
       />
@@ -216,6 +221,7 @@ export function ProductCard({
           pill: pill && { kind: pill.kind, text: pill.text, className: `${THEMED_PILL[theme]} ${pill.tone}` },
           stock: soldOut ? "out" : onOrder ? "order" : lowStock ? "low" : "in",
           optionValues: optionValues ?? [],
+          photos: shots,
         }}
       />
     );
@@ -331,6 +337,8 @@ export type CardModel = {
   optionValues: string[];
   /** The gallery's second photo; trade themes only. */
   image2?: string | null;
+  /** Its first few photos, the main one first; [] without a photo. */
+  photos: string[];
   /** A second shape the theme's card may take; the theme names and reads it. */
   variant?: string;
 };

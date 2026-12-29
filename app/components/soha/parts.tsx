@@ -43,7 +43,7 @@ export type HomeProps = {
   sharedLead: string | null;
   /** Products per category, where known (themes with `counts`). */
   counts: Record<string, number>;
-  /** The marked-down goods, asked for by themselves, and how many the shop has; only for a `shopBar` theme. */
+  /** The marked-down goods, asked for by themselves, and how many the shop has; only for a theme with `deals`. */
   deals?: { products: HomeProduct[]; total: number } | null;
   /** The shop's banners, for a theme that places them itself (Javon, after its catalogue). */
   banners?: StoreBanner[];
@@ -72,7 +72,7 @@ export { CoverImg, DeliveryLine, useDeliveryLine, useShopImage } from "../shop-f
 export const focus =
   "outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-page";
 
-/** The catalogue's marked-down goods, where a `shopBar` theme leads from its bar and its home page. */
+/** The catalogue's marked-down goods, where a theme with `deals` leads from its bar and its home page. */
 export const DEALS_HREF = "/catalog?sale=1";
 
 export const categoryHref = (id: string) => `/catalog?category=${encodeURIComponent(id)}`;

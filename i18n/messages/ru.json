@@ -22,7 +22,10 @@
     "mainNav": "Основная навигация",
     "orders": "Заказы",
     "menu": "Меню",
-    "search": "Поиск"
+    "search": "Поиск",
+    "more": "Ещё",
+    "prev": "Назад",
+    "next": "Вперёд"
   },
   "header": {
     "searchAria": "Поиск",
@@ -100,10 +103,14 @@
     "gallery": "Фото товара",
     "photoN": "Фото {n}",
     "inStock": "В наличии",
-    "toCart": "В корзину",
     "priceOnRequest": "По запросу",
     "askPrice": "Узнать цену",
-    "askPriceMessage": "Здравствуйте! Сколько стоит «{name}»{options}?"
+    "askPriceMessage": "Здравствуйте! Сколько стоит «{name}»{options}?",
+    "quickView": "Быстрый просмотр",
+    "details": "Подробнее",
+    "photoPrev": "Предыдущее фото",
+    "photoNext": "Следующее фото",
+    "photoOpen": "Увеличить фото"
   },
   "cart": {
     "title": "Корзина",

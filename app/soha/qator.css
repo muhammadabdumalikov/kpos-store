@@ -1,0 +1,2057 @@
+/* Qator: a clothes brand's whole collection, after 2MOOD's own shop (the
+   owner's pick of 2026-12-29): its colours, sizes and motion measured there
+   and drawn anew. White, one ink, a beige wall that opens the page, blue for
+   "new" alone, square photos, small radii on fields and buttons only.
+   Inter with a round one-storey "a" stands in for Forma DJR at its weight of
+   430; Alegreya Sans, set 1.226 times larger, for Alverata Light in the
+   headings. Nearly everything moves in .3s ease-in-out.
+   Parts: app/components/soha/looks/qator*.tsx. The footer and the banners are
+   Javon's markup (soha/javon.css), repainted here. */
+:root[data-theme="qator"] {
+  --font-outfit: 'kpos-apos', var(--font-inter-round), var(--font-inter-round-cyrillic), 'Helvetica Neue', 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --font-head: 'kpos-apos', var(--font-alegreya-sans), 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --font-title: var(--font-outfit);
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-25: #fcfcfc;
+  --color-gray-50: #f8f8f8;
+  --color-gray-100: #f2f2f2;
+  --color-gray-200: #eeeeee;
+  --color-gray-300: #dadada;
+  --color-gray-400: #b3b3b3;
+  --color-gray-500: #737373; /* 4.7:1 on the page */
+  --color-gray-600: #595959;
+  --color-gray-700: #404040;
+  --color-gray-800: #2b2b2b;
+  --color-gray-900: #202020;
+  --color-gray-950: #000000;
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-panel: #f8f8f8;
+  --color-line: #eeeeee;
+  --color-ink: #202020;
+  --color-muted: #737373;
+  --color-band: #e2ded5;
+  --color-on-band: #202020;
+  --color-spot: #202020;
+  --color-on-spot: #ffffff;
+  --color-primary: #202020;
+  --color-primary-hover: #000000;
+  --color-on-primary: #ffffff;
+  --font-weight-medium: 430;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 500;
+  --r-card: 0px;
+  --r-tile: 0px;
+  --r-ctl: 6px;
+  --r-soft: 6px;
+  --card-portrait: .66;
+  --qator-wall: #e2ded5;
+  --qator-tile: #ece9e4;
+  --qator-blue: #307be0;
+  --qator-faint: rgb(0 0 0 / .4);
+  --qator-ease: .3s ease-in-out;
+  --qator-edge: 16px;
+  --javon-edge: var(--qator-edge);
+  --javon-header: 72px;
+}
+/* Ink for a shop that chose no accent of its own; :where() leaves it no weight. */
+:where(:root[data-theme="qator"]) {
+  --color-brand-25: #fcfcfc;
+  --color-brand-50: #f5f5f5;
+  --color-brand-100: #ebebeb;
+  --color-brand-200: #d6d6d6;
+  --color-brand-300: #b3b3b3;
+  --color-brand-400: #808080;
+  --color-brand-500: #404040;
+  --color-brand-600: #2b2b2b;
+  --color-brand-700: #202020;
+  --color-brand-800: #161616;
+  --color-brand-900: #0d0d0d;
+  --color-brand-950: #000000;
+}
+@media (min-width: 769px) {
+  :root[data-theme="qator"] {
+    --qator-edge: 48px;
+    --javon-header: 75px;
+  }
+}
+
+:root[data-theme="qator"] {
+  & body {
+    /* The full-width wall must not push a sideways scroll where the scrollbar takes room. */
+    overflow-x: clip;
+    font-weight: 430;
+    letter-spacing: -.004em;
+  }
+  /* Behind an open panel the page stays where it is; the scrollbar keeps its room. */
+  &:has(.qator-sheet[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  & main:has(> .qator-open, .soha-grid, .qator-item) {
+    max-width: none;
+    padding-inline: var(--qator-edge);
+  }
+  & .qator-bleed {
+    margin-inline: calc(-1 * var(--qator-edge));
+  }
+  & .font-head {
+    font-weight: 400;
+    letter-spacing: .025em;
+  }
+
+  /* A line drawn under the words from the left. */
+  & :where(.qator-line, .javon-foot-links a, .catalog-tabs [role="radio"] > span) {
+    position: relative;
+    display: inline-block;
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: .5px;
+      background: currentColor;
+      transition: width var(--qator-ease);
+    }
+  }
+  @media (hover: hover) {
+    & :is(.qator-line:hover, a:hover > .qator-line, a:hover > span > .qator-line, .javon-foot-links a:hover, .catalog-tabs [role="radio"]:hover > span)::after {
+      width: 100%;
+    }
+  }
+  & :is(.qator-line[aria-expanded="true"], .catalog-tabs [aria-checked="true"] > span)::after {
+    width: 100%;
+  }
+  & .qator-icon {
+    position: relative;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    place-items: center;
+    /* The finger's target is larger than the mark. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+    & b {
+      position: absolute;
+      top: -5px;
+      right: -7px;
+      min-width: 16px;
+      padding: 0 4px;
+      border-radius: 8px;
+      background: var(--color-ink);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 16px;
+      text-align: center;
+    }
+  }
+  @media (max-width: 768.98px) {
+    & .qator-wide {
+      display: none !important;
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-phone {
+      display: none;
+    }
+  }
+
+  /* ── The strip and the bar ─────────────────────────────────────────────── */
+  & .qator-strip {
+    position: relative;
+    display: grid;
+    min-height: 40px;
+    padding: 4px 48px 4px 24px;
+    place-items: center;
+    font-size: 13px;
+    line-height: 15px;
+    text-align: center;
+    & .qator-icon {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      margin-top: -12px;
+    }
+  }
+  & .qator-bar {
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    height: 72px;
+    padding: 0 16px;
+    background: #fff;
+    color: var(--color-ink);
+    transition: background-color var(--qator-ease);
+    &[data-over]:not([data-lit]) {
+      background: var(--qator-wall);
+    }
+  }
+  /* On the home page it lies on the wall; a shop that could not be opened has none. */
+  & body:has(.qator-open) .qator-bar[data-home] {
+    margin-bottom: -72px;
+  }
+  & .qator-top {
+    display: grid;
+    height: 72px;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  & .qator-side {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  & .qator-side--end {
+    justify-content: flex-end;
+  }
+  & .qator-tabs {
+    display: flex;
+    gap: 24px;
+  }
+  & .qator-tab {
+    position: relative;
+    white-space: nowrap;
+    line-height: 22px;
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -4px;
+      left: 0;
+      height: 1px;
+      background: currentColor;
+      opacity: 0;
+    }
+    &:is([aria-current], [aria-pressed="true"])::after {
+      opacity: 1;
+    }
+    @media (hover: hover) {
+      &:hover::after {
+        opacity: 1;
+      }
+    }
+  }
+  & .qator-mark {
+    display: block;
+    /* What two icons on either side leave of a phone. */
+    max-width: calc(100vw - 176px);
+    font-family: var(--font-head);
+    font-size: clamp(17px, calc((100vw - 176px) / var(--ems, 1)), 40px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+  }
+  /* A name too long for one line of a phone takes two small ones. */
+  & .qator-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    text-align: center;
+    text-wrap: balance;
+  }
+  & .qator-logo {
+    height: 34px;
+    max-width: 100%;
+  }
+  & .qator-lang {
+    position: relative;
+    & > button {
+      position: relative;
+      line-height: 24px;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -10px;
+      }
+    }
+  }
+  /* A small list that opens under a word: the languages, the order of the catalogue. */
+  & :is(.qator-pop, .catalog-sort [role="menu"]) {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 12px);
+    right: -16px;
+    width: auto;
+    min-width: 150px;
+    padding: 16px 0;
+    border: 1px solid rgb(0 0 0 / .05);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 16px rgb(0 0 0 / .04);
+    color: var(--color-ink);
+    animation: qator-fade .3s ease-in-out;
+    & button {
+      display: flex;
+      width: 100%;
+      height: auto;
+      padding: 6px 16px;
+      border-radius: 0;
+      font-size: 14px;
+      font-weight: 430;
+      line-height: 20px;
+      text-align: left;
+      white-space: nowrap;
+      transition: background-color var(--qator-ease);
+      &:is(:hover, :focus-visible) {
+        background: #f9f2f3;
+      }
+      &:is([aria-pressed="true"], [aria-checked="true"]) {
+        font-weight: 500;
+      }
+    }
+  }
+  & .qator-nav {
+    margin-top: 32px;
+    line-height: 22px;
+    transition: opacity .2s ease-in-out, visibility .2s ease-in-out;
+    & > div {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      column-gap: 28px;
+      white-space: nowrap;
+    }
+    /* No room for it: still here to be measured. */
+    & [data-out] {
+      position: absolute;
+      visibility: hidden;
+    }
+  }
+  & .qator-drop {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding-top: 1px;
+    background: #f2f2f2;
+    animation: qator-fade .3s ease-in-out;
+    & > div {
+      display: flex;
+      min-height: 200px;
+      padding: 28px 48px;
+      justify-content: center;
+      gap: 86px;
+      background: #fff;
+    }
+    & li {
+      height: 38px;
+      padding: 9px 0;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-strip {
+      min-height: 48px;
+      font-size: 14px;
+      line-height: 18px;
+      & .qator-icon {
+        right: 48px;
+      }
+    }
+    /* Two rows, one low row once the page moves. The height and the margin
+       change together, so nothing under the bar jumps. */
+    & .qator-bar {
+      height: 129px;
+      padding: 24px 48px;
+      box-shadow: 0 1px 0 0 rgb(0 0 0 / .051);
+      transition: background-color var(--qator-ease), box-shadow var(--qator-ease), height .2s linear, margin-bottom .2s linear;
+      &[data-over]:not([data-moved], [data-lit]) {
+        background: transparent;
+        box-shadow: none;
+      }
+      &[data-over]:is([data-moved], [data-lit]) {
+        background: #fff;
+      }
+      &[data-moved] {
+        height: 75px;
+        margin-bottom: 54px;
+        & .qator-nav {
+          visibility: hidden;
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+      &[data-bare] {
+        height: 75px;
+        margin-bottom: 0;
+      }
+    }
+    & body:has(.qator-open) .qator-bar[data-home] {
+      margin-bottom: -129px;
+      &:is([data-moved], [data-bare]) {
+        margin-bottom: -75px;
+      }
+    }
+    & .qator-top {
+      height: 27px;
+    }
+    & .qator-side {
+      gap: 24px;
+    }
+    & .qator-mark {
+      max-width: 46vw;
+      font-size: clamp(20px, calc(46vw / var(--ems, 1)), 41.7px);
+      line-height: 27px;
+    }
+    & .qator-name {
+      display: block;
+      padding-block: 8px;
+      margin-block: -8px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & .qator-logo {
+      height: 40px;
+      margin-block: -7px;
+    }
+  }
+
+  /* ── Panels: the menu, the search, the quick view, a photo ─────────────── */
+  & .qator-sheet {
+    position: fixed;
+    overflow: auto;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: var(--color-ink);
+    outline: none;
+    overscroll-behavior: contain;
+    transition: translate .3s ease-in-out, opacity .3s ease-in-out, display .3s allow-discrete, overlay .3s allow-discrete;
+    &::backdrop {
+      background: rgb(0 0 0 / .4);
+      opacity: 0;
+      transition: opacity .3s ease-in-out, display .3s allow-discrete, overlay .3s allow-discrete;
+    }
+    &[open]::backdrop {
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+      }
+    }
+    &[data-from="left"] {
+      inset: 0 auto 0 0;
+      translate: -100% 0;
+    }
+    &[data-from="right"] {
+      inset: auto 0 0;
+      height: auto;
+      max-height: 88dvh;
+      border-radius: 16px 16px 0 0;
+      translate: 0 100%;
+      &::backdrop {
+        background: rgb(0 0 0 / .2);
+      }
+    }
+    &[data-from="top"] {
+      inset: 0 0 auto;
+      height: auto;
+      translate: 0 -100%;
+    }
+    &[data-from="all"] {
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+    &[open] {
+      opacity: 1;
+      translate: none;
+    }
+    @starting-style {
+      &[open][data-from="left"] {
+        translate: -100% 0;
+      }
+      &[open][data-from="right"] {
+        translate: 0 100%;
+      }
+      &[open][data-from="top"] {
+        translate: 0 -100%;
+      }
+      &[open][data-from="all"] {
+        opacity: 0;
+      }
+    }
+  }
+  & .qator-sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  & [data-from="left"] .qator-sheet-in {
+    padding: 0 16px 24px;
+    & .qator-sheet-head {
+      height: 72px;
+    }
+  }
+  & .qator-menu {
+    & li {
+      padding: 10px 0;
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+  & .qator-menu--own {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+  }
+  & .qator-menu-langs {
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  & [data-from="top"] .qator-sheet-in {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 16px;
+    padding: 14px 16px;
+  }
+  & .qator-find {
+    display: flex;
+    flex: 1;
+    & input[type="search"] {
+      height: 44px;
+      padding-left: 36px;
+      border: 0;
+      border-bottom: 1px solid var(--color-line);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      font-size: 16px;
+      transition: border-color var(--qator-ease);
+      &:focus {
+        border-color: var(--color-ink);
+      }
+    }
+    & button[type="submit"] {
+      left: -6px;
+      color: var(--color-ink);
+      & svg {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.1;
+      }
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-sheet[data-from="left"] {
+      width: 461px;
+      & .qator-sheet-in {
+        padding: 24px 48px;
+      }
+      & .qator-sheet-head {
+        height: 27px;
+        margin-bottom: 28px;
+      }
+    }
+    & .qator-sheet[data-from="right"] {
+      inset: 0 0 0 auto;
+      width: 600px;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      translate: 100% 0;
+      &[open] {
+        translate: none;
+      }
+      @starting-style {
+        &[open] {
+          translate: 100% 0;
+        }
+      }
+    }
+    & .qator-menu li {
+      padding: 12px 0;
+      font-size: 16px;
+    }
+    & [data-from="top"] .qator-sheet-in {
+      padding: 40px 48px;
+    }
+    & .qator-find input[type="search"] {
+      height: 48px;
+      font-size: 20px;
+    }
+  }
+
+  /* ── The opening wall ──────────────────────────────────────────────────── */
+  & .qator-open {
+    overflow: clip;
+    background: var(--qator-wall);
+  }
+  & .qator-row {
+    display: none;
+  }
+  & img[data-packshot] {
+    /* Over every place's own cover. */
+    object-fit: contain !important;
+    mix-blend-mode: multiply;
+    /* A pale grey ground turns white, and so takes the tile's colour without an edge. */
+    filter: brightness(1.07);
+  }
+  & .qator-plain {
+    display: grid;
+    min-height: 62svh;
+    padding: 96px 24px 48px;
+    place-content: center;
+    justify-items: center;
+    gap: 24px;
+    text-align: center;
+    & strong {
+      max-width: 900px;
+      font-size: 39px;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+  }
+  & .qator-pile {
+    display: grid;
+    padding: 68px 0 44px;
+    grid-template-columns: 270fr 110fr;
+    gap: 12px;
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    & b {
+      font-weight: 560;
+    }
+  }
+  & .qator-pile-big {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    & h2 {
+      padding: clamp(28px, 11svh, 100px) 20px 14px;
+      font-size: 20px;
+      font-weight: 560;
+      line-height: 1;
+      letter-spacing: -.01em;
+    }
+  }
+  & .qator-pile-photo {
+    display: block;
+    overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 2 / 3;
+    background: var(--qator-tile);
+  }
+  & .qator-pile-words {
+    display: block;
+    min-height: 74px;
+    padding: 17px 20px 0;
+    font-size: 19px;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+  }
+  & .qator-pile-all {
+    margin: 12px 20px 4px;
+    align-self: flex-start;
+    font-size: 14px;
+  }
+  & .qator-pile-small {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    & button {
+      display: block;
+      overflow: hidden;
+      isolation: isolate;
+      aspect-ratio: 2 / 3.1;
+      background: var(--qator-tile);
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-pile {
+      display: none;
+    }
+    & .qator-open {
+      /* On a narrow window the name and the price under the photo need more. */
+      min-height: max(57.143vw, 37.6vw + 231px);
+      padding-top: 105px;
+      &[data-kind="plain"] {
+        min-height: 0;
+      }
+    }
+    & .qator-plain {
+      min-height: 420px;
+      padding: 40px 48px 80px;
+      & strong {
+        font-size: 51.5px;
+      }
+    }
+    /* Six share the width, the grown one 1.69 shares; fewer keep the same share, in the middle.
+       The shares grow, not the widths: the row stays as wide as it is while they change. */
+    & .qator-row {
+      --unit: calc((100vw - 103px) / 6.69);
+      display: flex;
+      height: calc(37.6vw + 26px);
+      padding: 26px calc((100% - (var(--n) + .69) * (100% - 103px) / 6.69 - (var(--n) - 1) * 15px) / 2) 0;
+      align-items: center;
+      gap: 15px;
+      & li {
+        position: relative;
+        min-width: 0;
+        flex: 1 1 0;
+        transition: flex-grow var(--qator-ease);
+        &[data-on] {
+          flex-grow: 1.69;
+        }
+      }
+      & a {
+        display: block;
+      }
+      & small {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 10px);
+        font-size: 12px;
+        line-height: 1;
+      }
+    }
+    & .qator-row-photo {
+      display: block;
+      overflow: hidden;
+      isolation: isolate;
+      aspect-ratio: 2 / 3;
+      background: var(--qator-tile);
+      & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    & .qator-row-words {
+      position: absolute;
+      top: calc(100% + 13px);
+      left: 0;
+      width: max-content;
+      max-width: calc(2.6 * var(--unit));
+      font-size: 24px;
+      line-height: 30px;
+      letter-spacing: -.015em;
+      opacity: 0;
+      pointer-events: none;
+      & b {
+        display: block;
+        font-weight: 560;
+      }
+    }
+    /* The last ones have the window's edge at their right. */
+    & li:nth-child(n + 6) .qator-row-words {
+      right: 0;
+      left: auto;
+      text-align: right;
+    }
+    & [data-on] .qator-row-words {
+      opacity: 1;
+      transition: opacity var(--qator-ease) .15s;
+    }
+  }
+
+  /* ── The categories ────────────────────────────────────────────────────── */
+  & .qator-kat {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    margin-top: 32px;
+    .qator-open + & {
+      margin-top: 4px;
+    }
+    & ul {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    & li {
+      flex: 0 0 62.5cqw;
+      scroll-snap-align: start;
+    }
+    & ul[data-n="2"] li {
+      flex-basis: calc(50cqw - 2px);
+    }
+    & a {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      isolation: isolate;
+      aspect-ratio: 548 / 764;
+      background: var(--color-gray-300);
+      color: #fff;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 72% 0 0;
+        background: linear-gradient(transparent, rgb(0 0 0 / .34));
+      }
+      /* Too pale a photo for white letters. */
+      &[data-tone="apart"] {
+        color: var(--color-ink);
+        &::after {
+          display: none;
+        }
+      }
+      & > span {
+        position: absolute;
+        z-index: 1;
+        inset: auto 16px 19px;
+        line-height: 1.3;
+        text-align: center;
+        text-transform: uppercase;
+      }
+    }
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  & .qator-arrow {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    display: none;
+    width: 60px;
+    height: 60px;
+    margin-top: -30px;
+    place-items: center;
+    transition: opacity .2s ease;
+    &[data-to="prev"] {
+      left: 16px;
+      rotate: 180deg;
+    }
+    &[data-to="next"] {
+      right: 16px;
+    }
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-kat {
+      --tile: calc((100cqw - 8px) / 3);
+      & ul {
+        overflow: visible;
+        transform: translate3d(calc(var(--at) * -1 * (var(--tile) + 4px)), 0, 0);
+        transition: transform .3s ease;
+      }
+      & li {
+        flex-basis: var(--tile);
+      }
+      & li[data-off] {
+        visibility: hidden;
+        transition: visibility 0s .3s;
+      }
+      & a > span {
+        bottom: 40px;
+      }
+      /* Two share the width at the same height. */
+      & ul[data-n="2"] a {
+        height: calc(var(--tile) * 764 / 548);
+        aspect-ratio: auto;
+      }
+    }
+    & .qator-kat .qator-arrow {
+      display: grid;
+      color: #fff;
+      opacity: 0;
+      filter: drop-shadow(0 0 1px rgb(0 0 0 / .5));
+    }
+    & .qator-kat:is(:hover, :focus-within) .qator-arrow {
+      opacity: 1;
+    }
+  }
+
+  /* ── Rows of products ──────────────────────────────────────────────────── */
+  & .qator-part {
+    padding-top: 56px;
+  }
+  & .qator-head {
+    display: flex;
+    margin-bottom: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    & h2 {
+      font-size: 24.5px;
+      line-height: 1.12;
+    }
+    & a {
+      display: flex;
+      margin-bottom: 1px;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+  & .qator-wall {
+    display: grid;
+    margin-inline: calc(-1 * var(--qator-edge));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 0;
+    animation: qator-fade .6s linear;
+    & > li[data-wide] {
+      grid-column: 1 / -1;
+    }
+  }
+  & .qator-five {
+    display: flex;
+    margin-inline: calc(-1 * var(--qator-edge));
+    overflow-x: auto;
+    gap: 6px;
+    & > li {
+      flex: 0 0 46vw;
+    }
+    /* Two fill the width: nothing to swipe to. */
+    &[data-n="2"] > li {
+      flex-basis: calc(50% - 3px);
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-part {
+      padding-top: 80px;
+    }
+    & .qator-head {
+      margin-bottom: 24px;
+      & h2 {
+        font-size: 29.4px;
+      }
+      & a {
+        margin-bottom: 4px;
+        font-size: 16px;
+      }
+    }
+    & .qator-wall {
+      margin-inline: 0;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px 16px;
+      & > li,
+      & > li[data-wide] {
+        grid-column: span var(--span);
+      }
+      /* The shop's only product. */
+      &[data-n="1"] > li {
+        grid-column: 4 / span 6;
+      }
+    }
+    & .qator-five {
+      display: grid;
+      margin-inline: 0;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      overflow: visible;
+      &[data-n="4"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      &[data-n="3"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      &:is([data-n="1"], [data-n="2"]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      & > li:nth-child(n + 6) {
+        display: none;
+      }
+    }
+  }
+
+  /* ── The card ──────────────────────────────────────────────────────────── */
+  & .qator-card {
+    position: relative;
+    & > a {
+      display: block;
+    }
+  }
+  & .qator-shot {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--qator-tile);
+  }
+  & .qator-slides {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    & > span {
+      position: relative;
+      display: block;
+      height: 100%;
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity .3s linear;
+      &[data-wait] {
+        opacity: 0;
+      }
+    }
+    & > span:has([data-packshot]) {
+      isolation: isolate;
+      background: var(--qator-tile);
+    }
+  }
+  /* A finger moves the row, not the photos in it. */
+  @media (hover: none) {
+    & [data-variant="row"] .qator-slides {
+      overflow: hidden;
+    }
+  }
+  @media (hover: hover) {
+    & .qator-slides {
+      overflow: hidden;
+      & > span {
+        position: absolute;
+        inset: 0;
+        &:not(:first-child, [data-on]) {
+          visibility: hidden;
+        }
+      }
+    }
+  }
+  & .qator-none {
+    display: grid !important;
+    height: 100%;
+    place-items: center;
+    color: rgb(0 0 0 / .25);
+  }
+  & .qator-dots {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+    & i {
+      width: 4px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgb(0 0 0 / .4);
+      transition: background-color var(--qator-ease);
+      &[data-on] {
+        background: var(--color-ink);
+      }
+    }
+  }
+  & .qator-shot .qator-dots {
+    right: 16px;
+    bottom: 16px;
+    opacity: 0;
+    transition: opacity .1s;
+  }
+  @media (hover: hover) {
+    & .qator-shot:hover .qator-dots {
+      opacity: 1;
+    }
+  }
+  & .qator-over {
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+    /* How many of it are in the cart. */
+    & > span {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+  }
+  & .qator-plus {
+    position: absolute;
+    z-index: 4;
+    right: calc(50% - 22px);
+    bottom: -2px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    pointer-events: auto;
+    /* A thin cross that takes the other end of what lies under it: the photo
+       behind it is blurred to one tone, turned over and driven to black or white. */
+    & i {
+      --cross: linear-gradient(#000 0 0) center / 1.1px 14px no-repeat, linear-gradient(#000 0 0) center / 14px 1.1px no-repeat;
+      width: 24px;
+      height: 24px;
+      background: var(--color-ink);
+      -webkit-mask: var(--cross);
+      mask: var(--cross);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      & i {
+        background: none;
+        -webkit-backdrop-filter: blur(8px) grayscale(1) invert(1) brightness(.92) contrast(40);
+        backdrop-filter: blur(8px) grayscale(1) invert(1) brightness(.92) contrast(40);
+      }
+    }
+  }
+  & .qator-info {
+    display: grid;
+    margin-top: 4px;
+    padding: 0 8px;
+    justify-items: start;
+    font-size: 12px;
+    line-height: 15.6px;
+    letter-spacing: 0;
+    & h3 {
+      font-weight: 430;
+    }
+    & > span {
+      display: flex;
+      min-height: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 4px;
+    }
+    & small {
+      color: var(--color-muted);
+      font-size: 12px;
+    }
+    & s {
+      color: var(--color-gray-400);
+    }
+    & em {
+      color: var(--qator-blue);
+      font-style: normal;
+    }
+  }
+  & .qator-card[data-sold] {
+    & .qator-slides {
+      opacity: .5;
+    }
+    & .qator-info > span {
+      color: var(--color-muted);
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-plus {
+      bottom: 14px;
+    }
+    & .qator-info {
+      padding: 0;
+      row-gap: 2px;
+    }
+  }
+
+  /* ── The cover ─────────────────────────────────────────────────────────── */
+  & .qator-cover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: min(118vw, 80svh);
+    margin-top: 56px;
+    color: #fff;
+    text-align: center;
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgb(0 0 0 / .5));
+    }
+    & > span {
+      position: absolute;
+      z-index: 1;
+      inset: auto 20px 32px;
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    & strong {
+      display: block;
+      max-width: 900px;
+      font-size: 39px;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    &:is([data-tone="ink"], [data-tone="apart"]) {
+      color: var(--color-ink);
+      &::after {
+        display: none;
+      }
+    }
+    &[data-tone="apart"] {
+      height: auto;
+      & img {
+        height: min(118vw, 80svh);
+      }
+      & > span {
+        position: static;
+        padding: 24px 20px 0;
+      }
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-cover {
+      height: min(600px, 86svh);
+      margin-top: 80px;
+      &[data-tone="apart"] img {
+        height: min(600px, 86svh);
+      }
+      & > span {
+        inset-block-end: 48px;
+        gap: 24px;
+        font-size: 16px;
+      }
+      & strong {
+        font-size: 51.5px;
+      }
+    }
+  }
+
+  /* ── Buying: the quick view, the product page ──────────────────────────── */
+  & .qator-flag {
+    color: var(--qator-blue);
+    font-weight: 500;
+    line-height: 22px;
+  }
+  & .qator-stock {
+    margin-top: 4px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  & .qator-choice {
+    position: relative;
+    margin-bottom: 8px;
+    & > button {
+      display: flex;
+      width: 100%;
+      height: 50px;
+      padding: 0 16px;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgb(0 0 0 / .1);
+      border-radius: 6px;
+      font-size: 16px;
+      text-align: left;
+      transition: border-color var(--qator-ease);
+      & > svg {
+        margin-left: auto;
+        flex-shrink: 0;
+        transition: transform .2s ease-in-out;
+      }
+    }
+    & small {
+      flex-shrink: 0;
+      color: var(--color-muted);
+      font-size: 12px;
+    }
+    &[data-open] {
+      z-index: 6;
+      & > button > svg {
+        transform: rotate(180deg);
+      }
+    }
+    &[data-asked] > button {
+      border-color: var(--color-error-600);
+    }
+  }
+  & .qator-choices {
+    position: absolute;
+    z-index: 6;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    overflow: hidden;
+    border: 1px solid rgb(0 0 0 / .05);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 16px rgb(0 0 0 / .04);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s ease-in-out, transform .3s ease-in-out, visibility .3s;
+    [data-open] > & {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+    & ul {
+      max-height: 220px;
+      padding: 18px 12px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    & button {
+      display: flex;
+      width: 100%;
+      height: 46px;
+      padding: 0 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 6px;
+      text-align: left;
+      transition: background-color var(--qator-ease);
+      &:is(:hover, :focus-visible):not(:disabled) {
+        background: #f3f4f7;
+        outline: none;
+      }
+      &[aria-selected="true"] {
+        font-weight: 500;
+      }
+      &:disabled {
+        color: var(--color-gray-400);
+        cursor: default;
+        & > span {
+          text-decoration: line-through;
+        }
+      }
+    }
+  }
+  & .qator-buy {
+    margin-top: 28px;
+  }
+  & .qator-buy-row {
+    display: flex;
+    margin-top: 16px;
+    gap: 8px;
+    & > .qator-button {
+      width: auto;
+      margin: 0;
+      padding-inline: 20px;
+    }
+  }
+  & :is(.qator-buy, .qator-bar-buy) {
+    & :is(.add-pill, .add-stepper) {
+      height: 50px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 430;
+      transform: none;
+      transition: background-color var(--qator-ease);
+    }
+    & .add-pill > svg {
+      display: none;
+    }
+    & .add-stepper {
+      & > button {
+        height: 50px;
+      }
+      & > span {
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+  & .qator-button {
+    display: grid;
+    width: 100%;
+    height: 50px;
+    margin-top: 16px;
+    place-items: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: .3s ease-in-out;
+    @media (hover: hover) {
+      &:hover {
+        background: #000;
+        color: #fff;
+      }
+    }
+  }
+  & .qator-answer {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-muted);
+    &:not(:empty) {
+      margin-top: 10px;
+    }
+    & [data-asked] {
+      color: var(--color-error-600);
+    }
+  }
+  & [data-from="right"] .qator-sheet-in {
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+    & > .qator-sheet-head {
+      justify-content: flex-end;
+    }
+  }
+  & .qator-quick {
+    & .qator-flag {
+      min-height: 22px;
+    }
+  }
+  & .qator-quick-name {
+    display: flex;
+    margin: 6px 0 22px;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 16px;
+    line-height: 1.25;
+    & p {
+      text-align: right;
+      white-space: nowrap;
+    }
+    & s {
+      display: block;
+      color: var(--color-muted);
+      font-size: 14px;
+    }
+  }
+  & .qator-quick-photos {
+    display: flex;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    gap: 7px;
+    & li {
+      flex: 0 0 46vw;
+      height: min(70vw, 44svh);
+      background: var(--qator-tile);
+    }
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* One photo has the row to itself, whole. */
+    & li:only-child {
+      flex-basis: 100%;
+      & img {
+        object-fit: contain;
+      }
+    }
+  }
+  /* The choices and the button are on their way: their place, breathing. */
+  & .qator-quick-wait {
+    height: 50px;
+    margin-top: 28px;
+    border-radius: 6px;
+    background: #f2f2f2;
+    animation: qator-wait 1.2s ease-in-out infinite alternate;
+  }
+  @media (min-width: 769px) {
+    & [data-from="right"] .qator-sheet-in {
+      padding: 48px;
+    }
+    & .qator-quick-name {
+      font-size: 20px;
+    }
+    & .qator-quick-photos {
+      margin-inline: 0 -48px;
+      padding-inline: 0 48px;
+      & li {
+        flex-basis: 245px;
+        height: 380px;
+      }
+    }
+  }
+
+  /* ── The product page ──────────────────────────────────────────────────── */
+  & .qator-item-photos {
+    position: relative;
+    margin-inline: calc(-1 * var(--qator-edge));
+  }
+  & .qator-photos {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    background: var(--qator-tile);
+    & li {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    & button,
+    & .qator-none {
+      display: block;
+      width: 100%;
+      /* As tall as the screen lets it be under the bar and over the button, cutting a fifth of its width at most. */
+      height: min(calc(100svh - 132px), calc(125vw / var(--ratio, 1)));
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--qator-tile);
+    }
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      &[data-packshot] {
+        object-position: center;
+      }
+    }
+    &[data-sold] img {
+      opacity: .5;
+    }
+  }
+  & .qator-photos-dots {
+    inset: auto 0 16px;
+    justify-content: center;
+  }
+  & .qator-back {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / .7);
+    box-shadow: none;
+    & svg {
+      stroke-width: 1.4;
+    }
+  }
+  & .qator-item-words {
+    padding-top: 20px;
+    & h1 {
+      font-size: 16px;
+      font-weight: 430;
+      line-height: 1.4;
+      letter-spacing: -.004em;
+    }
+  }
+  & .qator-item-price {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 22px;
+    & s {
+      margin-left: 8px;
+      color: var(--color-muted);
+    }
+  }
+  & .qator-band {
+    margin-top: 8px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    background: #f3f4f7;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  & .qator-fold-row {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 430;
+    text-align: left;
+  }
+  & .qator-fold {
+    border-bottom: 1px solid var(--color-line);
+  }
+  & .qator-item-words .qator-fold:first-of-type {
+    margin-top: 16px;
+  }
+  & .qator-fold-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .3s cubic-bezier(.4, 0, .2, 1), opacity .3s cubic-bezier(.4, 0, .2, 1);
+    & > div {
+      min-height: 0;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.4;
+      &::after {
+        content: "";
+        display: block;
+        height: 24px;
+      }
+    }
+    & li {
+      padding: 4px 0;
+    }
+    [data-open] > & {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+  /* A plus that closes to a minus. */
+  & .qator-cross {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 6.4px 0;
+      background: currentColor;
+      transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+    }
+    &::after {
+      transform: rotate(90deg);
+    }
+    [data-open] &::after {
+      transform: none;
+    }
+  }
+  & .qator-bar-buy {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    background: #fff;
+    & :is(.add-pill, .add-stepper, .add-stepper > button) {
+      height: 44px;
+    }
+    & .add-pill {
+      padding-inline: 16px;
+    }
+  }
+  @media (max-width: 768.98px) {
+    & .qator-item .qator-buy-row[data-page] {
+      display: none;
+    }
+    & body:has(.qator-bar-buy) .javon-footer {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+  }
+  @media (min-width: 769px) {
+    & :is(.qator-bar-buy, .qator-back, .qator-photos-dots) {
+      display: none;
+    }
+    & .qator-item {
+      display: grid;
+      padding-top: 48px;
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 30.1vw, 433px);
+      align-items: start;
+      gap: 0 48px;
+    }
+    & .qator-item-photos {
+      margin: 0;
+    }
+    & .qator-photos {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+      background: none;
+      & li {
+        grid-column: span var(--span);
+      }
+      & button {
+        height: auto;
+        aspect-ratio: .691;
+        cursor: zoom-in;
+      }
+      & [data-first] button {
+        aspect-ratio: .672;
+      }
+      /* One photo stands whole on the wall; three are one large and two beside it. */
+      &[data-n="1"] button,
+      & .qator-none {
+        height: max(480px, calc(100svh - 177px));
+        aspect-ratio: auto;
+      }
+      & .qator-none {
+        grid-column: 1 / -1;
+      }
+      &[data-n="1"] button {
+        background: none;
+      }
+      &[data-n="1"] img {
+        object-fit: contain;
+      }
+      &[data-n="3"] li {
+        grid-column: span 4;
+        & button {
+          aspect-ratio: .691;
+        }
+        &:first-child {
+          grid-row: span 2;
+          grid-column: span 8;
+          & button {
+            height: 100%;
+            aspect-ratio: auto;
+          }
+        }
+      }
+    }
+    & .qator-item-words {
+      position: sticky;
+      top: 99px;
+      padding-top: 0;
+      & h1 {
+        margin-top: 14px;
+        font-size: 20px;
+        line-height: 28px;
+        &:first-child {
+          margin-top: 0;
+        }
+      }
+    }
+    & .qator-item-price {
+      margin-top: 14px;
+      font-size: 20px;
+      line-height: 28px;
+    }
+    & .qator-fold-row {
+      min-height: 68px;
+      font-weight: 500;
+    }
+    & .qator-fold-body > div {
+      font-size: 16px;
+    }
+  }
+
+  /* ── A photo over the whole screen ─────────────────────────────────────── */
+  & [data-from="all"] {
+    & .qator-sheet-in {
+      height: 100%;
+    }
+    & .qator-sheet-head {
+      position: absolute;
+      z-index: 6;
+      top: 24px;
+      right: 24px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / .7);
+    }
+  }
+  & .qator-zoom {
+    height: 100%;
+    & > ul {
+      display: flex;
+      height: 100%;
+      overflow-x: auto;
+      outline: none;
+      scroll-snap-type: x mandatory;
+      & > li {
+        display: flex;
+        height: 100%;
+        flex: 0 0 100%;
+        overflow-y: auto;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      /* At its own size, no wider than the screen; a tall one scrolls. */
+      & img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        margin: auto;
+      }
+    }
+    & .qator-dots {
+      inset: auto 0 24px;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 768.98px) {
+    & .qator-zoom img {
+      width: 100%;
+    }
+  }
+  @media (min-width: 769px) {
+    & .qator-zoom .qator-arrow {
+      display: grid;
+    }
+  }
+
+  /* ── The catalogue ─────────────────────────────────────────────────────── */
+  & .catalog-page {
+    display: grid;
+    padding-top: 12px;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  & :where(.catalog-tabs, .catalog-list) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+  }
+  & .catalog-crumbs {
+    display: none;
+  }
+  & .catalog-title {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    clip: auto;
+    clip-path: none;
+    font-size: 14px;
+    font-weight: 430;
+    line-height: 20px;
+    letter-spacing: -.004em;
+    white-space: normal;
+  }
+  & .catalog-tools {
+    display: contents;
+  }
+  & .catalog-count {
+    margin-left: 6px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  & .catalog-sort {
+    margin: 0;
+    & > div > button {
+      padding: 0;
+      gap: 8px;
+      border-radius: 0;
+      background: none;
+      color: var(--color-ink);
+      font-size: 14px;
+      font-weight: 430;
+      & > svg:first-child {
+        display: none;
+      }
+      & > svg:last-child {
+        color: inherit;
+        stroke-width: 1.4;
+      }
+    }
+    & [role="menu"] {
+      right: 0;
+    }
+  }
+  & .catalog-tabs {
+    order: 1;
+    & > div {
+      gap: 0 20px;
+      border-top: 1px solid var(--color-line);
+    }
+    & [role="radio"] {
+      height: 44px;
+      border-radius: 0;
+      & > span {
+        height: auto;
+        padding: 0;
+        overflow: visible;
+        border-radius: 0;
+        background: none;
+        color: var(--color-ink);
+        font-size: 12px;
+        font-weight: 430;
+        line-height: 16px;
+        & > span {
+          display: block;
+        }
+      }
+    }
+  }
+  & .catalog-list {
+    order: 2;
+    padding-top: 12px;
+  }
+  & .soha-grid {
+    gap: 16px 6px;
+  }
+  @media (min-width: 769px) {
+    & .catalog-page {
+      padding-top: 47px;
+      align-items: start;
+    }
+    & .catalog-crumbs {
+      display: flex;
+      height: 17px;
+      margin-bottom: 15px;
+      grid-column: 1 / -1;
+      gap: 4px;
+      color: var(--color-muted);
+      font-size: 12px;
+      line-height: 17px;
+      & i {
+        font-style: normal;
+      }
+    }
+    & .catalog-title {
+      font-size: 24px;
+      line-height: 31.2px;
+    }
+    & .catalog-count {
+      grid-column: 2 / -1;
+      color: #949494; /* 3:1, enough at this size */
+      font-size: 24px;
+      line-height: 31.2px;
+    }
+    & .catalog-tabs {
+      margin-top: 21px;
+      grid-column: 1 / 3;
+      & > div {
+        gap: 0 30px;
+        border-top: 0;
+      }
+      & [role="radio"] > span {
+        font-size: 16px;
+        line-height: 22px;
+      }
+    }
+    & .catalog-sort {
+      order: 1;
+      margin: 21px 0 0 48px;
+      grid-column: 3;
+      & > div > button {
+        font-size: 16px;
+      }
+    }
+    /* No tabs: the order stands on the title's line. */
+    & .catalog-page:not(:has(.catalog-tabs)) .catalog-count {
+      grid-column: 2;
+    }
+    & .catalog-page:not(:has(.catalog-tabs)) .catalog-sort {
+      margin-top: -6px;
+    }
+    & .catalog-list {
+      padding-top: 40px;
+    }
+    & .soha-grid {
+      gap: 28px 16px;
+    }
+  }
+
+  /* ── Banners, the shop's facts, the footer, the other pages ────────────── */
+  & .javon-banners {
+    display: flex;
+    margin: 56px calc(-1 * var(--qator-edge)) 0;
+    padding-inline: var(--qator-edge);
+    overflow-x: auto;
+    gap: 6px;
+    scroll-padding-inline: var(--qator-edge);
+    scroll-snap-type: x mandatory;
+    &[data-one] .javon-banner {
+      flex-basis: 100%;
+    }
+  }
+  & .javon-banner {
+    flex: 0 0 calc(100% - 24px);
+    scroll-snap-align: start;
+    & img {
+      width: 100%;
+      height: auto;
+    }
+    & :is(strong, span, u) {
+      display: block;
+    }
+    & strong {
+      margin-top: 8px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    & span {
+      margin-top: 2px;
+      color: var(--color-muted);
+      font-size: 14px;
+    }
+    & u {
+      margin-top: 8px;
+      font-size: 14px;
+      text-decoration-thickness: .5px;
+      text-underline-offset: 6px;
+    }
+  }
+  & .soha-about {
+    margin-top: 56px;
+    border: 0;
+    padding: 0;
+  }
+  & .soha-about-title {
+    font-size: 24.5px;
+    line-height: 1.12;
+  }
+  & .soha-about-row {
+    border: 0;
+  }
+  & .javon-footer {
+    font-size: 14px;
+    line-height: 18px;
+    & a:hover {
+      opacity: 1;
+    }
+  }
+  & .javon-foot-links {
+    gap: 14px;
+    & > a {
+      min-height: 0;
+    }
+  }
+  & .javon-foot-logo {
+    max-width: min(100%, 320px);
+  }
+  & .javon-footer .javon-wordmark {
+    padding-bottom: .15em;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: .025em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  & .javon-foot-tel {
+    font-size: 16px;
+    letter-spacing: -.004em;
+  }
+  & :is(.product-slide, .cart-thumb) {
+    background: var(--qator-tile);
+  }
+  @media (min-width: 769px) {
+    & .javon-banners {
+      margin-top: 80px;
+      gap: 16px;
+    }
+    & .javon-banner {
+      flex-basis: calc(50% - 8px);
+    }
+    & .soha-about {
+      margin-top: 80px;
+    }
+    & .soha-about-title {
+      font-size: 29.4px;
+    }
+  }
+}
+@keyframes qator-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes qator-wait {
+  to {
+    opacity: .5;
+  }
+}
+/* A phone's opening: the tapped photo grows into the large one's place. */
+:root[data-theme="qator"]::view-transition-group(*) {
+  animation-duration: .3s;
+  animation-timing-function: ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="qator"] :is([class*="qator-"], [class*="qator-"] *, .javon-foot-links a, .catalog-tabs *)::after,
+  :root[data-theme="qator"] :is([class*="qator-"], [class*="qator-"] *, .catalog-sort *) {
+    transition: none;
+    animation: none;
+  }
+}

@@ -20,6 +20,7 @@ import { normalizeSohaKey, normalizeStoreTheme, themeScheme, type StoreTheme } f
 import { getThemePreview } from "../lib/theme-preview-server";
 import { cleanTrackingIds, NO_TRACKING, type TrackingIds } from "../lib/tracking";
 import {
+  alegreyaSans,
   comfortaa,
   cormorant,
   ebGaramond,
@@ -27,6 +28,8 @@ import {
   geologica,
   gilroy,
   golos,
+  interRoundCyrillic,
+  interRoundLatin,
   interTight,
   jetbrainsMono,
   libreBodoni,
@@ -168,6 +171,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   sopol: `${prata.variable} ${geist.variable}`,
   xonadon: `${montserrat.variable} ${libreBodoni.variable} ${playfair.variable}`,
   rasta: interTight.variable,
+  qator: `${interRoundLatin.variable} ${interRoundCyrillic.variable} ${alegreyaSans.variable}`,
 };
 
 export default async function RootLayout({

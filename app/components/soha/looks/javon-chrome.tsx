@@ -30,13 +30,14 @@ import { DEALS_HREF, categoryHref, focus } from "../parts";
 //   the bag after it. On the home page it lies over the hero, where the name
 //   itself stands large, and turns black once the page moves. A `shopBar`
 //   theme (Rasta) has it as an ordinary shop's bar instead: lib/soha-looks;
+//   a `rows` theme (Qator) has a bar and a menu of its own, qator-chrome.tsx;
 // - the menu and the search as a panel from the right;
 // - a footer with the shop's mark, phone and pickup address, its pages and
 //   its social links.
 
 /** The shop's categories for the bar and the menu, fetched once per page load. */
 let categoriesJob: Promise<StoreCategory[]> | null = null;
-function useCategories(): StoreCategory[] {
+export function useCategories(): StoreCategory[] {
   const [list, setList] = useState<StoreCategory[]>([]);
   useEffect(() => {
     let live = true;
@@ -55,9 +56,9 @@ function useCategories(): StoreCategory[] {
   return useCategoryNames(list);
 }
 
-const LANGUAGE_NAMES: Record<Locale, string> = { uz: "Oʻzbekcha", ru: "Русский", en: "English" };
+export const LANGUAGE_NAMES: Record<Locale, string> = { uz: "Oʻzbekcha", ru: "Русский", en: "English" };
 /** The menu lists them the way the shop's shoppers read: Uzbek first. */
-const LANGUAGE_ORDER: Locale[] = ["uz", "ru", "en"].filter((l): l is Locale => (locales as readonly string[]).includes(l));
+export const LANGUAGE_ORDER: Locale[] = ["uz", "ru", "en"].filter((l): l is Locale => (locales as readonly string[]).includes(l));
 
 function MenuIcon() {
   return (
@@ -100,7 +101,7 @@ function Panel({ open, onClose, title, children }: { open: boolean; onClose: () 
 
 /** Whether the shop has marked-down goods to lead to; asked once per page load, and only by a bar that shows the way. */
 let dealsJob: Promise<boolean> | null = null;
-function useHasDeals(asked: boolean): boolean {
+export function useHasDeals(asked: boolean): boolean {
   const [has, setHas] = useState(false);
   useEffect(() => {
     if (!asked) return;
@@ -162,9 +163,10 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
   const name = info?.name ?? null;
   const inkLogo = useInkLogo(isLogoOnly(info) ? info?.logo : null);
   const mark = <ShopMark info={info} logoClassName="javon-logo-img" className="javon-wordmark" />;
-  const shopBar = useSohaLook()?.shopBar === true;
+  const look = useSohaLook();
+  const shopBar = look?.shopBar === true;
   const terms = useDeliveryLine(info);
-  const deals = useHasDeals(shopBar);
+  const deals = useHasDeals(look?.deals === true);
   // A shop bar cuts the row where it ends (its CSS); the menu has them all.
   const top = categories.slice(0, shopBar ? 8 : 3);
   const close = () => setPanel(null);

@@ -3,11 +3,11 @@
 /* eslint-disable @next/next/no-img-element -- shop photos come from whatever host the shop's storage uses */
 
 import Link from "@/app/components/ShopLink";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { usePrice } from "@/hooks/usePrice";
 import { useTranslations } from "@/hooks/useTranslations";
 import { formatAmount } from "@/lib/format";
-import { usePhotoPlace, usePhotoTone } from "@/lib/photo-ground";
+import { usePhotoTone } from "@/lib/photo-ground";
 import { discountLabel, discountPercent } from "@/lib/product-badges";
 import { AddControl, CartCount } from "../../AddControl";
 import { HomeCard, type HomeCategory, type HomeProduct, type HomeSection } from "../../HomeContent";
@@ -16,6 +16,7 @@ import { CardPhoto, type CardModel } from "../../ProductCard";
 import { SearchInput } from "../../SearchInput";
 import { StatePanel } from "../../StatePanel";
 import { BoxIcon, PlusIcon } from "../../icons/ShopIcons";
+import { Filled } from "../Filled";
 import { CoverImg, DEALS_HREF, SohaAbout, categoryHref, dealsOf, focus, useShopFace, type HomeProps, type IntroProps, type SohaParts } from "../parts";
 import { JavonBanners } from "./javon-banners";
 
@@ -80,37 +81,6 @@ function nameWidth(name: string): number {
 const NAME_AT = { phone: "base", wide: "corner" } as const;
 const NAME_AT_TRIO = { phone: "base", wide: "first" } as const;
 const LINE_AT = { phone: "foot", wide: "foot" } as const;
-
-/** How much of a flat-ground photo its place may cut: more, and it would take the product too. */
-const CUT = 0.2;
-
-/**
- * A photo that fills its place. One on a flat ground that would lose more than
- * its ground there (a square packshot in an upright place) stands whole on the
- * theme's tile instead.
- */
-function Filled({ src, lazy = true }: { src: string; lazy?: boolean }) {
-  const ref = useRef<HTMLImageElement>(null);
-  const flat = usePhotoPlace(src) === false;
-  const [whole, setWhole] = useState(false);
-  useEffect(() => {
-    const img = ref.current;
-    if (!flat || !img) return;
-    const look = () => {
-      const place = img.clientWidth / img.clientHeight;
-      const photo = img.naturalWidth / img.naturalHeight;
-      if (place > 0 && photo > 0) setWhole(1 - Math.min(place / photo, photo / place) > CUT);
-    };
-    look();
-    img.addEventListener("load", look);
-    window.addEventListener("resize", look);
-    return () => {
-      img.removeEventListener("load", look);
-      window.removeEventListener("resize", look);
-    };
-  }, [flat, src]);
-  return <img ref={ref} src={src} alt="" loading={lazy ? "lazy" : "eager"} decoding="async" draggable={false} data-packshot={whole || undefined} />;
-}
 
 /**
  * The first screen: the cover, or three products side by side, with the

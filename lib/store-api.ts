@@ -32,6 +32,9 @@ export interface StoreProduct {
   /** The gallery's second photo; only in lists, null when there is none, absent on
    *  a backend that predates it. */
   image2?: string | null;
+  /** The gallery's first few photos, the main one first; only in lists, absent on
+   *  a backend that predates it. */
+  photos?: string[];
   categoryId: string | null;
   quantity: number;
   quantityType: string | null;

@@ -6,25 +6,20 @@ import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTelegram } from "@/context/TelegramContext";
 import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
-import { isWeighed, usePrice, type QuantityType } from "@/hooks/usePrice";
-import { summarizeCart, useCart, useCartQty, useProductCartQty } from "@/lib/cart-store";
+import { isWeighed, usePrice } from "@/hooks/usePrice";
+import { useProductPicks } from "@/hooks/useProductPicks";
+import { summarizeCart, useCart } from "@/lib/cart-store";
 import type { CatalogProduct } from "@/lib/catalog-pages";
 import { formatAmount } from "@/lib/format";
 import { discountLabel, discountPercent } from "@/lib/product-badges";
-import type { OptionChoice, OptionGroup } from "@/lib/product-options";
-import {
-  canPick,
-  initialPicks,
-  pickValue,
-  pickedVariant,
-  type Picked,
-  type ProductVariant,
-} from "@/lib/product-variants";
-import { onOrderLabel, stockOf } from "@/lib/stock";
+import type { OptionGroup } from "@/lib/product-options";
+import type { ProductViewProduct } from "@/lib/product-view";
+import { onOrderLabel } from "@/lib/stock";
 import type { StoreInfo } from "@/lib/store-api";
 import { askPriceHref, sellerChatHref } from "@/lib/store-contacts";
 import { trackViewItem } from "@/lib/tracking";
-import { AddControl, PRIMARY_PILL_LG } from "./AddControl";
+import { AddControl } from "./AddControl";
+import { AskPriceButton } from "./AskPriceButton";
 import { BackButton, useBackFallback } from "./BackButton";
 import { PlatformCredit } from "./PlatformCredit";
 import { ProductCard } from "./ProductCard";
@@ -33,35 +28,10 @@ import { ClockIcon } from "./icons/DeliveryIcons";
 import { useFulfilmentLines } from "./shop-facts";
 import { BagIcon, BoxIcon, ChatIcon, ChevronRightIcon } from "./icons/ShopIcons";
 import { sohaGrid } from "./soha/classes";
+import { QatorProduct } from "./soha/looks/qator-product";
 import { themedGrid, themedTitle } from "./themes/classes";
 
-export type ProductViewProduct = {
-  id: string;
-  name: string;
-  price: number;
-  image: string | null;
-  /** Every photo, main one first; absent when the shop gave only `image`. */
-  images?: string[];
-  quantity: number;
-  quantityType: QuantityType;
-  /** Taken on order: with no stock it says "Buyurtmaga" and can still be added. */
-  preorder?: boolean;
-  /** Free text after that label ("15–20 kun"). */
-  leadTime?: string | null;
-  /** Choice groups, already normalised (lib/product-options). */
-  options?: OptionGroup[];
-  /** Stock per size: one per combination the shop has, each a cart id of its own. */
-  variants?: ProductVariant[] | null;
-  /** The sizes sell at different prices; `price` is the lowest. */
-  priceFrom?: boolean;
-  /** Plain text; line breaks are kept. */
-  description?: string | null;
-  /** The price it was marked down from; null when there is no markdown. */
-  oldPrice?: number | null;
-  /** The shop's flags; one of them is shown above the name. */
-  isNew?: boolean;
-  popular?: boolean;
-};
+export type { ProductViewProduct };
 
 export type RelatedProducts = {
   /** "category": the product's own category. "shop": anything else the shop
@@ -85,27 +55,27 @@ export function categoryHref(categoryId: string | null | undefined) {
   return categoryId ? `/catalog?category=${encodeURIComponent(categoryId)}` : "/catalog";
 }
 
-/**
- * The product page body: the photo, then what the shopper decides on (name,
- * price, the rare stock warning, the choices), the one action with how the
- * order reaches them right under it, then the description and more from the
- * same shelf. The server page fetches; this
- * renders, so every string is localised.
- */
-export function ProductView({
-  product,
-  category: givenCategory,
-  categoryId,
-  related,
-  info,
-}: {
+export type ProductViewProps = {
   product: ProductViewProduct;
   /** The product's category, when it has one and its name is known. */
   category: { id: string; name: string } | null;
   categoryId: string | null;
   related: RelatedProducts | null;
   info: StoreInfo | null;
-}) {
+};
+
+/** The product page body, in the theme's own layout where it has one (lib/soha-looks `wall`). */
+export function ProductView(props: ProductViewProps) {
+  return useSohaLook()?.wall ? <QatorProduct {...props} /> : <ProductPage {...props} />;
+}
+
+/**
+ * The photo, then what the shopper decides on (name, price, the rare stock
+ * warning, the choices), the one action with how the order reaches them right
+ * under it, then the description and more from the same shelf. The server page
+ * fetches; this renders, so every string is localised.
+ */
+function ProductPage({ product, category: givenCategory, categoryId, related, info }: ProductViewProps) {
   const { t } = useTranslations();
   const [category = null] = useCategoryNames(useMemo(() => (givenCategory ? [givenCategory] : []), [givenCategory]));
   const { parts, partsFrom } = usePrice();
@@ -114,52 +84,11 @@ export function ProductView({
   const { isTelegram } = useTelegram();
   const fulfilment = useFulfilmentLines(info);
 
-  // One value per group, picked on chips. A group with a single value needs
-  // no tap. The cart line is the product plus these choices, so another size
-  // is another line with its own count.
-  const groups = product.options ?? [];
-  const variants = product.variants ?? null;
-  const [picked, setPicked] = useState<Picked>(() =>
-    variants
-      ? initialPicks(variants, groups, product.id, product.preorder === true)
-      : Object.fromEntries(groups.filter((g) => g.values.length === 1).map((g) => [g.name, g.values[0]]))
-  );
-  // With stock per size, the picks name a product of its own: its price,
-  // stock and photo take over, and it goes in the cart under its own id.
-  const size = variants ? pickedVariant(variants, picked) : null;
-  // The group the shopper was asked for after tapping Add without it.
-  const [asked, setAsked] = useState<string | null>(null);
+  const picks = useProductPicks(product);
+  const { groups, picked, size, asked, choices, lineId, lineChoices, productQty, pick, gone, max, soldOut, lowStock, onOrder, price, oldPrice, lineMax, atCap } = picks;
   const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const firstMissing = groups.find((g) => !picked[g.name])?.name ?? null;
-  // While a choice is missing this matches no stored line (its value is
-  // empty), so the control shows Add and `beforeAdd` asks for the choice.
-  const choices: OptionChoice[] | undefined =
-    groups.length > 0 ? groups.map((g) => ({ name: g.name, value: picked[g.name] ?? "" })) : undefined;
-  const lineId = size?.id ?? product.id;
-  const lineChoices = size ? undefined : choices;
-  const qty = useCartQty(lineId, lineChoices);
-  const ownQty = useProductCartQty(lineId);
-  const cartLines = useCart();
-  const cart = summarizeCart(cartLines);
-  // What of this product is in the cart, whatever the size.
-  const productQty = variants
-    ? cartLines.reduce((n, l) => (variants.some((v) => v.id === l.id) ? n + l.qty : n), 0)
-    : ownQty;
-
-  const pick = (group: string, value: string) => {
-    setPicked((prev) =>
-      variants
-        ? pickValue(variants, groups, prev, group, value, product.preorder === true)
-        : { ...prev, [group]: value }
-    );
-    if (asked === group) setAsked(null);
-  };
-  const beforeAdd = () => {
-    if (!firstMissing) return true;
-    setAsked(firstMissing);
-    groupRefs.current[firstMissing]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    return false;
-  };
+  const cart = summarizeCart(useCart());
+  const beforeAdd = () => picks.ready((group) => groupRefs.current[group]?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
 
   const backHref = categoryHref(categoryId);
   useBackFallback(backHref);
@@ -167,13 +96,10 @@ export function ProductView({
   // Ad trackers (REKLAMA-KUZATUV.md §2): this product was viewed.
   useEffect(() => { trackViewItem({ id: product.id, name: product.name, price: product.price }); }, [product.id, product.name, product.price]);
 
-  const { max, soldOut, lowStock, onOrder } = stockOf(size ? size.quantity : product.quantity, product.preorder);
   const weighed = isWeighed(product.quantityType);
   const unit = weighed ? t("common.unitKg") : null;
   // No price: the shop keeps prices in its DMs. The price slot says so and
   // "Narxini soʼrash" stands where the add button would.
-  const price = size?.price ?? product.price;
-  const oldPrice = size ? size.oldPrice : product.oldPrice;
   const priceless = price <= 0;
   const { amount, suffix } = priceless
     ? { amount: t("product.priceOnRequest"), suffix: "" }
@@ -182,10 +108,6 @@ export function ProductView({
       : parts(price, product.quantityType);
   // Whether that question has anywhere to go; without it there is no action.
   const canAsk = priceless && askPriceHref(info, "") !== null;
-  // Stock is per product, not per choice: what the other lines of this
-  // product hold is not available to this one.
-  const lineMax = max - (ownQty - qty);
-  const atCap = ownQty > 0 && ownQty >= max && Number.isFinite(max);
   const description = product.description?.trim() || null;
   const chatHref = sellerChatHref(info);
   const photos = product.images?.length ? product.images : product.image ? [product.image] : [];
@@ -315,10 +237,7 @@ export function ProductView({
                   value={picked[group.name] ?? null}
                   asked={asked === group.name}
                   onPick={(value) => pick(group.name, value)}
-                  soldOut={(value) =>
-                    variants !== null &&
-                    !canPick(variants, groups, picked, group.name, value, product.preorder === true)
-                  }
+                  soldOut={(value) => gone(group.name, value)}
                   containerRef={(el) => {
                     groupRefs.current[group.name] = el;
                   }}
@@ -447,6 +366,7 @@ export function ProductView({
                 price={p.price}
                 image={p.image}
                 image2={p.image2}
+                photos={p.photos}
                 quantity={p.quantity}
                 quantityType={p.quantityType}
                 preorder={p.preorder}
@@ -512,53 +432,6 @@ export function ProductView({
         </>
       )}
     </>
-  );
-}
-
-/**
- * "Narxini soʼrash" in the add button's place, for a product with no price:
- * the seller's Telegram with the question already typed (the product, the
- * picked choices, a link to this page), or their Instagram DM, or a call.
- * Nothing when the shop gave no way to reach it. The order does not reach
- * the shop's orders; the seller answers in the chat.
- */
-function AskPriceButton({
-  info,
-  name,
-  choices,
-}: {
-  info: StoreInfo | null;
-  name: string;
-  choices: OptionChoice[] | undefined;
-}) {
-  const { t } = useTranslations();
-  const question = (link?: string) => {
-    const values = (choices ?? []).map((c) => c.value).filter(Boolean);
-    const text = t("product.askPriceMessage")
-      .replace("{name}", name)
-      .replace("{options}", values.length ? ` (${values.join(", ")})` : "");
-    return link ? `${text}\n${link}` : text;
-  };
-  const href = askPriceHref(info, question());
-  if (!href) return null;
-  const web = href.startsWith("https:");
-  return (
-    <a
-      href={href}
-      target={web ? "_blank" : undefined}
-      rel={web ? "noopener noreferrer" : undefined}
-      // The page's address goes with the question, read on the tap: the
-      // server render has no window. Origin and path only, since inside
-      // Telegram the hash carries the shopper's sign-in data.
-      onClick={(e) => {
-        const withLink = askPriceHref(info, question(`${window.location.origin}${window.location.pathname}`));
-        if (withLink) e.currentTarget.href = withLink;
-      }}
-      className={PRIMARY_PILL_LG}
-    >
-      <ChatIcon className="h-5 w-5" strokeWidth={2} />
-      {t("product.askPrice")}
-    </a>
   );
 }
 

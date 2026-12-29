@@ -69,6 +69,8 @@ const PLACES = {
   foot: [0.5, 0.68, 0.86, 1],
   /** A caption along the bottom, over a shade of its own. */
   shade: [0.05, 0.95, 0.72, 1],
+  /** One line low in the middle of a cover, over a shade of its own (Qator). */
+  line: [0.22, 0.78, 0.72, 1],
 } as const;
 const DARK = 80; // of 255: ink is lost on a pixel darker than this
 // Ink over more dark than this loses part of its letters. A wide cover has the
@@ -96,6 +98,7 @@ function toneOf({ data, w, h }: Pixels, part: PhotoPart): PhotoTone {
   tones.sort((a, b) => a - b);
   const middle = tones[tones.length >> 1] ?? 0;
   if (part === "shade") return middle < PALE ? "white" : "apart";
+  if (part === "line" && middle < PALE) return "white";
   if (middle < LIGHT) return "white";
   // Letters this large are read over anything but their own colour.
   if (part in LOST) return tones.filter((v) => v < DARK).length > tones.length * LOST[part as keyof typeof LOST] ? "white" : "ink";

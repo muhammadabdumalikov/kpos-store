@@ -54,6 +54,7 @@ function toHomeProduct(p: StoreProduct): HomeProduct {
     price,
     image: p.image ?? undefined,
     image2: p.image2 ?? null,
+    photos: p.photos,
     quantity: p.quantity,
     quantityType: p.quantityType,
     // Online seller (ONLAYN-SOTUVCHI.md): sold before it is in stock, and a
@@ -172,7 +173,7 @@ export default async function Home() {
     Promise.all(uncovered.map((c) => settle(getStoreProducts({ category: c.id, limit: 1, slug })))),
     Promise.all(toCount.map((c) => settle(getStoreProducts({ category: c.id, limit: 1, slug })))),
     // The marked-down goods may be old stock, far from the newest on this page.
-    soha && SOHA_LOOKS[soha].shopBar && shelves.length > 0 ? settle(getStoreProducts({ sale: true, limit: SHELF_PRODUCTS, slug })) : null,
+    soha && SOHA_LOOKS[soha].deals && shelves.length > 0 ? settle(getStoreProducts({ sale: true, limit: SHELF_PRODUCTS, slug })) : null,
   ]);
   for (const res of [...results, ...lookups]) {
     if (res.status === "fulfilled") notePhotos(dress(res.value.products));

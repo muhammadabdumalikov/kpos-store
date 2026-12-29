@@ -1,0 +1,8 @@
+inter-round-latin.woff2, inter-round-cyrillic.woff2
+
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+SIL Open Font License, Version 1.1: the text in OFL.txt beside this file.
+
+Made from Inter 4.001 (variable): the letters the storefront needs, weights
+400 to 600, and the one-storey "a" (feature cv11) in the place of the usual
+one. The outlines are unchanged.

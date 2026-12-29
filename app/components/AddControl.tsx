@@ -85,6 +85,7 @@ export function AddControl({
   shape = "pill",
   glyph = "plus",
   words,
+  aside,
   options,
   beforeAdd,
 }: {
@@ -105,6 +106,8 @@ export function AddControl({
   glyph?: "plus" | "bag";
   /** The add button's words, for a theme that says it its own way; the tone's otherwise. */
   words?: string;
+  /** Said at the far end of the pill's add button and its stepper (Qator's phone: the price). */
+  aside?: string;
   /** The choices this line is for; omit for a product without options. */
   options?: OptionChoice[];
   /** Asked before a new line is added; returning false cancels the add (the
@@ -215,6 +218,7 @@ export function AddControl({
       >
         <PlusIcon className={s.icon} strokeWidth={2.2} />
         {label}
+        {aside && <span className="ml-auto whitespace-nowrap tabular-nums">{aside}</span>}
       </button>
     );
   }

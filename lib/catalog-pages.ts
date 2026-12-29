@@ -23,6 +23,7 @@ export type CatalogProduct = {
   categoryId: string | null;
   image?: string;
   image2?: string | null;
+  photos?: string[];
   quantity: number;
   quantityType: string | null;
   /** Taken on order: never sold out, the card says "Buyurtmaga" instead. */
@@ -49,6 +50,7 @@ export function toCatalogProduct(p: StoreProduct): CatalogProduct {
     categoryId: p.categoryId ?? null,
     image: p.image ?? undefined,
     image2: p.image2 ?? null,
+    photos: p.photos,
     quantity: p.quantity,
     quantityType: p.quantityType,
     preorder: p.preorder === true,
