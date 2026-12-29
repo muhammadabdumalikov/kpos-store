@@ -29,6 +29,9 @@ export interface StoreProduct {
   /** The whole gallery, main photo first; only on the single-product
    *  endpoint, and absent on a backend that predates it. */
   images?: string[] | null;
+  /** The gallery's second photo; only in lists, null when there is none, absent on
+   *  a backend that predates it. */
+  image2?: string | null;
   categoryId: string | null;
   quantity: number;
   quantityType: string | null;
@@ -90,6 +93,8 @@ export async function getStoreProducts(options?: {
   category?: string;
   search?: string;
   sort?: string;
+  /** Only marked-down products. A backend that predates it returns everything. */
+  sale?: boolean;
   page?: number;
   limit?: number;
   slug?: string | null;
@@ -99,6 +104,7 @@ export async function getStoreProducts(options?: {
   if (options?.category) params.set("category", options.category);
   if (options?.search) params.set("search", options.search);
   if (options?.sort && options.sort !== "new") params.set("sort", options.sort);
+  if (options?.sale) params.set("sale", "1");
   if (options?.page) params.set("page", String(options.page));
   if (options?.limit) params.set("limit", String(options.limit));
   withStore(params, options?.slug);

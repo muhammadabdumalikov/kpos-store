@@ -21,7 +21,7 @@ import { redirect } from "next/navigation";
 import { isMenu } from "../../lib/menu";
 import uz from "../../i18n/messages/uz.json";
 
-type CatalogParams = { searchParams: Promise<{ category?: string; sort?: string; q?: string }> };
+type CatalogParams = { searchParams: Promise<{ category?: string; sort?: string; q?: string; sale?: string }> };
 
 /**
  * The category's name (or "Katalog") in front of the shop's name. One
@@ -29,7 +29,8 @@ type CatalogParams = { searchParams: Promise<{ category?: string; sort?: string;
  * the canonical, and search results are not indexed at all.
  */
 export async function generateMetadata({ searchParams }: CatalogParams): Promise<Metadata> {
-  const { category, q } = await searchParams;
+  const { category, q, sale } = await searchParams;
+  if (sale === "1") return { title: uz.home.deals, robots: { index: false, follow: true } };
   if ((q ?? "").trim()) return { title: uz.nav.catalog, robots: { index: false, follow: true } };
   if (!category) return { title: uz.nav.catalog, alternates: { canonical: "/catalog" } };
   const slug = await getStoreSlugServer();
@@ -43,9 +44,11 @@ export async function generateMetadata({ searchParams }: CatalogParams): Promise
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; sort?: string; q?: string }>;
+  searchParams: Promise<{ category?: string; sort?: string; q?: string; sale?: string }>;
 }) {
-  const { category, sort, q } = await searchParams;
+  const { category, sort, q, sale } = await searchParams;
+  // The marked-down goods, where a theme's red block leads (lib/soha-looks `shopBar`).
+  const onlySale = sale === "1";
   const sortValue: SortValue = SORT_VALUES.includes(sort as SortValue) ? (sort as SortValue) : DEFAULT_SORT;
   const query = (q ?? "").trim();
   const slug = await getStoreSlugServer();
@@ -61,6 +64,7 @@ export default async function CatalogPage({
       category: requestCategory || undefined,
       search: query || undefined,
       sort: sortValue,
+      sale: onlySale,
       page: 1,
       limit: CATALOG_PAGE_SIZE,
       slug,
@@ -80,7 +84,7 @@ export default async function CatalogPage({
   // home page's sample cards.
   const preview = await getThemePreview();
   const sampled =
-    preview !== null && productsRes.status === "fulfilled" && productsRes.value.total === 0 && !requestCategory && !query;
+    preview !== null && productsRes.status === "fulfilled" && productsRes.value.total === 0 && !requestCategory && !query && !onlySale;
   const found =
     productsRes.status === "fulfilled" ? (preview ? withDemoPictures(productsRes.value.products, preview) : productsRes.value.products) : [];
   const products: CatalogProduct[] = (sampled ? sampleProducts(preview) : found).map(toCatalogProduct);
@@ -106,6 +110,7 @@ export default async function CatalogPage({
           requestCategory={requestCategory}
           sort={sortValue}
           query={query}
+          sale={onlySale}
           failed={failed}
         />
         <PlatformCredit store={info} phone />

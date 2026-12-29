@@ -60,6 +60,7 @@
     "contactsAria": "Связь с магазином",
     "about": "О магазине",
     "deals": "Скидки",
+    "dealsUpTo": "до {p}",
     "sections": "Разделы",
     "catalog": "Каталог",
     "shipFree": "Доставка бесплатно",

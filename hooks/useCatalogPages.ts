@@ -35,6 +35,7 @@ export function useCatalogPages({
   category,
   sort,
   query,
+  sale = false,
 }: {
   initialProducts: CatalogProduct[];
   initialTotal: number;
@@ -42,11 +43,13 @@ export function useCatalogPages({
   category: string;
   sort: string;
   query: string;
+  /** Only marked-down products (`?sale=1`). */
+  sale?: boolean;
 }) {
   // The slug only exists in the browser; on the server render the cache is
   // never consulted, so a null slug there changes nothing.
   const [key] = useState(() =>
-    catalogQueryKey({ slug: getStoreSlugClient(), category, sort, query })
+    catalogQueryKey({ slug: getStoreSlugClient(), category, sort, query, sale })
   );
   const preview = usePreviewTheme();
 
@@ -125,6 +128,7 @@ export function useCatalogPages({
         category: category || undefined,
         search: query || undefined,
         sort,
+        sale,
         page,
         limit: CATALOG_PAGE_SIZE,
         slug: getStoreSlugClient(),
@@ -156,7 +160,7 @@ export function useCatalogPages({
     } finally {
       if (inflight.current === controller) inflight.current = null;
     }
-  }, [category, query, sort, preview]);
+  }, [category, query, sort, sale, preview]);
 
   return {
     products: list.products,

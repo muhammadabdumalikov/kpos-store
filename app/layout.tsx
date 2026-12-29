@@ -27,6 +27,7 @@ import {
   geologica,
   gilroy,
   golos,
+  interTight,
   jetbrainsMono,
   libreBodoni,
   literata,
@@ -166,6 +167,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   javon: `${robotoFlexLatin.variable} ${robotoFlexCyrillic.variable} ${geist.variable}`,
   sopol: `${prata.variable} ${geist.variable}`,
   xonadon: `${montserrat.variable} ${libreBodoni.variable} ${playfair.variable}`,
+  rasta: interTight.variable,
 };
 
 export default async function RootLayout({

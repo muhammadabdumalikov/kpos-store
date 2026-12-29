@@ -37,6 +37,7 @@ export function CatalogView({
   requestCategory,
   sort,
   query,
+  sale = false,
   failed,
 }: {
   categories: { id: string; name: string }[];
@@ -50,6 +51,8 @@ export function CatalogView({
   requestCategory: string;
   sort: SortValue;
   query: string;
+  /** Only marked-down products: a chip of its own while they are listed. */
+  sale?: boolean;
   failed: boolean;
 }) {
   const { t } = useTranslations();
@@ -62,10 +65,12 @@ export function CatalogView({
     const c = next.category ?? category;
     const s = next.sort ?? sort;
     const q = next.q ?? query;
+    const d = next.sale ?? sale;
     const p = new URLSearchParams();
     if (c) p.set("category", c);
     if (s && s !== DEFAULT_SORT) p.set("sort", s);
     if (q) p.set("q", q);
+    if (d) p.set("sale", "1");
     const qs = p.toString();
     startTransition(() => router.push(keep(qs ? `/catalog?${qs}` : "/catalog"), { scroll: false }));
   };
@@ -73,7 +78,9 @@ export function CatalogView({
   const categoryName = category ? categories.find((c) => c.id === category)?.name : undefined;
   const heading = query
     ? t("catalog.searchTitle").replace("{q}", query)
-    : categoryName ?? t("catalog.title");
+    : categoryName ?? (sale ? t("home.deals") : t("catalog.title"));
+  // Another chip, "Hammasi" too, is another list and leaves the markdowns.
+  const chips = sale ? [{ id: SALE_CHIP, name: t("home.deals") }, ...categories] : categories;
 
   if (failed) {
     return (
@@ -111,21 +118,26 @@ export function CatalogView({
         {heading}
       </h1>
 
-      {categories.length > 0 && (
+      {chips.length > 0 && (
         <div className="lg:mt-3">
-          <CategoryChips categories={categories} current={category} onSelect={(id) => go({ category: id })} />
+          <CategoryChips
+            categories={chips}
+            current={sale ? SALE_CHIP : category}
+            onSelect={(id) => id !== SALE_CHIP && go({ category: id, sale: false })}
+          />
         </div>
       )}
 
       <CatalogResults
         // A new query (chip, sort, search, Back to another one) is a new list.
-        key={`${requestCategory}|${sort}|${query}`}
+        key={`${requestCategory}|${sort}|${query}|${sale}`}
         initialProducts={initialProducts}
         initialTotal={initialTotal}
         category={category}
         requestCategory={requestCategory}
         sort={sort}
         query={query}
+        sale={sale}
         pending={pending}
         go={go}
       />
@@ -133,7 +145,10 @@ export function CatalogView({
   );
 }
 
-type Go = (next: { category?: string; sort?: SortValue; q?: string }) => void;
+type Go = (next: { category?: string; sort?: SortValue; q?: string; sale?: boolean }) => void;
+
+/** The markdowns' chip; no category has such an id. */
+const SALE_CHIP = "sale";
 
 /** Count, sort and the product grid for one query, paging included. */
 function CatalogResults({
@@ -143,6 +158,7 @@ function CatalogResults({
   requestCategory,
   sort,
   query,
+  sale,
   pending,
   go,
 }: {
@@ -152,6 +168,7 @@ function CatalogResults({
   requestCategory: string;
   sort: SortValue;
   query: string;
+  sale: boolean;
   pending: boolean;
   go: Go;
 }) {
@@ -164,6 +181,7 @@ function CatalogResults({
     category: requestCategory,
     sort,
     query,
+    sale,
   });
 
   let empty: React.ReactNode = null;
@@ -181,13 +199,13 @@ function CatalogResults({
           }
         />
       );
-    } else if (category) {
+    } else if (category || sale) {
       empty = (
         <StatePanel
           icon={<BoxIcon className="h-7 w-7" />}
           title={t("catalog.emptyCategoryTitle")}
           action={
-            <button type="button" onClick={() => go({ category: "" })} className={pillSecondary}>
+            <button type="button" onClick={() => go({ category: "", sale: false })} className={pillSecondary}>
               {t("home.allProducts")}
             </button>
           }
@@ -240,6 +258,7 @@ function CatalogResults({
                   name={p.name}
                   price={p.price}
                   image={p.image}
+                  image2={p.image2}
                   quantity={p.quantity}
                   quantityType={p.quantityType}
                   preorder={p.preorder}

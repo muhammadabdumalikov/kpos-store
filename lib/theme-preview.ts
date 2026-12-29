@@ -60,7 +60,7 @@ const DEMO_GROUNDS = new Set([
 
 /** The stand-in photo for a card that has none, in the previewed theme. */
 export function demoPicture(theme: string): string {
-  if (theme === "javon") return "/theme-media/javon/pair-krem.webp";
+  if (theme === "javon" || theme === "rasta") return "/theme-media/javon/pair-krem.webp";
   if (theme === "xonadon") return "/theme-media/xonadon/item-kettle.webp";
   return `/theme-demo/${DEMO_GROUNDS.has(theme) ? theme : "white"}.webp`;
 }
@@ -75,7 +75,7 @@ const SAMPLE_PRICES = [45_000, 89_000, 120_000, 65_000, 150_000, 38_000, 210_000
 
 const SAMPLE_ID = "sample-";
 
-type Sample = { name: string; price: number; image: string; sizes?: string[] };
+type Sample = { name: string; price: number; image: string; image2?: string; sizes?: string[] };
 
 const pair = (picture: string) => `/theme-media/javon/pair-${picture}.webp`;
 const item = (picture: string) => `/theme-media/xonadon/item-${picture}.webp`;
@@ -83,7 +83,8 @@ const item = (picture: string) => `/theme-media/xonadon/item-${picture}.webp`;
 /**
  * A theme made for one trade shows that trade's goods: pairs in Javon's sneaker
  * shop, appliances in Xonadon's. All our own and unbranded, in the order
- * lib/theme-media names them.
+ * lib/theme-media names them. Rasta opens on its first three photos: the two
+ * worn or lying somewhere stand first.
  */
 const TRADE_SAMPLES: Record<string, Sample[]> = {
   javon: [
@@ -92,6 +93,13 @@ const TRADE_SAMPLES: Record<string, Sample[]> = {
     { name: "Toʻq koʻk zamsh kedi", price: 520_000, image: pair("zamsh"), sizes: ["38", "39", "40", "41"] },
     { name: "Oq charm kedi, yashil tovonli", price: 580_000, image: pair("kort"), sizes: ["36", "37", "38", "39", "40"] },
     { name: "Baland qoʻnjli bordo kedi", price: 610_000, image: pair("baland"), sizes: ["37", "38", "39", "40"] },
+  ],
+  rasta: [
+    { name: "Toʻq koʻk zamsh kedi", price: 520_000, image: "/theme-media/javon/steps.webp", image2: pair("zamsh"), sizes: ["38", "39", "40", "41"] },
+    { name: "Baland qoʻnjli bordo kedi", price: 610_000, image: pair("baland"), sizes: ["37", "38", "39", "40"] },
+    { name: "Oq charm kedi, yashil tovonli", price: 580_000, image: "/theme-media/javon/court.webp", image2: pair("kort"), sizes: ["36", "37", "38", "39", "40"] },
+    { name: "Krem yugurish krossovkasi", price: 690_000, image: pair("krem"), sizes: ["39", "40", "41", "42", "43"] },
+    { name: "Qora trekking krossovkasi", price: 840_000, image: pair("tun"), sizes: ["40", "41", "42", "43", "44"] },
   ],
   xonadon: [
     { name: "Avtomatik kofe mashinasi", price: 7_490_000, image: item("coffee") },
@@ -109,6 +117,7 @@ function tradeSamples(list: Sample[]): StoreProduct[] {
     name: p.name,
     priceOut: String(p.price),
     image: p.image,
+    ...(p.image2 ? { image2: p.image2 } : {}),
     categoryId: null,
     quantity: 5,
     quantityType: null,

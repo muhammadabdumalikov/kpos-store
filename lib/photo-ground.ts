@@ -55,7 +55,26 @@ function isPlace({ data, w, h }: Pixels): boolean {
 }
 
 /** Where the words stand on a photo. */
-export type PhotoPart = "top" | "left" | "bottom";
+export type PhotoPart = "top" | "left" | "bottom" | keyof typeof PLACES;
+
+// Rasta's places, each its part of the photo [x from, x to, y from, y to].
+const PLACES = {
+  /** A name in huge letters low on the photo's left, on a wide screen. */
+  corner: [0.05, 0.5, 0.66, 1],
+  /** The same name on the first of three photos side by side. */
+  first: [0, 1, 0.66, 1],
+  /** The same name on a phone, which loses a wide photo's sides. */
+  base: [0.28, 0.72, 0.72, 1],
+  /** A small line low in the middle. */
+  foot: [0.5, 0.68, 0.86, 1],
+  /** A caption along the bottom, over a shade of its own. */
+  shade: [0.05, 0.95, 0.72, 1],
+} as const;
+const DARK = 80; // of 255: ink is lost on a pixel darker than this
+// Ink over more dark than this loses part of its letters. A wide cover has the
+// most room beside its things, one product's photo the least.
+const LOST = { corner: 0.25, base: 0.2, first: 0.15 } as const;
+const PALE = 205; // of 255: past this a shade turns to grey fog, the caption leaves the photo
 
 /**
  * How words go with a photo: `white` over a shade, `ink` on a light calm part,
@@ -66,7 +85,7 @@ export type PhotoTone = "white" | "ink" | "apart";
 
 function toneOf({ data, w, h }: Pixels, part: PhotoPart): PhotoTone {
   // On a phone a wide photo loses its sides, on a wide screen a tall one its top and bottom.
-  const [x0, x1, y0, y1] = part === "left" ? [0, 0.45, 0.2, 0.85] : part === "top" ? [0.2, 0.8, 0, 0.4] : [0.2, 0.8, 0.55, 1];
+  const [x0, x1, y0, y1] = part in PLACES ? PLACES[part as keyof typeof PLACES] : part === "left" ? [0, 0.45, 0.2, 0.85] : part === "top" ? [0.2, 0.8, 0, 0.4] : [0.2, 0.8, 0.55, 1];
   const tones: number[] = [];
   for (let y = Math.floor(y0 * h); y < y1 * h; y++) {
     for (let x = Math.floor(x0 * w); x < x1 * w; x++) {
@@ -76,7 +95,10 @@ function toneOf({ data, w, h }: Pixels, part: PhotoPart): PhotoTone {
   }
   tones.sort((a, b) => a - b);
   const middle = tones[tones.length >> 1] ?? 0;
+  if (part === "shade") return middle < PALE ? "white" : "apart";
   if (middle < LIGHT) return "white";
+  // Letters this large are read over anything but their own colour.
+  if (part in LOST) return tones.filter((v) => v < DARK).length > tones.length * LOST[part as keyof typeof LOST] ? "white" : "ink";
   if (part === "bottom") return "apart";
   return tones.filter((v) => Math.abs(v - middle) > STEP).length > tones.length * BUSY ? "apart" : "ink";
 }

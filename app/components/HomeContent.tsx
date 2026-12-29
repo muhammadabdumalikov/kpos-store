@@ -22,6 +22,8 @@ export type HomeProduct = {
   name: string;
   price: number;
   image?: string;
+  /** The gallery's second photo, for a theme that shows it under the pointer. */
+  image2?: string | null;
   quantity: number;
   quantityType: string | null;
   /** Taken on order ("Buyurtmaga"), its lead time, and whether it has choices. */
@@ -47,6 +49,7 @@ export function HomeCard({ product: p, sharedLead, variant }: { product: HomePro
       name={p.name}
       price={p.price}
       image={p.image}
+      image2={p.image2}
       quantity={p.quantity}
       quantityType={p.quantityType}
       preorder={p.preorder}
@@ -80,6 +83,7 @@ export function HomeContent({
   hero = null,
   info = null,
   banners = [],
+  deals = null,
 }: {
   categories: HomeCategory[];
   products: HomeProduct[];
@@ -99,6 +103,8 @@ export function HomeContent({
   info?: StoreInfo | null;
   /** The shop's banners, for a trade theme that places them itself. */
   banners?: StoreBanner[];
+  /** The marked-down goods, for a trade theme with a place for them. */
+  deals?: { products: HomeProduct[]; total: number } | null;
 }) {
   const { t } = useTranslations();
   const categories = useCategoryNames(givenCategories);
@@ -141,6 +147,7 @@ export function HomeContent({
         sharedLead={sharedLead}
         counts={counts}
         banners={banners}
+        deals={deals}
       />
     );
   }

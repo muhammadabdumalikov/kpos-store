@@ -19,6 +19,8 @@ type ProductCardProps = {
   name: string;
   price: number;
   image?: string | null;
+  /** The gallery's second photo (trade themes that show it under the pointer). */
+  image2?: string | null;
   /** Stock on hand; 0 or less is sold out. Unknown means "no cap". */
   quantity?: number;
   /** "kg" prices per kilogram; anything else is per piece. */
@@ -99,6 +101,7 @@ export function ProductCard({
   name,
   price,
   image,
+  image2,
   quantity,
   quantityType,
   preorder,
@@ -184,6 +187,7 @@ export function ProductCard({
           pill: pill && { kind: pill.kind, text: pill.text, className: `soha-pill ${cornerPill} ${pill.tone}` },
           stock: soldOut ? "out" : onOrder ? "order" : lowStock ? "low" : "in",
           optionValues: optionValues ?? [],
+          image2: showImage ? (image2 ?? null) : null,
           variant,
         }}
       />
@@ -325,6 +329,8 @@ export type CardModel = {
   stock: "in" | "low" | "order" | "out";
   /** The product's first choice group's values; empty when it has none. */
   optionValues: string[];
+  /** The gallery's second photo; trade themes only. */
+  image2?: string | null;
   /** A second shape the theme's card may take; the theme names and reads it. */
   variant?: string;
 };

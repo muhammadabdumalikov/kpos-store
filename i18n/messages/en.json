@@ -60,6 +60,7 @@
     "contactsAria": "Contact the shop",
     "about": "About the shop",
     "deals": "Deals",
+    "dealsUpTo": "up to {p}",
     "sections": "Departments",
     "catalog": "Catalogue",
     "shipFree": "Free delivery",

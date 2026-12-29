@@ -1,0 +1,834 @@
+/* Rasta: a fashion shop's full range, after Ganni's own shop (the owner's pick
+   of 2026-12-29), drawn anew. Cream paper under a white bar and over a white
+   footer, near-black ink, square corners; red only for marked-down goods.
+   One face, Inter Tight, at 400 and 500; the shop's name on the cover at 600.
+   Small text (14px) and large photos: the photos carry the page.
+   Parts: app/components/soha/looks/rasta.tsx. The frame (bar, menu, footer) is
+   in soha/javon.css, repainted here. */
+:root[data-theme="rasta"] {
+  --font-outfit: 'kpos-apos', var(--font-inter-tight), 'Helvetica Neue', 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --font-head: var(--font-outfit);
+  --color-black: #111111;
+  --color-white: #f7f0e4;
+  --color-gray-25: #fdfaf5;
+  --color-gray-50: #f3ebdd;
+  --color-gray-100: #ece3d4;
+  --color-gray-200: #ddd3c2;
+  --color-gray-300: #c7bba8;
+  --color-gray-400: #968b7b;
+  --color-gray-500: #635c51; /* 5.8:1 on the page */
+  --color-gray-600: #4d473e;
+  --color-gray-700: #37322b;
+  --color-gray-800: #211e1a;
+  --color-gray-900: #111111;
+  --color-gray-950: #080808;
+  --color-page: #f7f0e4;
+  --color-card: #ffffff;
+  --color-panel: #ece3d4;
+  --color-line: #ddd3c2;
+  --color-ink: #111111;
+  --color-muted: #635c51;
+  --color-band: #ffffff;
+  --color-on-band: #111111;
+  --color-spot: #111111;
+  --color-on-spot: #ffffff;
+  --color-error-600: #a3161b;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 600;
+  --r-card: 0px;
+  --r-tile: 0px;
+  --r-ctl: 0px;
+  --r-soft: 0px;
+  --color-primary: #111111;
+  --color-primary-hover: #444444;
+  --color-on-primary: #ffffff;
+  --rasta-tile: #f3f1ed; /* a studio's pale grey, behind every product */
+  --rasta-gap: 10px;
+  --javon-edge: 10px;
+}
+/* Ink for a shop that chose no accent of its own; :where() leaves it no weight. */
+:where(:root[data-theme="rasta"]) {
+  --color-brand-25: #faf8f5;
+  --color-brand-50: #f2efea;
+  --color-brand-100: #e4e0d9;
+  --color-brand-200: #cbc5bb;
+  --color-brand-300: #a79f93;
+  --color-brand-400: #7a7369;
+  --color-brand-500: #38342e;
+  --color-brand-600: #26231f;
+  --color-brand-700: #1b1916;
+  --color-brand-800: #131210;
+  --color-brand-900: #0d0c0b;
+  --color-brand-950: #070706;
+}
+@media (min-width: 900px) {
+  :root[data-theme="rasta"] {
+    --rasta-gap: 20px;
+    /* The page stops growing at 1840px. */
+    --javon-edge: max(20px, calc(50vw - 920px));
+  }
+}
+:root[data-theme="rasta"] body {
+  /* The full-width cover must not push a sideways scroll where the scrollbar takes room. */
+  overflow-x: clip;
+}
+:root[data-theme="rasta"] :is(h1, h2, .font-head) {
+  letter-spacing: -.02em;
+}
+/* The home page and the lists run the width of the window, in line with the bar. */
+:root[data-theme="rasta"] main:has(> .rasta-hero, .soha-grid):not(:has(.product-slide)) {
+  max-width: none;
+  padding-inline: var(--javon-edge);
+}
+/* The shared rows reach the window's edge from a 16px margin; this page's is narrower. */
+@media (max-width: 1023.98px) {
+  :root[data-theme="rasta"] main:has(> .rasta-hero, .soha-grid):not(:has(.product-slide)) .-mx-4 {
+    margin-inline: calc(-1 * var(--javon-edge));
+    padding-inline: var(--javon-edge);
+  }
+}
+:root[data-theme="rasta"] .rasta-bleed {
+  margin-inline: calc(50% - 50vw);
+}
+
+/* ── The frame ───────────────────────────────────────────────────────────── */
+:root[data-theme="rasta"] {
+  --javon-header: 56px;
+}
+@media (min-width: 961px) {
+  :root[data-theme="rasta"] {
+    --javon-header: 60px;
+  }
+}
+:root[data-theme="rasta"] .javon-strip {
+  padding: 9px var(--javon-edge);
+  background: var(--color-panel);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+:root[data-theme="rasta"] .javon-bar,
+:root[data-theme="rasta"] .javon-bar:is([data-over], [data-smoked]) {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* The cover starts under the bar, not behind it. */
+:root[data-theme="rasta"] .javon-bar[data-home] {
+  margin-bottom: 0;
+}
+:root[data-theme="rasta"] .javon-wordmark {
+  font-size: 32px;
+  font-weight: 600;
+  font-stretch: normal;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+:root[data-theme="rasta"] .javon-bar[data-over] .javon-wordmark {
+  opacity: 1;
+}
+:root[data-theme="rasta"] :is(.javon-nav, .javon-orders, .javon-langbtn) {
+  font-size: 14px;
+  font-weight: 400;
+}
+:root[data-theme="rasta"] .javon-icon:is(:hover, *) {
+  border-radius: 0;
+}
+:root[data-theme="rasta"] .javon-icon b {
+  font-weight: 500;
+}
+:root[data-theme="rasta"] .javon-deals {
+  color: var(--color-error-600);
+}
+:root[data-theme="rasta"] .javon-field input[type="search"] {
+  height: 44px;
+  border: 0;
+  background: #f2f0ec;
+  font-size: 14px;
+  font-weight: 400;
+}
+:root[data-theme="rasta"] .javon-field input[type="search"]:focus {
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+:root[data-theme="rasta"] .javon-panel {
+  background: #fff;
+}
+:root[data-theme="rasta"] .javon-panel-head h2 {
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+:root[data-theme="rasta"] .javon-menulinks > :is(a, button) {
+  font-size: 1.25rem;
+  letter-spacing: -.02em;
+}
+@media (min-width: 961px) {
+  :root[data-theme="rasta"] .javon-barin {
+    display: flex;
+    gap: 22px;
+  }
+  :root[data-theme="rasta"] .javon-logo {
+    flex-shrink: 0;
+    max-width: 24vw;
+  }
+  /* One line of links; a category with no room left stays in the menu's list and the catalogue. */
+  :root[data-theme="rasta"] .javon-nav {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    height: 44px;
+    overflow: hidden;
+  }
+  :root[data-theme="rasta"] .javon-nav > * {
+    line-height: 44px;
+    white-space: nowrap;
+  }
+  :root[data-theme="rasta"] .javon-field {
+    display: flex;
+    width: clamp(170px, 15vw, 250px);
+  }
+  :root[data-theme="rasta"] .javon-bar-tools {
+    flex-shrink: 0;
+    gap: 16px;
+  }
+  :root[data-theme="rasta"] .javon-language {
+    margin-right: -6px;
+  }
+  :root[data-theme="rasta"] .javon-finder {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  /* The name first, then the bag, the menu last under the thumb's side. */
+  :root[data-theme="rasta"] .javon-barin > .javon-mobile {
+    order: 3;
+    margin: 0 -8px 0 0;
+  }
+  :root[data-theme="rasta"] .javon-logo {
+    flex: 1;
+    max-width: none;
+  }
+  :root[data-theme="rasta"] .javon-wordmark {
+    font-size: 28px;
+  }
+  :root[data-theme="rasta"] .javon-barin .javon-icon {
+    width: 44px;
+    height: 44px;
+  }
+  :root[data-theme="rasta"] .javon-bar-tools {
+    margin-right: 0;
+  }
+  /* The field stands right under the bar until the cover has scrolled by. */
+  :root[data-theme="rasta"] .javon-bar[data-over] .javon-finder {
+    display: none;
+  }
+}
+:root[data-theme="rasta"] .rasta-find {
+  display: flex;
+  padding: 0 var(--javon-edge) 10px;
+  background: #fff;
+}
+:root[data-theme="rasta"] .rasta-find input[type="search"] {
+  border: 0;
+  background: #f2f0ec;
+  font-size: 16px; /* smaller, and an iPhone zooms the page in */
+  font-weight: 400;
+}
+:root[data-theme="rasta"] .rasta-find input[type="search"]:focus {
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+@media (min-width: 961px) {
+  :root[data-theme="rasta"] .rasta-find {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  :root[data-theme="rasta"] :is(.javon-nav, .javon-footer, .javon-menulinks) :is(a, button):hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  :root[data-theme="rasta"] .javon-orders:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  :root[data-theme="rasta"] .javon-icon:hover {
+    background: transparent;
+  }
+}
+:root[data-theme="rasta"] .javon-footer {
+  border-top: 0;
+  background: #fff;
+  font-size: 14px;
+}
+:root[data-theme="rasta"] .javon-foot-links > * {
+  min-height: 26px;
+}
+
+/* ── The cover, the shop's name on it ────────────────────────────────────── */
+:root[data-theme="rasta"] .rasta-hero {
+  position: relative;
+  display: block;
+}
+:root[data-theme="rasta"] .rasta-stage {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 10px 10px 0;
+  aspect-ratio: 5 / 7;
+  max-height: 74svh;
+  min-height: 380px;
+  background: var(--rasta-tile);
+}
+:root[data-theme="rasta"] .rasta-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="rasta"] .rasta-stage > img:not(:first-child) {
+  display: none;
+}
+:root[data-theme="rasta"] img[data-packshot] {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="rasta"] .rasta-name {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 12px;
+  left: 12px;
+  font-size: min(96px, calc((100vw - 48px) / var(--ems)));
+  font-weight: 600;
+  line-height: .88;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+:root[data-theme="rasta"] .rasta-line {
+  display: block;
+  padding: 12px var(--javon-edge) 0;
+}
+:root[data-theme="rasta"] .rasta-line strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+:root[data-theme="rasta"] .rasta-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-size: 14px;
+}
+:root[data-theme="rasta"] .rasta-go svg {
+  width: 22px;
+  height: 10px;
+  flex-shrink: 0;
+  transition: translate .2s;
+}
+/* Ink on a pale photo, white over a shade on a dark one; unseen until it is known which. */
+:root[data-theme="rasta"] .rasta-hero:not([data-tone]) .rasta-name {
+  opacity: 0;
+}
+:root[data-theme="rasta"] .rasta-name,
+:root[data-theme="rasta"] .rasta-line {
+  transition: opacity .3s;
+}
+:root[data-theme="rasta"] .rasta-hero[data-tone="white"] .rasta-name {
+  color: #fff;
+}
+:root[data-theme="rasta"] .rasta-hero[data-tone="white"] .rasta-stage::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(20 15 10 / .5));
+}
+/* No photo: the name alone, on white. */
+:root[data-theme="rasta"] .rasta-hero[data-kind="plain"] .rasta-stage {
+  aspect-ratio: auto;
+  min-height: 34svh;
+  background: #fff;
+}
+@media (min-width: 900px) {
+  :root[data-theme="rasta"] .rasta-stage {
+    margin: 0;
+    aspect-ratio: auto;
+    height: min(50vw, calc(100svh - var(--javon-header) - 35px));
+    min-height: 480px;
+    max-height: 960px;
+  }
+  :root[data-theme="rasta"] .rasta-hero[data-kind="plain"] .rasta-stage {
+    height: 320px;
+    min-height: 0;
+  }
+  :root[data-theme="rasta"] .rasta-hero[data-kind="trio"] .rasta-stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-hero[data-kind="trio"] .rasta-stage > img {
+    display: block;
+    min-height: 0;
+  }
+  :root[data-theme="rasta"] .rasta-name {
+    right: auto;
+    bottom: 18px;
+    left: calc(var(--javon-edge) - .03em);
+    width: 48vw;
+    font-size: min(11.4vw, 210px, calc(45vw / var(--ems)));
+  }
+  :root[data-theme="rasta"] .rasta-line {
+    position: absolute;
+    z-index: 1;
+    bottom: 14px;
+    left: 50%;
+    max-width: 40vw;
+    padding: 0;
+  }
+  /* Of three photos side by side it stays on the middle one, to its edge. */
+  :root[data-theme="rasta"] .rasta-hero[data-kind="trio"] .rasta-line {
+    max-width: calc(16.66vw - 10px);
+  }
+  :root[data-theme="rasta"] .rasta-line strong {
+    font-size: 18px;
+  }
+  :root[data-theme="rasta"] .rasta-hero:not([data-tone]) .rasta-line {
+    opacity: 0;
+  }
+  :root[data-theme="rasta"] .rasta-hero[data-tone="white"] .rasta-line {
+    color: #fff;
+  }
+  /* The small words would not be read in the name's colour where they stand: they get paper of their own. */
+  :root[data-theme="rasta"] .rasta-hero[data-tone="ink"]:is([data-line="white"], [data-line="apart"]) .rasta-line,
+  :root[data-theme="rasta"] .rasta-hero[data-tone="white"]:is([data-line="ink"], [data-line="apart"]) .rasta-line {
+    bottom: 18px;
+    padding: 10px 16px 6px;
+    background: var(--color-page);
+    color: var(--color-gray-900);
+  }
+}
+
+/* ── Rows of products ────────────────────────────────────────────────────── */
+:root[data-theme="rasta"] .rasta-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 0 8px;
+}
+:root[data-theme="rasta"] .rasta-head h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+:root[data-theme="rasta"] .rasta-head a {
+  flex-shrink: 0;
+  padding: 11px 0;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:root[data-theme="rasta"] .rasta-row {
+  display: flex;
+  gap: var(--rasta-gap);
+  margin-inline: calc(-1 * var(--javon-edge));
+  padding-inline: var(--javon-edge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--javon-edge);
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="rasta"] .rasta-row > li {
+  flex: 0 0 calc(50% - 16px);
+  scroll-snap-align: start;
+}
+/* Two fill a phone's width: nothing to swipe to. */
+:root[data-theme="rasta"] .rasta-row[data-n="2"] > li {
+  flex-basis: calc(50% - var(--rasta-gap) / 2);
+}
+:root[data-theme="rasta"] .rasta-all,
+:root[data-theme="rasta"] .soha-grid {
+  gap: 24px var(--rasta-gap);
+}
+/* A small shop's whole range: one grid on a phone, its odd last card across it. */
+@media (max-width: 899.98px) {
+  :root[data-theme="rasta"] .rasta-all {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-all > .rasta-row {
+    display: contents;
+  }
+  :root[data-theme="rasta"] .rasta-all > .rasta-row:last-child:is([data-n="1"], [data-n="3"]) > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) {
+  :root[data-theme="rasta"] .rasta-head {
+    padding: 38px 0 10px;
+  }
+  :root[data-theme="rasta"] .rasta-head h2 {
+    font-size: 26px;
+  }
+  :root[data-theme="rasta"] .rasta-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  :root[data-theme="rasta"] .rasta-row > li:nth-child(n + 5) {
+    display: none;
+  }
+  :root[data-theme="rasta"] .rasta-row[data-n="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-row:is([data-n="1"], [data-n="2"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-all {
+    display: grid;
+    gap: 36px;
+  }
+  :root[data-theme="rasta"] .soha-grid {
+    row-gap: 36px;
+  }
+}
+
+/* ── The card ────────────────────────────────────────────────────────────── */
+:root[data-theme="rasta"] .rasta-card {
+  position: relative;
+}
+:root[data-theme="rasta"] .rasta-card-body {
+  display: block;
+}
+:root[data-theme="rasta"] .rasta-shot {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-theme="rasta"] .rasta-photo {
+  background: var(--rasta-tile);
+}
+/* The second photo answers the pointer, not a zoom. */
+:root[data-theme="rasta"] .rasta-photo img {
+  transform: none;
+}
+:root[data-theme="rasta"] .rasta-second {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  background: var(--rasta-tile);
+  opacity: 0;
+  transition: opacity .25s;
+}
+:root[data-theme="rasta"] .rasta-second img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="rasta"] .rasta-card:hover .rasta-second[data-ready] {
+  opacity: 1;
+}
+:root[data-theme="rasta"] .rasta-tag {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+:root[data-theme="rasta"] .rasta-tag--sale {
+  padding: 3px 8px;
+  background: var(--color-error-600);
+  color: #fff;
+}
+:root[data-theme="rasta"] .rasta-card h3 {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+:root[data-theme="rasta"] .rasta-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+:root[data-theme="rasta"] :is(.rasta-price s, .rasta-note, .rasta-card[data-sold] .rasta-price) {
+  color: var(--color-muted);
+}
+:root[data-theme="rasta"] .rasta-note {
+  margin-top: 4px;
+  font-size: 13px;
+}
+:root[data-theme="rasta"] .rasta-add {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+:root[data-theme="rasta"] .rasta-add > * {
+  pointer-events: auto;
+}
+:root[data-theme="rasta"] .add-corner {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink);
+  box-shadow: none;
+  color: #fff;
+  transition: background-color .15s;
+}
+:root[data-theme="rasta"] .add-corner svg {
+  stroke-width: 1.5;
+}
+:root[data-theme="rasta"] .add-corner:focus-visible {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+/* How many of it are in the cart, beside the "+". */
+:root[data-theme="rasta"] .rasta-add > span {
+  height: 44px;
+  min-width: 44px;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  :root[data-theme="rasta"] .add-corner:hover {
+    background: #444;
+  }
+  :root[data-theme="rasta"] :is(.rasta-hero, .rasta-big, .rasta-sale-block):hover .rasta-go svg {
+    translate: 5px 0;
+  }
+}
+
+/* ── Large pictures: pairs, and the rest of the categories ───────────────── */
+:root[data-theme="rasta"] .rasta-pair {
+  display: grid;
+  gap: var(--rasta-gap);
+  margin-top: 34px;
+}
+:root[data-theme="rasta"] .rasta-big {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+:root[data-theme="rasta"] .rasta-big-photo {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--rasta-tile);
+}
+:root[data-theme="rasta"] .rasta-big-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="rasta"] .rasta-big-photo img[data-packshot] {
+  object-fit: contain;
+}
+:root[data-theme="rasta"] .rasta-big-words {
+  display: block;
+}
+:root[data-theme="rasta"] .rasta-big-words strong {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+:root[data-theme="rasta"] .rasta-pair[data-words="on"] .rasta-big-photo::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, rgb(20 15 10 / .56));
+}
+:root[data-theme="rasta"] .rasta-pair:not([data-words="under"]) .rasta-big-words {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  left: 14px;
+  color: #fff;
+}
+:root[data-theme="rasta"] .rasta-pair:not([data-words]) .rasta-big-words {
+  opacity: 0;
+}
+:root[data-theme="rasta"] .rasta-pair[data-words="under"] .rasta-big-words {
+  padding: 12px 0 2px;
+}
+:root[data-theme="rasta"] .rasta-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px var(--rasta-gap);
+}
+:root[data-theme="rasta"] .rasta-tiles[data-n="3"] > :last-child {
+  grid-column: 1 / -1;
+}
+:root[data-theme="rasta"] .rasta-tile {
+  display: block;
+}
+:root[data-theme="rasta"] .rasta-tile strong {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+:root[data-theme="rasta"] .rasta-tile small {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+@media (min-width: 900px) {
+  :root[data-theme="rasta"] .rasta-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 44px;
+  }
+  :root[data-theme="rasta"] .rasta-pair:not([data-words="under"]) .rasta-big-words {
+    right: 20px;
+    bottom: 12px;
+    left: 20px;
+  }
+  :root[data-theme="rasta"] .rasta-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-tiles[data-n="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-tiles[data-n="3"] > :last-child {
+    grid-column: auto;
+  }
+  :root[data-theme="rasta"] .rasta-tile strong {
+    font-size: 18px;
+  }
+}
+
+/* ── Marked-down goods ───────────────────────────────────────────────────── */
+:root[data-theme="rasta"] .rasta-sale {
+  display: grid;
+  gap: var(--rasta-gap);
+  margin-top: 40px;
+}
+:root[data-theme="rasta"] .rasta-sale-block {
+  display: flex;
+  min-height: 210px;
+  flex-direction: column;
+  padding: 14px 14px 10px;
+  background: var(--color-error-600);
+  color: #fff;
+}
+:root[data-theme="rasta"] .rasta-sale-block h2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+:root[data-theme="rasta"] .rasta-sale-most {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto;
+}
+:root[data-theme="rasta"] .rasta-sale-block .rasta-go {
+  margin-top: 18px;
+}
+:root[data-theme="rasta"] .rasta-sale-most b {
+  margin-left: -.03em;
+  font-size: min(27vw, 128px);
+  font-weight: 600;
+  line-height: .8;
+  letter-spacing: -.055em;
+  font-variant-numeric: normal;
+}
+:root[data-theme="rasta"] .rasta-sale-block small {
+  font-size: 18px;
+}
+@media (min-width: 900px) {
+  :root[data-theme="rasta"] .rasta-sale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 52px;
+  }
+  :root[data-theme="rasta"] .rasta-sale-block {
+    padding: 20px 20px 14px;
+  }
+  :root[data-theme="rasta"] .rasta-sale-most b {
+    font-size: clamp(96px, 10.4vw, 190px);
+  }
+  :root[data-theme="rasta"] .rasta-sale > .rasta-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme="rasta"] .rasta-sale > .rasta-row > li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* ── Banners, each whole and its words under it ──────────────────────────── */
+:root[data-theme="rasta"] .javon-banners {
+  display: flex;
+  gap: var(--rasta-gap);
+  margin: 44px calc(-1 * var(--javon-edge)) 0;
+  padding-inline: var(--javon-edge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--javon-edge);
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="rasta"] .javon-banner {
+  flex: 0 0 calc(100% - 24px);
+  scroll-snap-align: start;
+}
+:root[data-theme="rasta"] .javon-banners[data-one] .javon-banner {
+  flex-basis: 100%;
+}
+:root[data-theme="rasta"] .javon-banner img {
+  width: 100%;
+  height: auto;
+}
+:root[data-theme="rasta"] .javon-banner :is(strong, span, u) {
+  display: block;
+}
+:root[data-theme="rasta"] .javon-banner strong {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+:root[data-theme="rasta"] .javon-banner span {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+:root[data-theme="rasta"] .javon-banner u {
+  margin-top: 8px;
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
+@media (min-width: 900px) {
+  :root[data-theme="rasta"] .javon-banner {
+    flex-basis: calc(50% - var(--rasta-gap) / 2);
+  }
+}
+
+/* ── The other pages ─────────────────────────────────────────────────────── */
+:root[data-theme="rasta"] .soha-about-title {
+  font-size: 22px;
+}
+:root[data-theme="rasta"] :is(.product-slide, .cart-thumb) {
+  background: var(--rasta-tile);
+}
+:root[data-theme="rasta"] .cart-thumb img {
+  mix-blend-mode: multiply;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="rasta"] :is(.rasta-second, .rasta-go svg, .rasta-name, .rasta-line) {
+    transition: none;
+  }
+}

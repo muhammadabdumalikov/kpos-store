@@ -53,6 +53,7 @@ function toHomeProduct(p: StoreProduct): HomeProduct {
     name: p.name,
     price,
     image: p.image ?? undefined,
+    image2: p.image2 ?? null,
     quantity: p.quantity,
     quantityType: p.quantityType,
     // Online seller (ONLAYN-SOTUVCHI.md): sold before it is in stock, and a
@@ -166,10 +167,12 @@ export default async function Home() {
   const counted = new Set([...shelves, ...uncovered].map((c) => c.id));
   const toCount = countable.filter((c) => !counted.has(c.id));
 
-  const [results, lookups, countLookups] = await Promise.all([
+  const [results, lookups, countLookups, dealsRes] = await Promise.all([
     Promise.all(shelves.map((c) => settle(getStoreProducts({ category: c.id, limit: SHELF_PRODUCTS, slug })))),
     Promise.all(uncovered.map((c) => settle(getStoreProducts({ category: c.id, limit: 1, slug })))),
     Promise.all(toCount.map((c) => settle(getStoreProducts({ category: c.id, limit: 1, slug })))),
+    // The marked-down goods may be old stock, far from the newest on this page.
+    soha && SOHA_LOOKS[soha].shopBar && shelves.length > 0 ? settle(getStoreProducts({ sale: true, limit: SHELF_PRODUCTS, slug })) : null,
   ]);
   for (const res of [...results, ...lookups]) {
     if (res.status === "fulfilled") notePhotos(dress(res.value.products));
@@ -198,6 +201,9 @@ export default async function Home() {
       // One product is not a shelf.
       .filter((section) => section.products.length > 1);
   }
+
+  const deals =
+    dealsRes?.status === "fulfilled" ? { products: onSale(dress(dealsRes.value.products)).map(toHomeProduct), total: dealsRes.value.total } : null;
 
   // Everything on sale comes on order with one lead time: the header says so
   // once and the cards stay quiet.
@@ -270,6 +276,7 @@ export default async function Home() {
           hero={tungiHero}
           info={face}
           banners={banners}
+          deals={deals}
         />
         <PlatformCredit store={info} phone />
         <CartBar />

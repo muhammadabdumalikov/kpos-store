@@ -12,6 +12,7 @@ import { marafon } from "./marafon";
 import { mayin } from "./mayin";
 import { nafis } from "./nafis";
 import { oynoqi } from "./oynoqi";
+import { rasta } from "./rasta";
 import { rozgor } from "./rozgor";
 import { sopol } from "./sopol";
 import { texno } from "./texno";
@@ -41,4 +42,5 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   javon,
   sopol,
   xonadon,
+  rasta,
 };

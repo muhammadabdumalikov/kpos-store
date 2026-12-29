@@ -22,6 +22,7 @@
 @import "./soha/javon.css";
 @import "./soha/sopol.css";
 @import "./soha/xonadon.css";
+@import "./soha/rasta.css";
 
 @custom-variant dark (&:is(.dark *));
 

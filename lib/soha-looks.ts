@@ -1,6 +1,6 @@
 // Trade themes ("soha mavzulari"): one ready-made look per kind of shop the
 // landing page lists (food, building goods, flowers, books …), and Butik,
-// Atelye, Nafis and Javon, clothes themes built the same way (the dashboard lists
+// Atelye, Nafis, Javon and Rasta, clothes themes built the same way (the dashboard lists
 // them with the hand-drawn clothes trio); Xonadon is a second one for
 // electronics and home appliances.
 //
@@ -21,7 +21,7 @@
 // Rules every theme keeps (the owner's, 2026-11): only what the shop really
 // has (no ratings, brands, instalments); no button that repeats the tab bar's
 // "Katalog"; no invented copy, only the shop's own words and plain labels; the
-// cover carries text in Marafon, Uy, Atelye, Nafis, Sopol and Xonadon alone (Javon has no cover:
+// cover carries text in Marafon, Uy, Atelye, Nafis, Sopol, Xonadon and Rasta alone (Javon has no cover:
 // its top is the shop's name and one of its pairs).
 //
 // Never rename a key: shops point at it. The backend keeps the same list
@@ -50,6 +50,7 @@ export const SOHA_KEYS = [
   "javon",
   "sopol",
   "xonadon",
+  "rasta",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -77,12 +78,18 @@ export type SohaLook = {
    * The phone's sticky bar: "field" is the search field with the language
    * switch; "wordmark" carries the shop's name between a search button and
    * the language switch (the field opens in the bar itself); "over" is the
-   * theme's own frame on every page and every width (Javon, Sopol and Xonadon, javon-chrome.tsx):
+   * theme's own frame on every page and every width (Javon, Sopol, Xonadon and Rasta, javon-chrome.tsx):
    * one bar with the shop's mark, its pages, search and the bag,
    * see-through over the theme's top on the home page; a menu panel in
    * place of the bottom tab bar, no cart bar, and the theme's own footer.
    */
   bar: "field" | "wordmark" | "over";
+  /**
+   * The "over" frame as an ordinary shop's bar (Rasta): never see-through, the
+   * delivery terms in a strip above it on the home page, as many categories as
+   * fit, the search as a field, and the way to the page's deals.
+   */
+  shopBar?: boolean;
   /** Cards in one row of a product grid on a phone and on a wide screen. */
   phoneCols: 1 | 2 | 3;
   cols: 3 | 4 | 5 | 6;
@@ -146,4 +153,7 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   // Uy texnikasi, elektronika: goods at home. One home scene from edge to edge on top, six products with no box on white, then a
   // scene per product (lib/theme-media) and a shelf per category with a "Savatga" pill.
   xonadon: { scheme: "light", page: "#ffffff", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, counts: true, coverAfterBar: true },
+  // Kiyim, poyabzal, sumka: a fashion shop's full range. Cream page under a white bar, the shop's name in huge letters on its cover,
+  // rows of four with pairs of half-screen pictures between them, a black square "+" on the photo.
+  rasta: { scheme: "light", page: "#f7f0e4", accent: null, corner: "square", bar: "over", shopBar: true, phoneCols: 2, cols: 4, counts: true, coverAfterBar: true },
 };

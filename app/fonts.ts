@@ -8,6 +8,7 @@ import {
   Golos_Text,
   IBM_Plex_Mono,
   IBM_Plex_Sans,
+  Inter_Tight,
   JetBrains_Mono,
   Libre_Bodoni,
   Literata,
@@ -355,4 +356,12 @@ export const montserrat = Montserrat({
   display: 'swap',
   preload: false,
   variable: '--font-montserrat',
+});
+
+/** Rasta: all of it. The open face nearest to the Helvetica Neue that Ganni had drawn for itself. */
+export const interTight = Inter_Tight({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-inter-tight',
 });

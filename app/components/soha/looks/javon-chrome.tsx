@@ -2,6 +2,7 @@
 
 import Link from "@/app/components/ShopLink";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useSohaLook } from "@/context/StoreThemeContext";
 import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
 import { locales, type Locale } from "@/i18n/config";
@@ -9,7 +10,7 @@ import { summarizeCart, useCart } from "@/lib/cart-store";
 import { normalizeFulfillment } from "@/lib/fulfillment";
 import { useInkLogo } from "@/lib/ink-logo";
 import { platformCreditUrl } from "@/lib/platform-credit";
-import { apiBase, type StoreCategory, type StoreInfo } from "@/lib/store-api";
+import { apiBase, getStoreProducts, type StoreCategory, type StoreInfo } from "@/lib/store-api";
 import { storeContacts } from "@/lib/store-contacts";
 import { getStoreSlugClient } from "@/lib/store-slug";
 import { useStoreInfo } from "@/lib/use-store-info";
@@ -17,8 +18,9 @@ import { STORE_HERO_ID } from "../../MobileHeader";
 import { CreditWords } from "../../PlatformCredit";
 import { SearchInput } from "../../SearchInput";
 import { ShopMark, isLogoOnly } from "../../ShopMark";
+import { useDeliveryLine } from "../../shop-facts";
 import { BagIcon, ChevronDownIcon, CloseIcon, SearchIcon } from "../../icons/ShopIcons";
-import { categoryHref, focus } from "../parts";
+import { DEALS_HREF, categoryHref, focus } from "../parts";
 
 // Javon's own frame around every page, in place of the storefront's header,
 // bottom tab bar, cart bar and footer:
@@ -26,7 +28,8 @@ import { categoryHref, focus } from "../parts";
 //   categories in the middle, the language, search and the bag on
 //   the right; on a phone a menu button before the mark and only search and
 //   the bag after it. On the home page it lies over the hero, where the name
-//   itself stands large, and turns black once the page moves;
+//   itself stands large, and turns black once the page moves. A `shopBar`
+//   theme (Rasta) has it as an ordinary shop's bar instead: lib/soha-looks;
 // - the menu and the search as a panel from the right;
 // - a footer with the shop's mark, phone and pickup address, its pages and
 //   its social links.
@@ -95,6 +98,25 @@ function Panel({ open, onClose, title, children }: { open: boolean; onClose: () 
   );
 }
 
+/** Whether the shop has marked-down goods to lead to; asked once per page load, and only by a bar that shows the way. */
+let dealsJob: Promise<boolean> | null = null;
+function useHasDeals(asked: boolean): boolean {
+  const [has, setHas] = useState(false);
+  useEffect(() => {
+    if (!asked) return;
+    let live = true;
+    dealsJob ??= getStoreProducts({ sale: true, limit: 1, slug: getStoreSlugClient() })
+      // A backend that predates the filter answers with everything.
+      .then((r) => r.products.some((p) => Boolean(p.oldPrice)))
+      .catch(() => false);
+    void dealsJob.then((v) => live && setHas(v));
+    return () => {
+      live = false;
+    };
+  }, [asked]);
+  return has;
+}
+
 export function JavonBar({ store, home = false }: { store?: StoreInfo | null; home?: boolean }) {
   const { t, locale, setLocale } = useTranslations();
   const info = useStoreInfo(store);
@@ -140,12 +162,17 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
   const name = info?.name ?? null;
   const inkLogo = useInkLogo(isLogoOnly(info) ? info?.logo : null);
   const mark = <ShopMark info={info} logoClassName="javon-logo-img" className="javon-wordmark" />;
-  const top = categories.slice(0, 3);
+  const shopBar = useSohaLook()?.shopBar === true;
+  const terms = useDeliveryLine(info);
+  const deals = useHasDeals(shopBar);
+  // A shop bar cuts the row where it ends (its CSS); the menu has them all.
+  const top = categories.slice(0, shopBar ? 8 : 3);
   const close = () => setPanel(null);
   const count = units > 99 ? "99+" : String(units);
 
   return (
     <>
+      {shopBar && home && terms && <p className="javon-strip">{terms}</p>}
       <header
         ref={bar}
         data-over={(home && over) || undefined}
@@ -172,16 +199,33 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
             <Link href="/catalog" className={focus}>
               {t("nav.catalog")}
             </Link>
+            {deals && (
+              <Link href={DEALS_HREF} className={`javon-deals ${focus}`}>
+                {t("home.deals")}
+              </Link>
+            )}
             {top.map((c) => (
               <Link key={c.id} href={categoryHref(c.id)} className={focus}>
                 {c.name}
               </Link>
             ))}
-            <Link href="/orders" className={focus}>
-              {t("nav.orders")}
-            </Link>
+            {!shopBar && (
+              <Link href="/orders" className={focus}>
+                {t("nav.orders")}
+              </Link>
+            )}
           </nav>
           <div className="javon-bar-tools">
+            {shopBar && (
+              <>
+                <div className="javon-field javon-desktop">
+                  <SearchInput />
+                </div>
+                <Link href="/orders" className={`javon-orders javon-desktop ${focus}`}>
+                  {t("nav.orders")}
+                </Link>
+              </>
+            )}
             <div className="javon-language javon-desktop">
               <button
                 type="button"
@@ -211,7 +255,7 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
                 </div>
               )}
             </div>
-            <button type="button" onClick={() => setPanel("search")} aria-label={t("header.searchAria")} className={`javon-icon ${focus}`}>
+            <button type="button" onClick={() => setPanel("search")} aria-label={t("header.searchAria")} className={`javon-icon javon-finder ${focus}`}>
               <SearchIcon className="h-[22px] w-[22px]" strokeWidth={1.65} />
             </button>
             <Link
@@ -238,6 +282,11 @@ export function JavonBar({ store, home = false }: { store?: StoreInfo | null; ho
           <Link href="/catalog" onClick={close} className={focus}>
             {t("nav.catalog")}
           </Link>
+          {deals && (
+            <Link href={DEALS_HREF} onClick={close} className={`javon-deals ${focus}`}>
+              {t("home.deals")}
+            </Link>
+          )}
           {categories.map((c) => (
             <Link key={c.id} href={categoryHref(c.id)} onClick={close} className={focus}>
               {c.name}

@@ -22,6 +22,7 @@ export type CatalogProduct = {
   price: number;
   categoryId: string | null;
   image?: string;
+  image2?: string | null;
   quantity: number;
   quantityType: string | null;
   /** Taken on order: never sold out, the card says "Buyurtmaga" instead. */
@@ -47,6 +48,7 @@ export function toCatalogProduct(p: StoreProduct): CatalogProduct {
     price,
     categoryId: p.categoryId ?? null,
     image: p.image ?? undefined,
+    image2: p.image2 ?? null,
     quantity: p.quantity,
     quantityType: p.quantityType,
     preorder: p.preorder === true,
@@ -77,8 +79,9 @@ export function catalogQueryKey(q: {
   category: string;
   sort: string;
   query: string;
+  sale?: boolean;
 }): string {
-  return JSON.stringify([q.slug ?? "", q.category, q.sort, q.query]);
+  return JSON.stringify([q.slug ?? "", q.category, q.sort, q.query, q.sale === true]);
 }
 
 // Module scope survives App Router navigations (the page component does not),

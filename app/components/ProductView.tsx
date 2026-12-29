@@ -446,6 +446,7 @@ export function ProductView({
                 name={p.name}
                 price={p.price}
                 image={p.image}
+                image2={p.image2}
                 quantity={p.quantity}
                 quantityType={p.quantityType}
                 preorder={p.preorder}
