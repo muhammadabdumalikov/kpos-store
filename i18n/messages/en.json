@@ -362,7 +362,8 @@
   "preorder": {
     "label": "Pre-order",
     "cartNote": "Your cart has a pre-order item. The order will be prepared once it arrives.",
-    "cartNoteLead": "Lead time: {lead}.",
+    "cartNoteLead": "Order delivery time: {lead}",
+    "cartNoteLeadUpTo": "Order delivery time: {lead}",
     "statusAwaiting": "Awaiting stock",
     "awaitingNote": "The shop accepted your order. It will be prepared once the product arrives."
   },

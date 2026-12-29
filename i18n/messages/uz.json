@@ -362,7 +362,8 @@
   "preorder": {
     "label": "Buyurtmaga",
     "cartNote": "Savatda buyurtmaga keladigan mahsulot bor. Buyurtmangiz u kelgach tayyorlanadi.",
-    "cartNoteLead": "Kelish muddati: {lead}.",
+    "cartNoteLead": "Buyurtma yetkazilish vaqti: {lead}",
+    "cartNoteLeadUpTo": "Buyurtma yetkazilish vaqti {lead}gacha",
     "statusAwaiting": "Mahsulot kutilmoqda",
     "awaitingNote": "Doʼkon buyurtmani qabul qildi. Mahsulot kelgach, buyurtmangiz tayyorlanadi."
   },

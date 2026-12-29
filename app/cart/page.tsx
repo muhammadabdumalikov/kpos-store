@@ -56,7 +56,7 @@ import {
   type StoreProduct,
 } from "../../lib/store-api";
 import { storeContacts, type StoreContact } from "../../lib/store-contacts";
-import { onOrderLabel } from "../../lib/stock";
+import { leadNoteKey, onOrderLabel } from "../../lib/stock";
 import { forgetOrderKey, keyForOrder } from "../../lib/order-key";
 import { getPayingOrderId, saveOrderId, setPayingOrderId } from "../../lib/order-store";
 import { scrollPageTo } from "../../lib/page-scroll";
@@ -1050,8 +1050,9 @@ export default function CartPage() {
                     role="note"
                     className={`mt-1 px-4 py-3 text-[14px] font-medium leading-5 text-gray-600 dark:text-gray-300 ${panel}`}
                   >
-                    {t("preorder.cartNote")}
-                    {onOrder.lead && <> {t("preorder.cartNoteLead").replace("{lead}", onOrder.lead)}</>}
+                    {onOrder.lead
+                      ? t(leadNoteKey(onOrder.lead)).replace("{lead}", onOrder.lead)
+                      : t("preorder.cartNote")}
                   </p>
                 )}
               </section>

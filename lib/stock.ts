@@ -27,6 +27,17 @@ export function onOrderLabel(label: string, leadTime?: string | null): string {
 }
 
 /**
+ * Which sentence tells the lead time in the cart. The shop types the lead time
+ * freely, so Uzbek "-gacha" is added only after a bare unit of time ("24-48
+ * soat" → "24-48 soatgacha"); "1 hafta ichida" or "ertaga" stays as written.
+ */
+export function leadNoteKey(lead: string): "preorder.cartNoteLeadUpTo" | "preorder.cartNoteLead" {
+  return /(^|[\s\d])(daqiqa|soat|kun|hafta|oy)$/i.test(lead.trim())
+    ? "preorder.cartNoteLeadUpTo"
+    : "preorder.cartNoteLead";
+}
+
+/**
  * When every product shown is taken on order with the same lead time, the
  * shop says it once (in its header) instead of on every card. Returns that
  * shared lead ("" when the shop gave none), or null when the products differ
