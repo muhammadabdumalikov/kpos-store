@@ -291,7 +291,10 @@
     "clearFilters": "Filtrni tozalash",
     "emptySearchBodyPlain": "Boshqa soʼz bilan qidirib koʼring",
     "loadingMore": "Yana mahsulotlar yuklanmoqda",
-    "moreError": "Yana mahsulotlarni yuklab boʼlmadi"
+    "moreError": "Yana mahsulotlarni yuklab boʼlmadi",
+    "view": "Koʼrinish",
+    "filter": "Filtr",
+    "show": "{count} ta mahsulotni koʼrish"
   },
   "auth": {
     "enterPhone": "Telefon raqamingizni kiriting",
@@ -402,6 +405,9 @@
   },
   "footer": {
     "poweredBy": "KPOSʼda ishlaydi",
-    "up": "Yuqoriga"
+    "up": "Yuqoriga",
+    "contacts": "Aloqa",
+    "shoppers": "Xaridorlarga",
+    "shop": "Doʼkon"
   }
 }

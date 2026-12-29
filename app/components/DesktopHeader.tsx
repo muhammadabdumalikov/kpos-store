@@ -14,6 +14,7 @@ import { SearchInput } from "./SearchInput";
 import { ShopMark, isLogoOnly } from "./ShopMark";
 import { BagIcon, GridIcon, ReceiptIcon } from "./icons/ShopIcons";
 import { JavonBar } from "./soha/looks/javon-chrome";
+import { JuftBar } from "./soha/looks/juft-chrome";
 import { QatorBar } from "./soha/looks/qator-chrome";
 import { afishaCaps, jurnalCaps } from "./themes/classes";
 
@@ -49,7 +50,10 @@ export function DesktopHeader({
   const soha = useSohaLook();
 
   // A trade theme with a frame of its own draws one bar for every width.
-  if (soha?.bar === "over") return soha.rows ? <QatorBar store={store} home={home} /> : <JavonBar store={store} home={home} />;
+  if (soha?.bar === "over") {
+    const Bar = soha.drop ? JuftBar : soha.rows ? QatorBar : JavonBar;
+    return <Bar store={store} home={home} />;
+  }
 
   if (theme === "jurnal") {
     // A masthead: the shop's name centred in the serif, letter-spaced links

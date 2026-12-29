@@ -29,6 +29,8 @@ export type IntroProps = {
    * shop's own goods (Javon's wall).
    */
   products?: HomeProduct[];
+  /** The shop's categories; only under the bar, for a top that opens with them (Juft's pair). */
+  categories?: HomeCategory[];
 };
 
 /** The home page body: categories, product sections, the shop's facts. */

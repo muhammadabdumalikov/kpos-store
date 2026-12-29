@@ -24,6 +24,7 @@
 @import "./soha/xonadon.css";
 @import "./soha/rasta.css";
 @import "./soha/qator.css";
+@import "./soha/juft.css";
 
 @custom-variant dark (&:is(.dark *));
 

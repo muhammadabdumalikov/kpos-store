@@ -14,6 +14,7 @@ import { ProductCard } from "./ProductCard";
 import { StatePanel, pillSecondary } from "./StatePanel";
 import { BoxIcon, CloudOffIcon, SearchIcon } from "./icons/ShopIcons";
 import { sohaGrid } from "./soha/classes";
+import { JuftTools } from "./soha/looks/juft-catalog";
 import { themedGrid, themedTitle } from "./themes/classes";
 
 export type { CatalogProduct };
@@ -122,14 +123,18 @@ export function CatalogView({
         {heading}
       </h1>
 
-      {chips.length > 0 && (
-        <div className="catalog-tabs lg:mt-3">
-          <CategoryChips
-            categories={chips}
-            current={sale ? SALE_CHIP : category}
-            onSelect={(id) => id !== SALE_CHIP && go({ category: id, sale: false })}
-          />
-        </div>
+      {soha?.drop ? (
+        <JuftTools heading={heading} categories={categories} category={category} sale={sale} query={query} sort={sort} total={initialTotal} go={go} />
+      ) : (
+        chips.length > 0 && (
+          <div className="catalog-tabs lg:mt-3">
+            <CategoryChips
+              categories={chips}
+              current={sale ? SALE_CHIP : category}
+              onSelect={(id) => id !== SALE_CHIP && go({ category: id, sale: false })}
+            />
+          </div>
+        )
       )}
 
       <CatalogResults
@@ -246,7 +251,7 @@ function CatalogResults({
 
   return (
     <>
-      {products.length > 0 && (
+      {products.length > 0 && !soha?.drop && (
         <div className="catalog-tools mt-2 flex items-center justify-between gap-3">
           <p className="catalog-count text-[14px] font-medium tabular-nums text-gray-500 dark:text-gray-400" aria-live="polite">
             {t("catalog.count").replace("{count}", String(total))}
@@ -291,6 +296,7 @@ function CatalogResults({
                   oldPrice={p.oldPrice}
                   isNew={p.isNew}
                   popular={p.popular}
+                  optionValues={soha?.drop ? p.values : undefined}
                 />
               ))}
               {status === "loading" &&

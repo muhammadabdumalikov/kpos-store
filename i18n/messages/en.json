@@ -291,7 +291,10 @@
     "clearFilters": "Clear filter",
     "emptySearchBodyPlain": "Try another word",
     "loadingMore": "Loading more products",
-    "moreError": "Could not load more products"
+    "moreError": "Could not load more products",
+    "view": "View",
+    "filter": "Filter",
+    "show": "Show products: {count}"
   },
   "auth": {
     "enterPhone": "Enter your phone number",
@@ -402,6 +405,9 @@
   },
   "footer": {
     "poweredBy": "Powered by KPOS",
-    "up": "Back to top"
+    "up": "Back to top",
+    "contacts": "Contact",
+    "shoppers": "For shoppers",
+    "shop": "Shop"
   }
 }

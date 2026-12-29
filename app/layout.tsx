@@ -23,6 +23,7 @@ import {
   alegreyaSans,
   comfortaa,
   cormorant,
+  didactGothic,
   ebGaramond,
   exo2,
   geologica,
@@ -46,6 +47,7 @@ import {
   plexSans,
   prata,
   raleway,
+  readexPro,
   geist,
   robotoFlexCyrillic,
   robotoFlexLatin,
@@ -172,6 +174,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   xonadon: `${montserrat.variable} ${libreBodoni.variable} ${playfair.variable}`,
   rasta: interTight.variable,
   qator: `${interRoundLatin.variable} ${interRoundCyrillic.variable} ${alegreyaSans.variable}`,
+  juft: `${readexPro.variable} ${didactGothic.variable}`,
 };
 
 export default async function RootLayout({

@@ -60,7 +60,7 @@ const DEMO_GROUNDS = new Set([
 
 /** The stand-in photo for a card that has none, in the previewed theme. */
 export function demoPicture(theme: string): string {
-  if (theme === "javon" || theme === "rasta" || theme === "qator") return "/theme-media/javon/pair-krem.webp";
+  if (theme === "javon" || theme === "rasta" || theme === "qator" || theme === "juft") return "/theme-media/javon/pair-krem.webp";
   if (theme === "xonadon") return "/theme-media/xonadon/item-kettle.webp";
   return `/theme-demo/${DEMO_GROUNDS.has(theme) ? theme : "white"}.webp`;
 }
@@ -84,7 +84,8 @@ const item = (picture: string) => `/theme-media/xonadon/item-${picture}.webp`;
  * A theme made for one trade shows that trade's goods: pairs in Javon's sneaker
  * shop, appliances in Xonadon's. All our own and unbranded, in the order
  * lib/theme-media names them. Rasta opens on its first three photos: the two
- * worn or lying somewhere stand first. Qator opens on all five, the second grown.
+ * worn or lying somewhere stand first. Qator opens on all five, the second grown;
+ * Juft on the first two, half a screen each.
  */
 const TRADE_SAMPLES: Record<string, Sample[]> = {
   javon: [
@@ -103,6 +104,13 @@ const TRADE_SAMPLES: Record<string, Sample[]> = {
   ],
   qator: [
     { name: "Toʻq koʻk zamsh kedi", price: 520_000, image: pair("zamsh"), image2: "/theme-media/javon/steps.webp", sizes: ["38", "39", "40", "41"] },
+    { name: "Oq charm kedi, yashil tovonli", price: 580_000, image: "/theme-media/javon/court.webp", image2: pair("kort"), sizes: ["36", "37", "38", "39", "40"] },
+    { name: "Baland qoʻnjli bordo kedi", price: 610_000, image: pair("baland"), sizes: ["37", "38", "39", "40"] },
+    { name: "Krem yugurish krossovkasi", price: 690_000, image: pair("krem"), sizes: ["39", "40", "41", "42", "43"] },
+    { name: "Qora trekking krossovkasi", price: 840_000, image: pair("tun"), sizes: ["40", "41", "42", "43", "44"] },
+  ],
+  juft: [
+    { name: "Toʻq koʻk zamsh kedi", price: 520_000, image: "/theme-media/javon/steps.webp", image2: pair("zamsh"), sizes: ["38", "39", "40", "41"] },
     { name: "Oq charm kedi, yashil tovonli", price: 580_000, image: "/theme-media/javon/court.webp", image2: pair("kort"), sizes: ["36", "37", "38", "39", "40"] },
     { name: "Baland qoʻnjli bordo kedi", price: 610_000, image: pair("baland"), sizes: ["37", "38", "39", "40"] },
     { name: "Krem yugurish krossovkasi", price: 690_000, image: pair("krem"), sizes: ["39", "40", "41", "42", "43"] },

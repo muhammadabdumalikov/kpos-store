@@ -8,7 +8,8 @@ import { focus } from "../parts";
 /**
  * A panel that slides over the page from one side: Qator's menu (left), its
  * quick view (right, from below on a phone) and its search (top). What it
- * holds stays drawn while it slides away. Motion: app/soha/qator.css.
+ * holds stays drawn while it slides away. Motion: app/soha/qator.css; Juft's
+ * panels, which fade in at the side, are painted in app/soha/juft.css.
  */
 export function QatorSheet({ open, onClose, label, from, head, children }: { open: boolean; onClose: () => void; label: string; from: "left" | "right" | "top" | "all"; head?: ReactNode; children: ReactNode }) {
   const { t } = useTranslations();
@@ -16,7 +17,11 @@ export function QatorSheet({ open, onClose, label, from, head, children }: { ope
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // The dialog gave the focus to its first button; a search starts in its field.
+      dialog.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (

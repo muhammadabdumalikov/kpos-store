@@ -20,7 +20,7 @@ import { QatorAdd, QatorBuy, useOffer } from "./qator-buy";
 import { perRow, photoRows } from "./qator-rows";
 import { QatorSheet } from "./qator-sheet";
 
-// Qator's product page (lib/soha-looks `wall`): all the photos as a wall, the
+// Qator's product page, and Juft's in its own paint (lib/soha-looks `wall`): all the photos as a wall, the
 // name, the choices and the button in a column that stays beside it. On a
 // phone one tall photo to swipe, and the button with the price on it always
 // under the thumb. A photo opens over the whole screen.

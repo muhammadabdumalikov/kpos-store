@@ -9,7 +9,7 @@ import { ChipButton } from "./Chip";
 import { CheckLineIcon, ChevronDownIcon, SortIcon } from "./icons/ShopIcons";
 
 
-const SORT_LABEL_KEYS: Record<SortValue, string> = {
+export const SORT_LABEL_KEYS: Record<SortValue, string> = {
   new: "catalog.sort.new",
   price_asc: "catalog.sort.priceAsc",
   price_desc: "catalog.sort.priceDesc",

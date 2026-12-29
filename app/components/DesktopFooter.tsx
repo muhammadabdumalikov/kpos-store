@@ -9,6 +9,7 @@ import { useStoreInfo } from "@/lib/use-store-info";
 import { StoreIcon } from "./icons/DeliveryIcons";
 import { PlatformCredit } from "./PlatformCredit";
 import { JavonFooter } from "./soha/looks/javon-chrome";
+import { JuftFooter } from "./soha/looks/juft-chrome";
 
 /**
  * Desktop footer: only what is real. The shop's name, where to collect an
@@ -26,7 +27,7 @@ export function DesktopFooter({ store }: { store?: StoreInfo | null }) {
       : null;
 
   // A theme with a frame of its own (Javon) has its footer on every width.
-  if (soha?.bar === "over") return <JavonFooter store={store} />;
+  if (soha?.bar === "over") return soha.drop ? <JuftFooter store={store} /> : <JavonFooter store={store} />;
 
   return (
     <footer className="hidden border-t border-gray-900/[0.06] bg-white dark:border-white/[0.06] dark:bg-gray-900 lg:block jurnal:border-gray-200 afisha:border-gray-900">

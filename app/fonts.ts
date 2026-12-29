@@ -2,6 +2,7 @@ import {
   Alegreya_Sans,
   Comfortaa,
   Cormorant_Garamond,
+  Didact_Gothic,
   EB_Garamond,
   Exo_2,
   Geist,
@@ -23,6 +24,7 @@ import {
   Playfair,
   Prata,
   Raleway,
+  Readex_Pro,
   Rubik,
   Shantell_Sans,
   Sofia_Sans,
@@ -408,4 +410,23 @@ export const alegreyaSans = Alegreya_Sans({
   display: 'swap',
   preload: false,
   variable: '--font-alegreya-sans',
+});
+
+/**
+ * Juft: the open face nearest to the Toteme Sans of toteme.com, for Latin. It
+ * has no Cyrillic; Didact Gothic, of the same build, brings it. juft.css sets
+ * both to one height and names the families themselves, as xonadon.css does.
+ */
+export const readexPro = Readex_Pro({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-readex',
+});
+export const didactGothic = Didact_Gothic({
+  subsets: ['cyrillic', 'cyrillic-ext'],
+  weight: '400',
+  display: 'swap',
+  preload: false,
+  variable: '--font-didact',
 });

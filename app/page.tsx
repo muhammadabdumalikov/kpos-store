@@ -258,7 +258,7 @@ export default async function Home() {
 
       <main className="mx-auto max-w-7xl px-4 pb-[calc(var(--nav-total)_+_24px)] lg:pb-16">
         {soha && !failed && !SOHA_LOOKS[soha].coverAfterBar && <WholeCover info={info} className="r-card mt-3 lg:mt-6" />}
-        {soha && !failed && <SohaAfterBar info={face} orderLead={sharedLead} products={heldProducts(products, sections)} />}
+        {soha && !failed && <SohaAfterBar info={face} orderLead={sharedLead} products={heldProducts(products, sections)} categories={categories} />}
         {soha && !failed && SOHA_LOOKS[soha].coverAfterBar && <WholeCover info={info} className="r-card mt-3 lg:mt-6" />}
         {theme === "default" && !soha && !failed && <StoreCover info={face} />}
         {/* Jurnal shows it under its header, above the headline. */}

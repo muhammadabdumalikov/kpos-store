@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { loadImage, readable } from "./readable-image";
 
 // What a theme must know of a shop's photo to lay it out: whether it is a place
@@ -8,6 +8,9 @@ import { loadImage, readable } from "./readable-image";
 const SIDE = 128;
 const NEAR = 24; // of 255: a border pixel this close to the ground's colour is ground
 const SHARE = 0.8; // this much of the border is ground: a packshot
+const CLEAR = 0.985; // of the border is ground: the thing stands clear of the photo's edges
+const TOUCHED = 0.015; // of what a tile cuts off: more than this is the thing, not its shadow
+const HEAD = 0.2; // of the height a tile cuts off, this much goes from the top, where a face is: `object-position: 50% 20%`
 const LIGHT = 160; // of 255: ink reads better than white from here up
 const STEP = 44; // of 255: a pixel this far from the part's middle tone is a thing, not the ground
 const BUSY = 0.12; // more things than this under the words: they are not read over them
@@ -42,8 +45,8 @@ async function draw(src: string): Promise<Pixels | null> {
   return { data: ctx.getImageData(0, 0, w, h).data, w, h };
 }
 
-/** A photo whose border is not one flat colour shows a place. */
-function isPlace({ data, w, h }: Pixels): boolean {
+/** The colour most of the photo's border has, and how much of the border has it. */
+function groundOf({ data, w, h }: Pixels) {
   // One pixel in from the edge, where a scaled picture has no soft rim.
   const border: number[] = [];
   for (let x = 1; x < w - 1; x++) border.push(w + x, (h - 2) * w + x);
@@ -51,7 +54,36 @@ function isPlace({ data, w, h }: Pixels): boolean {
   const middle = (channel: number) => border.map((p) => data[p * 4 + channel]).sort((a, b) => a - b)[border.length >> 1];
   const ground = [middle(0), middle(1), middle(2)];
   const near = border.filter((p) => ground.every((c, i) => Math.abs(data[p * 4 + i] - c) <= NEAR)).length;
-  return near < border.length * SHARE;
+  return { ground, share: near / border.length };
+}
+
+/** A photo whose border is not one flat colour shows a place. */
+function isPlace(px: Pixels): boolean {
+  return groundOf(px).share < SHARE;
+}
+
+/**
+ * Whether a tile of this shape (width over height) may cut the photo: its
+ * thing runs off the photo's own edge (someone from the waist up, by a bare
+ * wall), or nothing but ground is lost.
+ */
+function sparesThing(px: Pixels, shape: number): boolean {
+  const { data, w, h } = px;
+  const { ground, share } = groundOf(px);
+  if (share < CLEAR) return true;
+  const wide = w / h / shape;
+  const side = wide > 1 ? (w - w / wide) / 2 : 0;
+  const spare = wide > 1 ? 0 : h - h * wide;
+  let cut = 0;
+  let things = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (x >= side && x < w - side && y >= spare * HEAD && y < h - spare * (1 - HEAD)) continue;
+      cut++;
+      if (ground.some((c, i) => Math.abs(data[(y * w + x) * 4 + i] - c) > STEP)) things++;
+    }
+  }
+  return things <= cut * TOUCHED;
 }
 
 /** Where the words stand on a photo. */
@@ -109,19 +141,20 @@ function toneOf({ data, w, h }: Pixels, part: PhotoPart): PhotoTone {
 /**
  * True for a photo of a place, false for a packshot or a photo that cannot be
  * read, null until known. A tile of another shape than the photo may cut a
- * place at its edges, never a packshot: there the edge is the product.
+ * place at its edges, never a packshot: there the edge is the product. Told
+ * the tile's `shape`, a packshot that may be cut there counts too.
  */
-export function usePhotoPlace(src: string | null): boolean | null {
-  const [seen, setSeen] = useState<{ src: string; place: boolean } | null>(null);
+export function usePhotoPlace(src: string | null, shape?: number): boolean | null {
+  const [seen, setSeen] = useState<{ src: string; shape?: number; place: boolean } | null>(null);
   useEffect(() => {
     if (!src) return;
     let live = true;
-    void pixels(src).then((px) => live && setSeen({ src, place: px !== null && isPlace(px) }));
+    void pixels(src).then((px) => live && setSeen({ src, shape, place: px !== null && (isPlace(px) || (shape !== undefined && sparesThing(px, shape))) }));
     return () => {
       live = false;
     };
-  }, [src]);
-  return src && seen?.src === src ? seen.place : null;
+  }, [src, shape]);
+  return src && seen?.src === src && seen.shape === shape ? seen.place : null;
 }
 
 /** Where the page turns from its phone layout to its wide one. */
@@ -151,4 +184,68 @@ export function usePhotoTone(photo: { phone: string | null; wide: string | null 
     };
   }, [phone, wide, part.phone, part.wide]);
   return tone;
+}
+
+/** A part of the photo's place on the page: [x from, x to, y from, y to], shares of it; then how much of it one colour must be read on, when not the usual. */
+export type PlacePart = readonly [number, number, number, number, number?];
+/** One plain colour that is read on the part, or `mixed`: neither is on all of it. */
+export type PlainTone = "ink" | "white" | "mixed";
+
+const EVEN = 120; // of 255: thin white letters are read on what is darker than this (4.5:1), ink on what is lighter
+const ALL = 0.85; // of the part: what a word may lose stays under a letter or two
+
+/** `tile`: the photo stands whole in its place; around it is the theme's light tile. */
+function plainTone({ data, w, h }: Pixels, place: number, tile: boolean, [x0, x1, y0, y1, all = ALL]: PlacePart): PlainTone {
+  // How much of the photo the place shows: under one, cut on both sides; over one, room beside it.
+  const wide = w / h / place;
+  const [sx, sy] = tile === wide > 1 ? [1, wide] : [1 / wide, 1];
+  const COLS = 32;
+  const ROWS = 12;
+  let light = 0;
+  for (let j = 0; j < ROWS; j++) {
+    for (let i = 0; i < COLS; i++) {
+      const x = 0.5 + (x0 + ((x1 - x0) * (i + 0.5)) / COLS - 0.5) * sx;
+      const from = tile ? 0.5 : HEAD;
+      const y = from + (y0 + ((y1 - y0) * (j + 0.5)) / ROWS - from) * sy;
+      if (x < 0 || x >= 1 || y < 0 || y >= 1) {
+        light++;
+        continue;
+      }
+      const p = (Math.floor(y * h) * w + Math.floor(x * w)) * 4;
+      if (0.2126 * data[p] + 0.7152 * data[p + 1] + 0.0722 * data[p + 2] > EVEN) light++;
+    }
+  }
+  const share = light / (COLS * ROWS);
+  return share >= all ? "ink" : share <= 1 - all ? "white" : "mixed";
+}
+
+/**
+ * In which plain colour words are read on parts of the photo in `ref`, as it
+ * is cut there now; one answer per part, null until known. For a theme that
+ * sets its words on a photo with nothing under them (Juft). `partsOf` gets
+ * the place's size and must not change between renders.
+ */
+export function usePlainTones(ref: RefObject<HTMLImageElement | null>, src: string, tile: boolean, partsOf: (width: number, height: number) => PlacePart[]): PlainTone[] | null {
+  const [seen, setSeen] = useState<{ src: string; tones: string } | null>(null);
+  useEffect(() => {
+    const img = ref.current;
+    if (!img) return;
+    let live = true;
+    const look = async () => {
+      const px = await pixels(src);
+      const { clientWidth: w, clientHeight: h } = img;
+      if (!live || w === 0 || h === 0) return;
+      const tones = partsOf(w, h)
+        .map((part) => (px ? plainTone(px, w / h, tile, part) : "mixed"))
+        .join(" ");
+      setSeen((prev) => (prev?.src === src && prev.tones === tones ? prev : { src, tones }));
+    };
+    const size = new ResizeObserver(() => void look());
+    size.observe(img);
+    return () => {
+      live = false;
+      size.disconnect();
+    };
+  }, [ref, src, tile, partsOf]);
+  return seen?.src === src ? (seen.tones.split(" ") as PlainTone[]) : null;
 }

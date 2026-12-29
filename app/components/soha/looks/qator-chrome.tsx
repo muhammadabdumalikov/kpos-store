@@ -40,7 +40,7 @@ function MenuIcon() {
 }
 
 /** About how wide the name is in these capitals, in ems: a little over, never under. */
-function capsWidth(name: string): number {
+export function capsWidth(name: string): number {
   let ems = 0;
   for (const c of name.toUpperCase()) ems += /[\s.,'’ʻʼ·|!:IJІ]/.test(c) ? 0.36 : /[MWШЩЖЮФЫ@&]/.test(c) ? 0.98 : 0.74;
   return Math.max(1, ems);

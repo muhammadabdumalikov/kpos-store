@@ -1,7 +1,7 @@
 // Trade themes ("soha mavzulari"): one ready-made look per kind of shop the
 // landing page lists (food, building goods, flowers, books …), and Butik,
-// Atelye, Nafis, Javon, Rasta and Qator, clothes themes built the same way (the dashboard lists
-// them with the hand-drawn clothes trio); Xonadon is a second one for
+// Atelye, Nafis, Javon, Rasta, Qator and Juft, clothes themes built the same way (the dashboard
+// lists them with the hand-drawn clothes trio); Xonadon is a second one for
 // electronics and home appliances.
 //
 // Each is drawn after the real shops of its trade and has a structure of its
@@ -21,8 +21,8 @@
 // Rules every theme keeps (the owner's, 2026-11): only what the shop really
 // has (no ratings, brands, instalments); no button that repeats the tab bar's
 // "Katalog"; no invented copy, only the shop's own words and plain labels; the
-// cover carries text in Marafon, Uy, Atelye, Nafis, Sopol, Xonadon, Rasta and Qator alone (Javon has no cover:
-// its top is the shop's name and one of its pairs).
+// cover carries text in Marafon, Uy, Atelye, Nafis, Sopol, Xonadon, Rasta and Qator alone (Juft sets it under
+// the cover; Javon has no cover: its top is the shop's name and one of its pairs).
 //
 // Never rename a key: shops point at it. The backend keeps the same list
 // (pimpo-backend src/common/store-theme.ts), the dashboard too
@@ -52,6 +52,7 @@ export const SOHA_KEYS = [
   "xonadon",
   "rasta",
   "qator",
+  "juft",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -79,7 +80,7 @@ export type SohaLook = {
    * The phone's sticky bar: "field" is the search field with the language
    * switch; "wordmark" carries the shop's name between a search button and
    * the language switch (the field opens in the bar itself); "over" is the
-   * theme's own frame on every page and every width (Javon, Sopol, Xonadon, Rasta and Qator, javon-chrome.tsx):
+   * theme's own frame on every page and every width (Javon, Sopol, Xonadon, Rasta, Qator and Juft, javon-chrome.tsx):
    * one bar with the shop's mark, its pages, search and the bag,
    * see-through over the theme's top on the home page; a menu panel in
    * place of the bottom tab bar, no cart bar, and the theme's own footer.
@@ -97,6 +98,13 @@ export type SohaLook = {
    * once the page moves; the menu opens from the left.
    */
   rows?: boolean;
+  /**
+   * The "over" frame as a bar of words that leaves while the page goes down and
+   * comes back when it goes up (Juft, juft-chrome.tsx). Its catalogue sheet
+   * unrolls from it; the footer is its own, and the catalogue page has a choice
+   * of columns and one filter panel in place of the tabs (juft-catalog.tsx).
+   */
+  drop?: boolean;
   /** The bar and the home page lead to the marked-down goods, when the shop has any. */
   deals?: boolean;
   /** Cards in one row of a product grid on a phone and on a wide screen. */
@@ -114,7 +122,7 @@ export type SohaLook = {
   gallery?: "side";
   /**
    * The product page as a wall of upright photos beside a column that stays
-   * (Qator): a photo opens over the whole screen, a choice opens as a list,
+   * (Qator, Juft): a photo opens over the whole screen, a choice opens as a list,
    * the phone's button carries the price.
    */
   wall?: boolean;
@@ -174,4 +182,7 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   // Kiyim: the whole collection in rows. White, thin round letters; a beige wall with one row of products of which the one under the
   // pointer grows, categories three across, two large photos and then four in a row, a "+" that opens the product beside the page.
   qator: { scheme: "light", page: "#ffffff", accent: null, corner: "soft", bar: "over", rows: true, deals: true, wall: true, phoneCols: 2, cols: 4, coverAfterBar: true },
+  // Kiyim, premium: pictures in pairs. White, one thin sans in small sizes; two half-screen photos side by side with a word on each,
+  // the cover framed by white, products in rows of four with no gaps between the photos.
+  juft: { scheme: "light", page: "#ffffff", accent: null, corner: "square", bar: "over", drop: true, deals: true, wall: true, phoneCols: 2, cols: 4, coverAfterBar: true },
 };

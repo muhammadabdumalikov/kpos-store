@@ -7,6 +7,7 @@ import { daftar } from "./daftar";
 import { garaj } from "./garaj";
 import { guldasta } from "./guldasta";
 import { javon } from "./javon";
+import { juft } from "./juft";
 import { kitob } from "./kitob";
 import { marafon } from "./marafon";
 import { mayin } from "./mayin";
@@ -45,4 +46,5 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   xonadon,
   rasta,
   qator,
+  juft,
 };

@@ -3,7 +3,7 @@
 
 import { optionGroups } from "./product-options";
 import { toOldPrice } from "./product-badges";
-import { priceVaries } from "./product-variants";
+import { priceVaries, valuesOnSale } from "./product-variants";
 import type { StoreProduct } from "./store-api";
 
 /** Products per catalogue request, first page and every page after it. */
@@ -39,6 +39,8 @@ export type CatalogProduct = {
   /** The shop's own flags for the card's corner label. */
   isNew?: boolean;
   popular?: boolean;
+  /** The first choice's values that can be bought now, for a theme whose cards name them (Juft). */
+  values?: string[];
 };
 
 export function toCatalogProduct(p: StoreProduct): CatalogProduct {
@@ -60,6 +62,7 @@ export function toCatalogProduct(p: StoreProduct): CatalogProduct {
     oldPrice: toOldPrice(p.oldPrice, price),
     isNew: p.isNew === true,
     popular: p.popular === true,
+    values: valuesOnSale(p, optionGroups(p.options)[0]),
   };
 }
 

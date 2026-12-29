@@ -2,7 +2,7 @@
 
 import { useSohaLook } from "@/context/StoreThemeContext";
 import type { StoreInfo } from "@/lib/store-api";
-import type { HomeProduct } from "../HomeContent";
+import type { HomeCategory, HomeProduct } from "../HomeContent";
 import { SOHA_PARTS } from "./looks";
 
 // The top of the home page in a trade theme (lib/soha-looks). Each theme draws
@@ -23,9 +23,9 @@ export function SohaIntro({ info, orderLead = null }: Props) {
 }
 
 /** Under the search bar, the first block of <main>: the cover, the tagline, the delivery line. */
-export function SohaAfterBar({ info, orderLead = null, products }: Props & { products?: HomeProduct[] }) {
+export function SohaAfterBar({ info, orderLead = null, products, categories }: Props & { products?: HomeProduct[]; categories?: HomeCategory[] }) {
   const look = useSohaLook();
   if (!look || !info?.name) return null;
   const { AfterBar } = SOHA_PARTS[look.key];
-  return AfterBar ? <AfterBar info={info} orderLead={orderLead} products={products} /> : null;
+  return AfterBar ? <AfterBar info={info} orderLead={orderLead} products={products} categories={categories} /> : null;
 }
