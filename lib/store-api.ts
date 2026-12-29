@@ -1,3 +1,4 @@
+import type { PromoOffer } from "./promo";
 import type { ThemeMedia } from "./theme-media";
 
 const STORE_API_URL =
@@ -256,6 +257,8 @@ export interface StoreInfo {
   /** Loyalty points can pay part of an order: up to this share of the goods.
    *  Null or absent: the shop has no programme, or a backend without it. */
   points?: { maxPercent: number } | null;
+  /** The shop has a promo code that works now. Absent on an older backend. */
+  promo?: boolean;
 }
 
 export interface StoreTracking {
@@ -344,6 +347,8 @@ export interface CreateStoreOrderInput {
   /** Pay part of it with points: at once when `contact` proves the phone is the
    *  buyer's, else the shop decides. */
   usePoints?: boolean;
+  /** The promo code taken off the goods (lib/promo). */
+  promoCode?: string;
   /** Telegram's signed word for the buyer's phone (lib/points). */
   contact?: string;
 }
@@ -446,6 +451,10 @@ export interface StoreOrderStatus {
   canCancel: boolean;
   /** How the order is paid; null or absent on orders older than card transfer. */
   payment?: StoreOrderPayment | null;
+  /** The promo code and what it took off the goods; already off `totalAmount`.
+   *  Absent on older backends. */
+  promoCode?: string | null;
+  discountAmount?: string;
   /** Points spent on it, in soʼm; already off `payable`. Absent on older backends. */
   pointsUsed?: string;
   /** The buyer asked to use points and the shop has not answered yet. */
@@ -500,6 +509,23 @@ export interface MyStorePoints {
   balance: number;
   /** The share of the goods they may pay. */
   maxPercent: number;
+}
+
+/**
+ * Client-side: a promo code the buyer typed. Fails with PROMO_NOT_FOUND,
+ * PROMO_NOT_ACTIVE, PROMO_EXPIRED or PROMO_USED_UP. The smallest order it works
+ * from comes with it and is watched by the cart, not refused here; the order
+ * checks the code again, with the phone (PROMO_ALREADY_USED).
+ */
+export async function checkPromo(code: string, slug?: string | null): Promise<PromoOffer> {
+  const params = withStore(new URLSearchParams(), slug);
+  const res = await fetch(`${apiBase()}/store/promo?${params.toString()}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+  });
+  if (!res.ok) throw await toStoreApiError(res, "Promo code failed");
+  return res.json();
 }
 
 /**

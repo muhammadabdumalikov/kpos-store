@@ -12,8 +12,10 @@ import { FulfillmentSection } from "../components/checkout/FulfillmentSection";
 import { OrderSummary } from "../components/checkout/OrderSummary";
 import { PaymentSection } from "../components/checkout/PaymentSection";
 import { PointsRow } from "../components/checkout/PointsRow";
+import { PromoRow } from "../components/checkout/PromoRow";
 import { useCheckoutFulfillment } from "../components/checkout/useCheckoutFulfillment";
 import { useCheckoutPoints } from "../components/checkout/useCheckoutPoints";
+import { useCheckoutPromo } from "../components/checkout/useCheckoutPromo";
 import { Money, checkoutTitle, field, panel, pillPrimary } from "../components/checkout/styles";
 import { CardTransferPanel, paymentStatusText } from "../components/payment/CardTransferPanel";
 import { RahmatPanel } from "../components/payment/RahmatPanel";
@@ -215,6 +217,8 @@ export default function CartPage() {
   const [chosenPayMode, setChosenPayMode] = useState<PaymentMode | null>(null);
   // Loyalty points may pay part of an order (lib/points), from the same fetch.
   const [pointsOffered, setPointsOffered] = useState(false);
+  // A promo code of the shop works now, from the same fetch.
+  const [promoOffered, setPromoOffered] = useState(false);
   const [contacts, setContacts] = useState<StoreContact[]>([]);
   // A card-transfer order whose payment this page is showing: just placed, or
   // still unpaid from before the page was reloaded (the buyer leaves for
@@ -241,6 +245,7 @@ export default function CartPage() {
         setFulfillment(normalizeFulfillment(info));
         setPayMethods(normalizePayment(info));
         setPointsOffered((info.points?.maxPercent ?? 0) > 0);
+        setPromoOffered(info.promo === true);
         setContacts(storeContacts(info));
       })
       .catch(() => {
@@ -508,17 +513,21 @@ export default function CartPage() {
   const fillPhone = useCallback((number: string) => {
     setPhone((prev) => (prev.replace(/\D/g, "").length > 3 ? prev : phoneField(number)));
   }, []);
+  // The code comes off the goods first; points then pay part of what is left.
+  const promo = useCheckoutPromo({ offered: promoOffered, goods: selectedTotals.total });
+  const afterPromo = checkout.payable - promo.discount;
+  const promoCode = promo.discount > 0 ? promo.applied?.code : undefined;
   const points = useCheckoutPoints({
     offered: pointsOffered,
     canConnect: isTelegram && canRequestContact(),
     initData,
     phone,
-    goods: selectedTotals.total,
-    payable: checkout.payable,
-    prepay: prepayOf(checkout.payable) ?? 0,
+    goods: selectedTotals.total - promo.discount,
+    payable: afterPromo,
+    prepay: prepayOf(afterPromo) ?? 0,
     onPhone: fillPhone,
   });
-  const payable = checkout.payable - points.used;
+  const payable = afterPromo - points.used;
   // Points covered all of it: there is no money to ask for.
   const prepay = payable > 0 ? prepayOf(payable) : null;
 
@@ -625,6 +634,7 @@ export default function CartPage() {
         // shop without it, get the request they always got.
         ...(payMethods.cardTransfer || payMethods.rahmat ? { paymentMode: payMode } : {}),
         ...(points.asked ? { usePoints: true } : {}),
+        ...(promoCode ? { promoCode } : {}),
       };
       const result = await createStoreOrder(
         {
@@ -683,6 +693,8 @@ export default function CartPage() {
         setChosenPayMode(null);
         setFulfillmentAttempt((n) => n + 1);
       }
+      // The buyer has to see the new sum before ordering without the code.
+      if (err instanceof StoreApiError && err.code?.startsWith("PROMO_")) promo.refuse(err);
     } finally {
       setPlacing(false);
       setTopLoading(false);
@@ -695,6 +707,8 @@ export default function CartPage() {
     customerName,
     note,
     checkout,
+    promo,
+    promoCode,
     payMethods,
     payMode,
     points,
@@ -1149,6 +1163,8 @@ export default function CartPage() {
                 count={selectedTotals.qty}
                 model={checkout}
                 prepay={prepay}
+                discount={promo.discount}
+                promo={selectedCount > 0 && <PromoRow promo={promo} />}
                 pointsUsed={points.used}
                 points={
                   selectedCount > 0 && (

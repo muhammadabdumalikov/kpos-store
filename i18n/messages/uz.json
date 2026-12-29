@@ -162,6 +162,12 @@
     "retry": "Qayta urinish"
   },
   "apiErrors": {
+    "PROMO_NOT_FOUND": "Bunday promokod yoʼq",
+    "PROMO_NOT_ACTIVE": "Bu promokod hozir ishlamayapti",
+    "PROMO_MIN_TOTAL": "Bu promokod {min}lik xariddan ishlaydi",
+    "PROMO_EXPIRED": "Bu promokodning muddati tugagan",
+    "PROMO_USED_UP": "Bu promokod ishlatib boʼlingan",
+    "PROMO_ALREADY_USED": "Bu promokodni avval ishlatgansiz",
     "STORE_INSUFFICIENT_STOCK": "«{name}» yetarli emas: omborda {available} ta qoldi",
     "STORE_OPTION_REQUIRED": "«{name}» uchun avval tanlang: {option}",
     "STORE_RATE_LIMITED": "Juda koʼp urinildi. Birozdan keyin qayta urinib koʼring.",
@@ -177,6 +183,18 @@
     "RAHMAT_REJECTED": "Toʼlov tizimi rad etdi: {reason}",
     "RAHMAT_CODES_MISSING": "Onlayn toʼlov hozir ishlamayapti. Doʼkonga qoʼngʼiroq qiling.",
     "RAHMAT_PAY_LIMIT": "Toʼlashga juda koʼp urinildi. Doʼkonga qoʼngʼiroq qiling."
+  },
+  "promo": {
+    "ask": "Promokod bormi?",
+    "placeholder": "Promokodni yozing",
+    "apply": "Qoʼllash",
+    "remove": "Promokodni olib tashlash",
+    "percent": "Tovarlarga {n}% chegirma",
+    "amount": "{amount} chegirma",
+    "short": "Yana {amount}lik tovar qoʼshsangiz, kod ishlaydi",
+    "line": "Promokod chegirmasi",
+    "failed": "Promokodni tekshirib boʼlmadi. Qayta urinib koʼring.",
+    "used": "Promokod {code}"
   },
   "points": {
     "use": "Ballarimni ishlatish",

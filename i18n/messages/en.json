@@ -162,6 +162,12 @@
     "retry": "Retry"
   },
   "apiErrors": {
+    "PROMO_NOT_FOUND": "There is no such promo code",
+    "PROMO_NOT_ACTIVE": "This promo code does not work right now",
+    "PROMO_MIN_TOTAL": "This promo code works from {min}",
+    "PROMO_EXPIRED": "This promo code has expired",
+    "PROMO_USED_UP": "This promo code has run out",
+    "PROMO_ALREADY_USED": "You have already used this promo code",
     "STORE_INSUFFICIENT_STOCK": "Not enough “{name}”, only {available} left in stock",
     "STORE_OPTION_REQUIRED": "Choose first for “{name}”: {option}",
     "STORE_RATE_LIMITED": "Too many attempts. Please try again a little later.",
@@ -177,6 +183,18 @@
     "RAHMAT_REJECTED": "The payment system refused: {reason}",
     "RAHMAT_CODES_MISSING": "Online payment is not working right now. Please call the shop.",
     "RAHMAT_PAY_LIMIT": "Too many payment attempts. Please call the shop."
+  },
+  "promo": {
+    "ask": "Have a promo code?",
+    "placeholder": "Enter the promo code",
+    "apply": "Apply",
+    "remove": "Remove the promo code",
+    "percent": "{n}% off the goods",
+    "amount": "{amount} off",
+    "short": "Add {amount} more of goods and the code works",
+    "line": "Promo code discount",
+    "failed": "Could not check the code. Please try again.",
+    "used": "Promo code {code}"
   },
   "points": {
     "use": "Use my points",

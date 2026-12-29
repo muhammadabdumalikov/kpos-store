@@ -17,6 +17,8 @@ export function OrderSummary({
   count,
   model,
   prepay = null,
+  discount = 0,
+  promo = null,
   pointsUsed = 0,
   points = null,
 }: {
@@ -25,6 +27,10 @@ export function OrderSummary({
   model: CheckoutFulfillment;
   /** Card transfer: the amount to send now. Null when paying on receipt. */
   prepay?: number | null;
+  /** Off the goods with a promo code. */
+  discount?: number;
+  /** The promo code: the offer to type one, the field, or the code that works (PromoRow). */
+  promo?: ReactNode;
   /** Loyalty points coming off the sum. */
   pointsUsed?: number;
   /** The shopper's points and the tick that spends them (PointsRow). */
@@ -36,7 +42,7 @@ export function OrderSummary({
   const threshold = model.fulfillment.freeDeliveryFrom;
   const showNudge = isDelivery && model.freeShortfall > 0 && threshold !== null;
   const progress = showNudge ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 0;
-  const payable = model.payable - pointsUsed;
+  const payable = model.payable - discount - pointsUsed;
   const later = prepay === null ? 0 : Math.max(0, payable - prepay);
 
   return (
@@ -96,6 +102,17 @@ export function OrderSummary({
           </div>
         )}
 
+        {promo}
+
+        {discount > 0 && (
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-[15px] font-medium text-gray-600 dark:text-gray-300">{t("promo.line")}</span>
+            <span className="text-[15px] font-bold text-success-600 dark:text-success-400">
+              −<Money value={discount} currency={currency} suffixClassName="" />
+            </span>
+          </div>
+        )}
+
         {points}
 
         {pointsUsed > 0 && (
@@ -112,7 +129,7 @@ export function OrderSummary({
 
       <div className="flex items-baseline justify-between gap-3 border-t border-gray-900/[0.08] pt-3 dark:border-white/[0.08]">
         <span className="text-[16px] font-bold text-gray-900 dark:text-white/90">
-          {isDelivery || pointsUsed > 0 ? t("cart.payable") : t("cart.totalPrice")}
+          {isDelivery || discount > 0 || pointsUsed > 0 ? t("cart.payable") : t("cart.totalPrice")}
         </span>
         <Money
           value={payable}

@@ -68,9 +68,12 @@ export function OrderCard({
   const byCustomer = order.cancelReason === "customer_cancelled";
   const cancelTime = cancelled ? cancelledAt(order) : null;
 
-  const goods = toAmount(order.totalAmount);
+  // What the lines above add up to; a promo code then takes its part off.
+  const discount = order.promoCode ? toAmount(order.discountAmount ?? 0) : 0;
+  const total = toAmount(order.totalAmount);
+  const goods = total + discount;
   const fee = toAmount(order.deliveryFee);
-  const payable = order.payable !== undefined ? toAmount(order.payable) : goods + fee;
+  const payable = order.payable !== undefined ? toAmount(order.payable) : total + fee;
   const pointsUsed = toAmount(order.pointsUsed ?? 0);
   const showPayment = paymentStage(order) !== null;
 
@@ -251,7 +254,7 @@ export function OrderCard({
       ) : null}
 
       <div className="flex flex-col gap-1.5 border-t border-dashed border-gray-200 pt-3 dark:border-gray-700">
-        {isDelivery || pointsUsed > 0 ? (
+        {isDelivery || discount > 0 || pointsUsed > 0 ? (
           <>
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-gray-500 dark:text-gray-400">
@@ -261,6 +264,14 @@ export function OrderCard({
                 {formatPrice(goods)}
               </span>
             </div>
+            {discount > 0 && (
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="min-w-0 truncate font-medium text-gray-500 dark:text-gray-400">
+                  {t("promo.used").replace("{code}", order.promoCode ?? "")}
+                </span>
+                <span className="shrink-0 font-semibold text-gray-900 dark:text-white/90">−{formatPrice(discount)}</span>
+              </div>
+            )}
             {isDelivery && (
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium text-gray-500 dark:text-gray-400">
