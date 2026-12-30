@@ -1,0 +1,201 @@
+/* Shabnam's contact page (looks/shabnam-contact.tsx), after the Eurus demo as
+   measured at 1440 and 390 px: a tall picture on one half, the form on grey on
+   the other. Loaded by app/contact only. Text sizes are the theme's (--t-*). */
+:root[data-theme="shabnam"] .shabnam-contact {
+  display: grid;
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+:root[data-theme="shabnam"] .shabnam-contact-photo {
+  overflow: hidden;
+}
+:root[data-theme="shabnam"] .shabnam-contact-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 928px;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-contact-body {
+  min-width: 0;
+  padding: 28px var(--shabnam-edge) 40px;
+}
+:root[data-theme="shabnam"] .shabnam-contact h1 {
+  font: 500 var(--t-h4);
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-contact-text {
+  margin-top: 8px;
+  color: var(--color-gray-600);
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+:root[data-theme="shabnam"] .shabnam-contact .shabnam-btn {
+  margin-top: 20px;
+  border-color: var(--sn-ink-btn, var(--color-ink));
+  background: var(--sn-ink-btn, var(--color-ink));
+  color: #fff;
+}
+/* A wide button would show a corner of the sage that waits under it. */
+:root[data-theme="shabnam"] .shabnam-contact .shabnam-btn:not(:hover)::before {
+  transform: translate(-20%, 160%) rotate(10deg);
+}
+:root[data-theme="shabnam"] .shabnam-contact .shabnam-btn[disabled] {
+  opacity: 0.6;
+}
+
+/* ── The form ────────────────────────────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-contact-form {
+  margin-top: 19px;
+}
+:root[data-theme="shabnam"] .shabnam-contact-field {
+  position: relative;
+}
+:root[data-theme="shabnam"] .shabnam-contact-field + .shabnam-contact-field {
+  margin-top: 13px;
+}
+:root[data-theme="shabnam"] .shabnam-contact-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 20px 24px 6px;
+  border: 1px solid var(--color-gray-400);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink);
+  /* With less than 16 px an iPhone zooms the page into the field. */
+  font: 300 16px/23.2px var(--font-outfit);
+  outline: none;
+  transition: border-color 0.2s var(--shabnam-ease);
+}
+:root[data-theme="shabnam"] .shabnam-contact-field textarea {
+  height: auto;
+  min-height: 111px;
+  resize: vertical;
+}
+:root[data-theme="shabnam"] .shabnam-contact-field :is(input, textarea):focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-ink);
+}
+:root[data-theme="shabnam"] .shabnam-contact-field [aria-invalid] {
+  border-color: var(--color-error-600);
+}
+/* The label lies in the field and moves up once something is typed. */
+:root[data-theme="shabnam"] .shabnam-contact-field label {
+  position: absolute;
+  top: 15px;
+  left: 25px;
+  color: var(--color-muted);
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.2s var(--shabnam-ease);
+}
+:root[data-theme="shabnam"] .shabnam-contact-field :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+  transform: translateY(-10px) scale(0.8);
+}
+:root[data-theme="shabnam"] .shabnam-contact-form [role="status"] {
+  min-height: 20px;
+  margin-top: 14px;
+  font: 400 var(--t-p);
+}
+:root[data-theme="shabnam"] .shabnam-contact-form :is([data-state="badEmail"], [data-state="noMessage"], [data-state="failed"]) {
+  color: var(--color-error-600);
+}
+:root[data-theme="shabnam"] .shabnam-contact-form > small {
+  display: block;
+  color: var(--color-muted);
+  font: 300 var(--t-cap);
+}
+
+/* ── The shop's own contacts ─────────────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-contact-ways {
+  margin-top: 28px;
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-contact-ways li {
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-contact-ways li > :is(a, div) {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 14px;
+  padding-block: 8px;
+  font: 400 var(--t-p);
+}
+:root[data-theme="shabnam"] .shabnam-contact-ways svg {
+  flex: none;
+}
+:root[data-theme="shabnam"] .shabnam-contact-ways span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-contact-ways small {
+  display: block;
+  color: var(--color-muted);
+  font: 300 var(--t-cap);
+}
+
+@media (min-width: 768px) {
+  :root[data-theme="shabnam"] .shabnam-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: min(900px, 100vh);
+  }
+  :root[data-theme="shabnam"] .shabnam-contact[data-bare] {
+    display: block;
+    min-height: 56vh;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact[data-bare] .shabnam-contact-body {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact[data-side="right"] .shabnam-contact-photo {
+    order: 1;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-photo {
+    position: relative;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-photo img {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-body {
+    padding: 64px var(--shabnam-edge) 64px clamp(32px, 6.67vw, 96px);
+  }
+  :root[data-theme="shabnam"] .shabnam-contact[data-side="right"] .shabnam-contact-body {
+    padding-inline: var(--shabnam-edge) clamp(32px, 6.67vw, 96px);
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-form {
+    margin-top: 28px;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-field + .shabnam-contact-field {
+    margin-top: 16px;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-field :is(input, textarea) {
+    font: 300 var(--t-p);
+  }
+  :root[data-theme="shabnam"] .shabnam-contact .shabnam-btn {
+    margin-top: 26px;
+    padding-inline: 43px;
+  }
+}
+@media (hover: hover) {
+  :root[data-theme="shabnam"] .shabnam-contact .shabnam-btn:not([disabled]):hover {
+    border-color: var(--sn-lift);
+    color: #141514;
+  }
+  :root[data-theme="shabnam"] .shabnam-contact-ways a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="shabnam"] .shabnam-contact-field :is(input, textarea, label) {
+    transition: none;
+  }
+}

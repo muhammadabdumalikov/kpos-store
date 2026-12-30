@@ -13,6 +13,7 @@ import { platformCreditUrl } from "@/lib/platform-credit";
 import { apiBase, getStoreProducts, type StoreCategory, type StoreInfo } from "@/lib/store-api";
 import { storeContacts } from "@/lib/store-contacts";
 import { getStoreSlugClient } from "@/lib/store-slug";
+import { pagePreview } from "@/lib/theme-preview";
 import { useStoreInfo } from "@/lib/use-store-info";
 import { STORE_HERO_ID } from "../../MobileHeader";
 import { CreditWords } from "../../PlatformCredit";
@@ -47,6 +48,13 @@ export function useCategories(): StoreCategory[] {
       categoriesJob = fetch(`${apiBase()}/store/categories${query}`)
         .then((r) => (r.ok ? (r.json() as Promise<StoreCategory[]>) : []))
         .catch(() => []);
+      const preview = pagePreview();
+      if (preview) {
+        // The owner's shop has no categories yet: the theme's sample ones.
+        categoriesJob = categoriesJob.then(async (all) =>
+          Array.isArray(all) && all.length > 0 ? all : (await import("@/lib/theme-samples")).categoriesOf(preview),
+        );
+      }
     }
     void categoriesJob.then((all) => live && setList(Array.isArray(all) ? all : []));
     return () => {

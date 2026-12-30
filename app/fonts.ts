@@ -1,16 +1,24 @@
 import {
   Alegreya_Sans,
+  Almarai,
+  Barlow,
+  Barlow_Semi_Condensed,
   Comfortaa,
   Cormorant_Garamond,
   Didact_Gothic,
+  DM_Sans,
   EB_Garamond,
   Exo_2,
+  Fustat,
   Geist,
   Geologica,
   Golos_Text,
+  Host_Grotesk,
   IBM_Plex_Mono,
   IBM_Plex_Sans,
   Inter_Tight,
+  Instrument_Serif,
+  Inter,
   JetBrains_Mono,
   Libre_Bodoni,
   Literata,
@@ -20,8 +28,10 @@ import {
   Nunito,
   Nunito_Sans,
   Onest,
+  Oranienbaum,
   Oswald,
   Playfair,
+  Playfair_Display,
   Prata,
   Raleway,
   Readex_Pro,
@@ -29,6 +39,7 @@ import {
   Shantell_Sans,
   Sofia_Sans,
   Sofia_Sans_Extra_Condensed,
+  Sofia_Sans_Semi_Condensed,
   Unbounded,
   Yeseva_One,
   Ysabeau,
@@ -429,4 +440,110 @@ export const didactGothic = Didact_Gothic({
   display: 'swap',
   preload: false,
   variable: '--font-didact',
+});
+
+/** Lavha and Chinni: body. It has no Cyrillic: Onest (Lavha) and Golos (Chinni) take those letters. */
+export const fustat = Fustat({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-fustat',
+});
+
+/** Lavha: titles and the menu. No Cyrillic either: Onest. */
+export const hostGrotesk = Host_Grotesk({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-host',
+});
+
+/** Libos and Chinni: a narrow, tall serif for names, titles and buttons, the last word of a title in its italic.
+ *  It has no Cyrillic, so Oranienbaum takes those letters; without `adjustFontFallback: false` the
+ *  generated fallback face would take them first. */
+export const instrumentSerif = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-instrument-serif',
+});
+
+export const oranienbaum = Oranienbaum({
+  subsets: ['cyrillic', 'cyrillic-ext'],
+  weight: '400',
+  display: 'swap',
+  preload: false,
+  variable: '--font-oranienbaum',
+});
+
+/** Libos: the body. No Cyrillic either: Golos takes it. */
+export const almarai = Almarai({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-almarai',
+});
+
+/** Shabnam: titles and buttons. It has no Russian letters and no fallback face: Onest, next in the stack, draws them. Its body is Nunito. */
+export const dmSans = DM_Sans({
+  subsets: ['latin', 'latin-ext'],
+  axes: ['opsz'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-dm-sans',
+});
+
+/** Shabnam: the end of a title, in italic. */
+export const playfairDisplay = Playfair_Display({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  display: 'swap',
+  preload: false,
+  style: 'italic',
+  variable: '--font-playfair-display',
+});
+
+/** Sado: a plain engineered sans, bold in the titles (no Cyrillic: Sofia Sans takes it). */
+export const barlow = Barlow({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '700', '900'],
+  display: 'swap',
+  preload: false,
+  // Or the stand-in Arial would take the Cyrillic before Sofia Sans does.
+  adjustFontFallback: false,
+  variable: '--font-barlow',
+});
+
+/** Dovon: titles and buttons. It has no Cyrillic; Sofia Sans Semi Condensed after it sets Russian. */
+export const barlowSemi = Barlow_Semi_Condensed({
+  weight: '700',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-barlow-semi',
+});
+
+export const sofiaSemi = Sofia_Sans_Semi_Condensed({
+  weight: '700',
+  subsets: ['cyrillic', 'cyrillic-ext'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-sofia-semi',
+});
+
+/** Dovon: body. */
+export const inter = Inter({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-inter',
 });

@@ -1,0 +1,1984 @@
+@import "./chinni-tale.css";
+/* Chinni: tableware and things for the home, after Gathergoods, a cookware
+   shop's site (the owner's pick of 2026-12-28). Warm paper, black pills, a green
+   strip on top, a brown footer; sky blue for the markdowns, yellow slips on it.
+   Instrument Serif for the titles, Fustat for the rest; neither has Cyrillic,
+   Oranienbaum and Golos stand in there.
+   Parts: app/components/soha/looks/chinni*.tsx. */
+:root[data-theme="chinni"] {
+  --font-outfit: 'kpos-apos', var(--font-fustat), var(--font-golos), 'Segoe UI', 'Noto Sans', 'PT Sans', Arial, sans-serif;
+  --font-head: 'kpos-apos', var(--font-instrument-serif), var(--font-oranienbaum), Georgia, 'Noto Serif', serif;
+  --color-black: #000000;
+  --color-white: #f7f3eb;
+  --color-gray-25: #fdfbf7;
+  --color-gray-50: #f7f3eb;
+  --color-gray-100: #efeae0;
+  --color-gray-200: #dedbd3;
+  --color-gray-300: #c9c4b9;
+  --color-gray-400: #98938a;
+  --color-gray-500: #696969;
+  --color-gray-600: #54524e;
+  --color-gray-700: #3b3936;
+  --color-gray-800: #1f1e1c;
+  --color-gray-900: #000000;
+  --color-gray-950: #000000;
+  --color-page: #f7f3eb;
+  --color-card: #ffffff;
+  --color-panel: #e9e2d8;
+  --color-line: #dedbd3;
+  --color-ink: #000000;
+  --color-muted: #696969;
+  --color-band: #3f7f61;
+  --color-on-band: #ffffff;
+  --color-spot: #ffc1a2;
+  --color-on-spot: #000000;
+  --color-error-600: #c4301c;
+  --color-primary: #000000;
+  --color-primary-hover: #262626;
+  --color-on-primary: #ffffff;
+  --chinni-sale: #cf3d0f;
+  --chinni-sky: #d7ebff;
+  --chinni-sand: #e9e2d8;
+  --chinni-yellow: #f8f083;
+  --chinni-brown: #3e2518;
+  --chinni-mint: #bfe6c0;
+  --chinni-edge: 16px;
+  --chinni-gap: 48px;
+  --chinni-roll: .5s cubic-bezier(.25, 1, .5, 1);
+  /* The titles in three steps, as the sample has them: phone, tablet, desk. */
+  --t72: 50.4px;
+  --t48: 33.6px;
+  --t40: 28px;
+  --t32: 22.4px;
+  --t28: 18px;
+  --t24: 18px;
+  --bag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M4 9h16l-1.2 10.2H5.2zM8.2 9l2.3-4.5h3L15.8 9'/%3E%3C/svg%3E");
+  --r-card: 12px;
+  --r-tile: 12px;
+  --r-ctl: 999px;
+}
+/* Ink for a shop that chose no accent of its own; :where() leaves it no weight. */
+:where(:root[data-theme="chinni"]) {
+  --color-brand-25: #fdfbf7;
+  --color-brand-50: #f4efe6;
+  --color-brand-100: #e9e2d8;
+  --color-brand-200: #d3cabc;
+  --color-brand-300: #aca598;
+  --color-brand-400: #6f6b64;
+  --color-brand-500: #1f1e1c;
+  --color-brand-600: #000000;
+  --color-brand-700: #000000;
+  --color-brand-800: #000000;
+  --color-brand-900: #000000;
+  --color-brand-950: #000000;
+}
+@media (min-width: 750px) {
+  :root[data-theme="chinni"] {
+    --chinni-edge: 30px;
+    --chinni-gap: 80px;
+  }
+}
+/* A long Uzbek word must not be cut in two on the narrowest phones. */
+@media (max-width: 359px) {
+  :root[data-theme="chinni"] { --t72: 42px; }
+}
+@media (min-width: 768px) {
+  :root[data-theme="chinni"] {
+    --t72: 64.8px;
+    --t48: 43.2px;
+    --t40: 36px;
+    --t32: 28.8px;
+    --t28: 25.2px;
+  }
+}
+@media (min-width: 1200px) {
+  :root[data-theme="chinni"] {
+    --chinni-edge: max(50px, calc(50vw - 840px));
+  }
+}
+@media (min-width: 1280px) {
+  :root[data-theme="chinni"] {
+    --t72: 72px;
+    --t48: 48px;
+    --t40: 40px;
+    --t32: 32px;
+    --t28: 28px;
+    --t24: 24px;
+  }
+}
+
+:root[data-theme="chinni"],
+:root.tg[data-theme="chinni"] {
+  --nav-height: 0px;
+}
+
+:root[data-theme="chinni"] {
+  & body {
+    /* The blocks that reach the window's edges must not push a sideways scroll. */
+    overflow-x: clip;
+    font-weight: 500;
+  }
+  & :is(h1, .font-head) {
+    font-weight: 400;
+    letter-spacing: -.02em;
+  }
+
+  /* Fustat's even figures come with an even, very wide space: "145   000". */
+  & .tabular-nums { font-variant-numeric: normal; }
+  & main h1 { font-size: var(--t48); line-height: 1.2; }
+
+  /* The product page's photos lie on white, like the cards. */
+  & :has(> .no-scrollbar > .product-slide) { background: #fff; }
+  @media (min-width: 768px) {
+    & :has(> .no-scrollbar > .product-slide) { border-radius: 12px; }
+  }
+
+  /* ── Type and small parts ──────────────────────────────────────────────── */
+  & .chinni-h1,
+  & .chinni-h2,
+  & .chinni-h3,
+  & .chinni-h4 {
+    font-family: var(--font-head);
+    font-weight: 400;
+    letter-spacing: -.02em;
+    color: var(--color-ink);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  & .chinni-h1 { font-size: var(--t72); line-height: 1.2; }
+  & .chinni-h2 { font-size: var(--t48); line-height: 1.2; }
+  & .chinni-h3 { font-size: var(--t40); line-height: 1.2; }
+  & .chinni-h4 { font-size: var(--t28); line-height: 1.2; }
+  & :is(.chinni-show-card, .chinni-side-head, .chinni-pass-card) .chinni-h4 { font-size: var(--t32); }
+  & :is(.chinni-h1, .chinni-h2, .chinni-h3) em { font-style: italic; }
+  & .chinni-kicker,
+  & .chinni-label {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  & .chinni-label {
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--chinni-yellow);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 14px;
+  }
+  /* A thin line grows under a link from its start. */
+  & .chinni-under {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .5s cubic-bezier(.3, 1, .3, 1);
+  }
+  @media (hover: hover) {
+    & :is(a, button):hover .chinni-under { background-size: 100% 1px; }
+  }
+
+  /* The pill: its words roll up and the same words follow from below. */
+  & .chinni-go,
+  & .chinni-act .add-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: #000;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  & .chinni-go {
+    width: fit-content;
+    &[data-tone="light"] { background: #fff; color: #000; }
+    &:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+  }
+  & .chinni-roll {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    & > span { display: block; transition: transform var(--chinni-roll); }
+    &::after {
+      content: attr(data-text) / "";
+      position: absolute;
+      inset: 0;
+      transform: translateY(var(--roll, 36px));
+      transition: transform var(--chinni-roll);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    & .chinni-go:hover .chinni-roll {
+      & > span { transform: translateY(calc(-1 * var(--roll, 36px))); }
+      &::after { transform: none; }
+    }
+  }
+
+  /* Round arrows: the arrow leaves through its ring and the next one comes in. */
+  & .chinni-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  & .chinni-arrow {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    transition: border-color .3s, opacity .3s;
+    & > span { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+    & svg { position: absolute; transition: transform .3s ease; }
+    & svg:last-child { transform: translateX(-34px); }
+    &[data-dir="prev"] > span { transform: scaleX(-1); }
+    &[aria-disabled] { opacity: .3; cursor: default; }
+  }
+  & .chinni-arrows[data-bare] {
+    gap: 0;
+    & .chinni-arrow { border-color: transparent; background: none; }
+  }
+  @media (hover: hover) {
+    & .chinni-arrow:not([aria-disabled]):hover {
+      border-color: #000;
+      & svg:first-child { transform: translateX(34px); }
+      & svg:last-child { transform: none; }
+    }
+  }
+  & .chinni-zoom { display: block; overflow: hidden; border-radius: 12px; }
+
+  /* Blocks run to the window's edges and keep the shop's margin inside. */
+  & .chinni-block { margin-top: var(--chinni-gap); }
+  & .chinni-wide {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: var(--chinni-edge);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-rise[data-reveal]:not([data-seen]) { opacity: 0; }
+    & .chinni-rise[data-seen] { animation: chinni-up 1s both; }
+  }
+
+  /* ── The frame ─────────────────────────────────────────────────────────── */
+  & .chinni-strip {
+    background: var(--color-band);
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-on-band);
+  }
+  & .chinni-strip-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 var(--chinni-edge);
+  }
+  & .chinni-strip-side:first-child { display: none; }
+  & .chinni-strip-side { display: flex; align-items: center; gap: 20px; font-weight: 700; }
+  & .chinni-strip-side :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  & .chinni-strip-line { padding: 6px 0; }
+  @media (min-width: 768px) { & .chinni-strip-line { font-size: 16px; line-height: 24px; } }
+  & .chinni-langs { position: relative; justify-content: flex-end; letter-spacing: -.02em; }
+  & .chinni-langlist {
+    position: absolute;
+    top: calc(100% - 4px);
+    right: 0;
+    z-index: 45;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .14);
+    color: #000;
+    & button { width: 100%; padding: 0 20px; }
+    & button:is(:hover, [aria-pressed="true"]) { background: var(--chinni-sand); }
+  }
+  & .chinni-bar {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: var(--color-page);
+    color: var(--color-ink);
+    transition: box-shadow .3s;
+    &[data-moved] { box-shadow: 0 1px 12px rgb(0 0 0 / .09); }
+  }
+  & .chinni-bar-in {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    padding: 0 var(--chinni-edge);
+  }
+  & .chinni-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  & .chinni-burger { margin-left: -10px; }
+  & .chinni-nav { display: none; }
+  & .chinni-logo { min-width: 0; text-align: center; }
+  & .chinni-logo-img { height: 36px; max-width: 100%; object-fit: contain; }
+  & .chinni-wordmark {
+    display: block;
+    overflow: hidden;
+    font-family: var(--font-head);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .chinni-tools { display: flex; align-items: center; justify-content: flex-end; margin-right: -8px; }
+  & :is(.chinni-word, .chinni-cart-word) { display: none; }
+  & .chinni-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    & b {
+      position: absolute;
+      top: 3px;
+      right: 1px;
+      min-width: 18px;
+      padding: 2px 5px;
+      border-radius: 9px;
+      background: var(--color-spot);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 14px;
+      text-align: center;
+      color: var(--color-on-spot);
+    }
+  }
+
+  /* The menu and the search over a dimmed page. */
+  & .chinni-panel {
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    &::backdrop { background: rgb(0 0 0 / .5); }
+    &[data-side="left"] { width: min(400px, 88vw); height: 100dvh; }
+    &[data-side="top"] { width: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-panel[open] {
+      &[data-side="left"] { animation: chinni-from-left .4s cubic-bezier(.25, 1, .5, 1); }
+      &[data-side="top"] { animation: chinni-from-top .4s cubic-bezier(.25, 1, .5, 1); }
+      &::backdrop { animation: chinni-fade .3s; }
+    }
+  }
+  & .chinni-panel-in { position: relative; padding: 64px 24px 32px; }
+  & .chinni-panel-x { position: absolute; top: 10px; right: 10px; }
+  & .chinni-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 13.92px;
+    font-weight: 700;
+    line-height: 20.88px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  & .chinni-menu-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    & button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: #fff; font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: -.02em; }
+    & button[aria-pressed="true"] { background: #000; color: #fff; }
+  }
+  & .chinni-searchbox {
+    max-width: 720px;
+    margin: 0 auto;
+    & > p { margin-bottom: 16px; font-family: var(--font-head); font-size: var(--t28); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; text-align: center; }
+  }
+  @media (max-width: 767px) { & .chinni-searchbox > p { font-size: var(--t32); } }
+
+  /* ── The slideshow ─────────────────────────────────────────────────────── */
+  & .chinni-slides { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  & .chinni-slide {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .6s ease, visibility 0s .6s;
+    &[data-on] { visibility: visible; opacity: 1; transition: opacity .6s ease; }
+  }
+  & .chinni-slide-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--chinni-brown);
+  }
+  & .chinni-slide-media {
+    position: absolute;
+    inset: 0;
+    & img { width: 100%; height: 100%; object-fit: cover; }
+    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .42), rgb(0 0 0 / .1) 60%, rgb(0 0 0 / .25)); }
+  }
+  & .chinni-slide-words {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    color: #fff;
+  }
+  & .chinni-slide-title {
+    max-width: 13em;
+    font-family: var(--font-head);
+    font-size: var(--t72);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    &[data-size="m"] { font-size: 36px; }
+    &[data-size="s"] { font-size: 27px; max-width: 20em; }
+  }
+  & .chinni-slide-text { max-width: 480px; font-size: 16px; line-height: 24px; }
+  & .chinni-slide-product { margin-top: 10px; }
+  & .chinni-pages {
+    position: absolute;
+    top: 438px;
+    left: 8px;
+    right: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    & button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 21.6px;
+      letter-spacing: -.02em;
+      opacity: .6;
+      transition: opacity .3s;
+      &:is(:hover, [aria-current]) { opacity: 1; }
+    }
+  }
+  & .chinni-pages button[aria-current] { flex: 1; }
+  & .chinni-pages-line {
+    flex: 1;
+    height: 2px;
+    background: rgb(255 255 255 / .4);
+    & > span { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-pages-line > span { animation: chinni-fill 5s linear both; }
+    & .chinni-hero:is(:hover, :focus-within) .chinni-pages-line > span { animation-play-state: paused; }
+    & .chinni-slide-media img { transform: scale(1.12); transition: transform 1.2s ease; }
+    & .chinni-slide[data-on] .chinni-slide-media img { transform: none; }
+    & .chinni-hero[data-turned] .chinni-slide[data-on] {
+      & .chinni-slide-words > * { animation: chinni-up .9s .15s both; }
+      & .chinni-slide-words > :nth-child(2) { animation-delay: .25s; }
+      & .chinni-slide-words > :nth-child(3) { animation-delay: .35s; }
+      & .chinni-slide-product { animation: chinni-wipe .5s .3s ease both; }
+    }
+  }
+  & .chinni-hero:not([data-turned]) .chinni-slide-media img { transition: none; }
+
+  /* ── The card ──────────────────────────────────────────────────────────── */
+  & .chinni-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+  }
+  & .chinni-card-link { display: flex; flex: 1; flex-direction: column; min-width: 0; border-radius: 12px; }
+  & .chinni-photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    & img { transition: transform .3s ease-in-out, opacity .3s linear; }
+  }
+  & .chinni-photo-second {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    object-fit: cover;
+    opacity: 0;
+  }
+  & .chinni-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    padding: 6.5px 9px;
+    border-radius: 4px;
+    background: var(--chinni-yellow);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 14px;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #000;
+  }
+  & .chinni-tag--sale { background: var(--color-spot); }
+  & .chinni-tag--new { background: #d3f0d4; }
+  & .chinni-tag--soldOut { background: #cfcfcf; }
+  & .chinni-card-words {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 14px 10px 18px;
+    text-align: center;
+  }
+  & .chinni-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    max-height: 22px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    & span {
+      max-width: 90px;
+      overflow: hidden;
+      padding: 0 8px;
+      border: 1px solid var(--color-line);
+      border-radius: 11px;
+      font-size: 14px;
+      line-height: 20px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--color-muted);
+    }
+  }
+  & .chinni-card-name { font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -.02em; color: #000; }
+  & .chinni-price {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 8px;
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #000;
+    align-items: baseline;
+    & s { font-size: 14px; line-height: 21px; color: var(--color-muted); }
+    & > * { white-space: nowrap; }
+    &[data-sale] > span { color: var(--chinni-sale); }
+  }
+  & .chinni-order { max-width: 100%; font-size: 14px; line-height: 21px; color: var(--color-muted); }
+
+  /* What to do with it lies over the photo's foot. */
+  & .chinni-act {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    aspect-ratio: var(--card-aspect, 1 / 1);
+    padding: 10px;
+    pointer-events: none;
+    & > * { pointer-events: auto; }
+    & .add-pill svg { display: none; }
+    & > span { display: none; }
+    & .add-stepper { height: 44px; background: #000; color: #fff; }
+  }
+  & .chinni-count { position: absolute; top: 10px; right: 10px; z-index: 3; }
+  @media (hover: hover) {
+    & .chinni-act { padding: 14px 16px; }
+    & .chinni-card:hover .chinni-photo {
+      & img { transform: scale(1.05); }
+      & .chinni-photo-second { opacity: 1; }
+    }
+    & .chinni-card:is([data-shape="tile"]) .chinni-act .add-pill {
+      width: 100%;
+      opacity: 0;
+      transform: translateY(9.6px);
+      transition: opacity .25s ease-out, transform .25s ease-out, background-color .2s;
+    }
+    & .chinni-card:hover .chinni-act .add-pill,
+    & .chinni-act .add-pill:focus-visible { opacity: 1; transform: none; }
+  }
+  /* Under a finger: a round black button in the photo's corner. */
+  @media (hover: none) {
+    & .chinni-card[data-shape="tile"] .chinni-act {
+      & .add-pill {
+        width: 40px;
+        min-height: 40px;
+        height: 40px;
+        padding: 0;
+        gap: 0;
+        font-size: 0;
+        &::before { content: ""; width: 22px; height: 22px; background: #fff; mask: var(--bag) center / contain no-repeat; }
+      }
+    }
+  }
+  & .chinni-act .add-pill:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+
+  /* On the slideshow: a photo, the words, a round button. */
+  & .chinni-card[data-shape="hero"] {
+    --card-aspect: 1;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px;
+    & .chinni-card-link { flex-direction: row; align-items: center; }
+    & .chinni-photo { flex: none; width: 92px; border-radius: 8px; }
+    & .chinni-tag { display: none; }
+    & .chinni-card-words { align-items: flex-start; padding: 4px 12px; text-align: left; }
+    & .chinni-price { justify-content: flex-start; }
+    & :is(.chinni-choices, .chinni-dyes) { display: none; }
+    & .chinni-act { position: static; flex: none; aspect-ratio: auto; padding: 0 6px 0 0; }
+    & a.add-pill { display: none; }
+    & button.add-pill {
+      width: 48px;
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+      &::before { content: ""; width: 22px; height: 22px; background: #fff; mask: var(--bag) center / contain no-repeat; }
+    }
+    & .add-stepper { width: 112px; }
+    & .chinni-count { position: static; }
+  }
+  & .chinni-card[data-shape="look"] {
+    overflow: visible;
+    border-radius: 0;
+    & .chinni-photo { border-radius: 8px; }
+    & .chinni-card-words { padding: 16px 0; }
+    & .chinni-photo { max-width: 260px; margin-inline: auto; }
+    & .chinni-card-link { justify-content: center; }
+    & .chinni-card-name { font-size: 24px; line-height: 36px; }
+    & .chinni-price { font-size: 19.2px; line-height: 28.8px; & s { font-size: 16px; line-height: 24px; } }
+    & .chinni-tag {
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--chinni-yellow);
+      font-family: var(--font-head);
+      font-size: var(--t24);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      text-transform: none;
+      rotate: -8deg;
+    }
+    & .chinni-tag:not(.chinni-tag--sale) { display: none; }
+    & .chinni-act { position: static; aspect-ratio: auto; padding: 0; }
+    & .add-pill { width: 100%; }
+    & .add-stepper { height: 48px; }
+  }
+
+  /* ── The rows ──────────────────────────────────────────────────────────── */
+  & #home-products { text-align: center; }
+  & .chinni-tabs {
+    margin: 16px calc(-1 * var(--chinni-edge)) 0;
+    padding-inline: var(--chinni-edge);
+    overflow-x: auto;
+    & > div { display: flex; gap: 24px; width: max-content; margin-inline: auto; }
+    & button {
+      min-height: 44px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--color-muted);
+      background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1px no-repeat;
+      transition: background-size .5s cubic-bezier(.3, 1, .3, 1), color .3s;
+      &:is(:hover, [aria-selected="true"]) { background-size: 100% 1px; color: #000; }
+    }
+  }
+  & .chinni-shelf { margin-top: 24px; }
+  & .chinni-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72%, 300px);
+    justify-content: safe center;
+    gap: 10px;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--chinni-edge));
+    padding-inline: var(--chinni-edge);
+    scroll-padding-inline: var(--chinni-edge);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    & > li { min-width: 0; scroll-snap-align: start; }
+  }
+  & .chinni-line {
+    position: relative;
+    height: 2px;
+    max-width: 340px;
+    margin: 28px auto 0;
+    background: var(--color-line);
+    & span { position: absolute; inset-block: 0; background: #000; }
+  }
+
+  /* ── The markdowns ─────────────────────────────────────────────────────── */
+  & .chinni-sale {
+    display: grid;
+    gap: 28px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--chinni-sky);
+  }
+  & .chinni-sale-words { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; & .chinni-go { width: 100%; } }
+  & .chinni-slip {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--chinni-yellow);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: #000;
+    rotate: -3deg;
+  }
+  & .chinni-sale-photos {
+    order: -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    & a { aspect-ratio: 1; background: #fff; }
+  }
+
+  /* ── The wheel ─────────────────────────────────────────────────────────── */
+  & .chinni-orbit {
+    margin-inline: calc(50% - 50vw);
+    overflow-x: clip;
+    text-align: center;
+    & .chinni-kicker { margin-bottom: 12px; padding-inline: var(--chinni-edge); }
+    --card-w: 260px;
+    --card-h: 340px;
+    --step: 20deg;
+    --far: 1300px;
+  }
+  & .chinni-wheel {
+    position: relative;
+    height: var(--card-h);
+    margin-top: 32px;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  & .chinni-wheel-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--card-w);
+    height: var(--card-h);
+    margin-left: calc(var(--card-w) / -2);
+    transform: rotate(calc(var(--turn) * var(--step)));
+    transform-origin: 50% var(--far);
+    transition: transform .8s cubic-bezier(.4, 0, .2, 1), opacity .3s;
+    & > * { width: 100%; height: 100%; background: #fff; }
+    &[data-far] { opacity: 0; pointer-events: none; }
+  }
+  & .chinni-wheel-name {
+    margin: 24px auto;
+    padding-inline: var(--chinni-edge);
+    font-family: var(--font-head);
+    font-size: var(--t40);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: #000;
+    overflow-wrap: anywhere;
+  }
+  & .chinni-wheel-count { min-width: 56px; font-size: 16px; line-height: 24px; color: #000; }
+
+  /* ── One shelf in full ─────────────────────────────────────────────────── */
+  & .chinni-look { display: grid; gap: 10px; }
+  & .chinni-look-photo { aspect-ratio: 1; background: #fff; }
+  & .chinni-look-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 28px 20px;
+    border-radius: 12px;
+    background: #fff;
+    & > h2 { text-align: center; }
+  }
+  & .chinni-look-one { width: 100%; max-width: 380px; margin-inline: auto; }
+  & .chinni-dots {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    & button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+    & span {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--color-line);
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 14px;
+      color: #000;
+      transition: background-color .3s, color .3s, border-color .3s;
+    }
+    & button:hover span { border-color: #000; }
+    & button[aria-pressed="true"] span { border-color: var(--color-spot); background: var(--color-spot); }
+  }
+
+  /* ── The round pictures ────────────────────────────────────────────────── */
+  & #home-categories { text-align: center; }
+  & .chinni-rounds {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 34%;
+    gap: 22px;
+    margin: 28px calc(-1 * var(--chinni-edge)) 0;
+    padding-inline: var(--chinni-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  & .chinni-round {
+    display: block;
+    border-radius: 12px;
+    text-align: center;
+    & .chinni-zoom { aspect-ratio: 1; border-radius: 50%; background: #fff; }
+  }
+  & .chinni-round-name {
+    display: block;
+    margin-top: 16px;
+    font-family: var(--font-head);
+    font-size: var(--t28);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: #000;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── One shelf at a time ───────────────────────────────────────────────── */
+  & .chinni-show { overflow-x: clip; text-align: center; }
+  & .chinni-stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    margin-top: 28px;
+  }
+  & .chinni-show-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 16px 28px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--color-line), 0 18px 0 -8px #ebe7df, 0 32px 0 -16px #f0ece4;
+  }
+  & .chinni-stage { padding-bottom: 18px; }
+  & .chinni-show-photo { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px; background: var(--color-page); }
+  & .chinni-frame {
+    position: absolute;
+    width: 170px;
+    aspect-ratio: 1;
+    padding: 6px;
+    border-radius: 12px;
+    background: #fff;
+    & > :first-child { border-radius: 8px; }
+    display: none;
+    transition: rotate .4s ease;
+    &[data-at="0"] { rotate: -8deg; }
+    &[data-at="1"] { rotate: 8deg; }
+    &[data-at="2"] { rotate: 10deg; }
+  }
+  & .chinni-sticker {
+    position: absolute;
+    bottom: -18px;
+    right: -12px;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--chinni-yellow);
+    font-family: var(--font-head);
+    font-size: var(--t24);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: #000;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-frame { animation: chinni-drop .6s cubic-bezier(.25, 1, .5, 1) both; }
+    & .chinni-show-card { animation: chinni-fade .5s both; }
+  }
+  & .chinni-switch {
+    margin: 28px calc(-1 * var(--chinni-edge)) 0;
+    padding-inline: var(--chinni-edge);
+    overflow-x: auto;
+    & > div { display: flex; width: max-content; margin-inline: auto; padding: 6px; border-radius: 8px; background: var(--chinni-sand); }
+    & button {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      white-space: nowrap;
+      color: var(--color-muted);
+      transition: background-color .3s, color .3s;
+      &:is(:hover, [aria-pressed="true"]) { color: #000; }
+      &[aria-pressed="true"] { background: #fff; }
+    }
+  }
+
+  /* ── About the shop ────────────────────────────────────────────────────── */
+  & .chinni-about {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    min-height: 560px;
+    overflow: hidden;
+    padding: 16px;
+    border-radius: 12px;
+    background: #214234;
+    & > h2 { position: relative; color: #fff; }
+  }
+  & .chinni-about-photo {
+    position: absolute;
+    inset: 0;
+    & img { width: 100%; height: 100%; object-fit: cover; }
+    &::after { content: ""; position: absolute; inset: 0; background: rgb(18 44 33 / .4); }
+  }
+  & .chinni-folds { position: relative; display: grid; gap: 10px; }
+  & .chinni-fold {
+    align-self: end;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-muted);
+    & summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #000;
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker { display: none; }
+      & svg { flex: none; transition: rotate .3s; }
+    }
+    &[open] summary svg { rotate: 45deg; }
+    & > p { padding: 0 20px 20px; }
+  }
+  & .chinni-fold--flat { display: flex; align-items: center; min-height: 52px; padding: 12px 20px; font-weight: 700; line-height: 1; text-transform: uppercase; color: #000; }
+  @media (min-width: 768px) { & .chinni-fold summary, & .chinni-fold--flat { font-size: 18px; } }
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      & .chinni-fold {
+        interpolate-size: allow-keywords;
+        &::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+        &[open]::details-content { height: auto; }
+      }
+    }
+  }
+
+  /* ── A tall picture beside two shelves ─────────────────────────────────── */
+  & .chinni-poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    text-align: center;
+    min-height: 480px;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 24px 20px;
+    border-radius: 12px;
+    background: var(--chinni-brown);
+    & > :not(.chinni-poster-photo) { position: relative; }
+    & > .chinni-label { position: absolute; top: 30px; }
+    & > h2 { color: #fff; }
+    &::after { content: ""; position: absolute; inset: 35% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / .62)); }
+  }
+  & .chinni-poster-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  & .chinni-side { display: grid; gap: 32px; }
+  & .chinni-side-rows { display: grid; gap: 32px; min-width: 0; & > section { min-width: 0; } }
+  @media (max-width: 749px) { & .chinni-side-head .chinni-arrows { display: none; } }
+  & .chinni-side-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 12px; }
+
+  /* ── How to reach the shop ─────────────────────────────────────────────── */
+  & .chinni-reach {
+    & > h2 { text-align: center; }
+    & > ul {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 74%;
+      margin: 16px calc(-1 * var(--chinni-edge)) 0;
+      padding-inline: var(--chinni-edge);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    & li + li { border-left: 1px solid var(--color-line); }
+    & li > * { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 28px 16px; border-radius: 12px; text-align: center; }
+    & svg { color: #000; stroke-width: 1; }
+    & .chinni-h4 { margin-top: 18px; }
+  }
+  & .chinni-reach-text { margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--color-muted); overflow-wrap: anywhere; }
+
+  /* ── The running names ─────────────────────────────────────────────────── */
+  & .chinni-ticker {
+    display: flex;
+    margin: var(--chinni-gap) calc(50% - 50vw) 0;
+    overflow: hidden;
+    background: var(--chinni-sand);
+    & p { display: flex; flex: none; padding: 14px 0; font-size: 16px; font-weight: 700; line-height: 16px; text-transform: uppercase; white-space: nowrap; color: #000; }
+    & span { display: flex; align-items: center; }
+    & span::after { content: ""; width: 4px; height: 4px; margin-inline: 24px; border-radius: 50%; background: #000; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-ticker p { animation: chinni-run 60s linear infinite; }
+    & .chinni-ticker:hover p { animation-play-state: paused; }
+  }
+
+  /* ── A picture that stays, goods that pass ─────────────────────────────── */
+  & .chinni-pass {
+    display: grid;
+    gap: 14px;
+    & > * { min-width: 0; }
+    & > ul {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 14px;
+      margin-inline: calc(-1 * var(--chinni-edge));
+      padding-inline: var(--chinni-edge);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+  }
+  & .chinni-pass-card { height: 100%; & .chinni-go { margin-top: auto; } }
+  & .chinni-pass-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 20px 32px;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    & .chinni-zoom { width: 100%; aspect-ratio: 1; border-radius: 8px; }
+  }
+
+  & .chinni-pass-stay .chinni-poster { align-items: flex-start; text-align: left; }
+
+  /* ── Leaning pictures ──────────────────────────────────────────────────── */
+  & #home-fan { text-align: center; }
+  & .chinni-fan {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    margin: 16px calc(-1 * var(--chinni-edge)) 0;
+    padding: 16px var(--chinni-edge);
+    overflow-x: auto;
+    & li { transition: rotate .4s ease; }
+  }
+
+  /* ── The footer ────────────────────────────────────────────────────────── */
+  & .chinni-footer {
+    margin-top: var(--chinni-gap);
+    padding: 48px var(--chinni-edge) calc(24px + env(safe-area-inset-bottom));
+    background: var(--chinni-brown);
+    font-size: 16px;
+    line-height: 24px;
+    color: #fff;
+  }
+  & .chinni-foot-top { display: grid; gap: 40px; }
+  & .chinni-foot-brand { text-align: center; }
+  & .chinni-foot-logo { display: block; max-width: 100%; border-radius: 8px; }
+  & .chinni-foot-img { max-height: 96px; max-width: 280px; object-fit: contain; }
+  & .chinni-foot-name { display: block; font-family: var(--font-head); font-size: 72px; font-weight: 400; line-height: 1; letter-spacing: -.04em; color: var(--chinni-mint); overflow-wrap: anywhere; }
+  & .chinni-foot-line { margin-top: 20px; font-family: var(--font-head); font-size: var(--t32); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+  & .chinni-foot-cols {
+    display: grid;
+    & h2 button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; border-radius: 8px; font: inherit; text-transform: inherit; }
+    & h2 svg { transition: rotate .3s; }
+    & [data-open] h2 svg { rotate: 45deg; }
+    & > * { border-bottom: 1px solid rgb(255 255 255 / .2); }
+    & > [data-open] { padding-bottom: 16px; }
+    & > :not([data-open]) > :not(h2) { display: none; }
+    & h2 { font-size: 16px; font-weight: 700; line-height: 16px; text-transform: uppercase; }
+  }
+  & .chinni-foot-link { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: 40px; overflow-wrap: anywhere; }
+  & .chinni-foot-address { padding-top: 8px; }
+  & .chinni-foot-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 21px;
+    & small { font-size: 14px; }
+  }
+  & .chinni-foot-credit { display: inline-flex; align-items: center; min-height: 40px; }
+  & .chinni-foot-social {
+    margin-right: 56px; /* clear of the button back to the top */
+    display: flex;
+    gap: 8px;
+    & a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .3); border-radius: 50%; transition: background-color .3s, color .3s; }
+    & a:hover { background: #fff; color: var(--chinni-brown); }
+  }
+  & .chinni-up {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 25;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-page);
+    color: #000;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .3s, visibility .3s;
+    &[data-shown] { visibility: visible; opacity: 1; }
+    & > * { grid-area: 1 / 1; }
+    & > svg:first-child { width: 44px; height: 44px; rotate: -90deg; }
+    & circle { fill: none; stroke: #000; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--read, 0)); }
+  }
+  /* The catalogue and related goods on a phone: the home page's gaps. */
+  @media (max-width: 1023px) {
+    & .soha-grid { gap: 10px; }
+  }
+
+  /* ── Wider ─────────────────────────────────────────────────────────────── */
+  @media (min-width: 750px) {
+    & .chinni-row { grid-auto-columns: calc((100% - 20px) / 3); }
+    & .chinni-rounds {
+      grid-auto-columns: calc((100% - 96px) / 5);
+      gap: 24px;
+      &[data-fits] { justify-content: center; }
+    }
+    & .chinni-slide-frame { height: 560px; }
+    & .chinni-pages { top: 500px; left: 20px; right: auto; & button[aria-current] { flex: none; } }
+    & .chinni-pages-line { flex: none; width: 120px; }
+    & .chinni-slide-words { padding: 32px; }
+    & .chinni-slide-title { &[data-size="m"] { font-size: 48px; } &[data-size="s"] { font-size: 34px; } }
+    & .chinni-look { grid-template-columns: 58fr 42fr; }
+    & .chinni-look-photo { aspect-ratio: auto; min-height: 100%; position: relative; & > * { position: absolute; inset: 0; } }
+    & .chinni-look-card { justify-content: center; padding: 40px 24px; }
+    & .chinni-folds { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+    & .chinni-folds:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .chinni-folds:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 480px); justify-content: center; }
+    & .chinni-sale-photos { gap: 10px; }
+    & .chinni-stage { min-height: 500px; align-items: center; }
+    & .chinni-stage { padding-bottom: 0; }
+    & .chinni-show-card { width: 380px; box-shadow: none; }
+    & .chinni-frame { display: block; width: 15.5vw; aspect-ratio: 4 / 5; &[data-at="0"] { top: 12%; left: 2%; } &[data-at="1"] { top: 20%; right: 2%; width: 17vw; } &[data-at="2"] { top: 46%; left: 13%; width: 11vw; } }
+    & .chinni-reach > ul { grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+    & .chinni-pass { grid-template-columns: 57fr 43fr; gap: 30px; & > ul { grid-auto-flow: row; grid-auto-columns: auto; gap: 60px; margin: 0; padding: 0; overflow: visible; } }
+    & .chinni-pass-stay .chinni-poster { position: sticky; top: 145px; min-height: 0; height: min(540px, calc(100vh - 180px)); }
+    & .chinni-fan {
+      grid-auto-columns: minmax(0, 1fr);
+      overflow: visible;
+      & li:nth-child(odd) { rotate: -2deg; }
+      & li:nth-child(even) { rotate: 2deg; }
+      & li:is(:hover, :focus-within) { rotate: 0deg; }
+    }
+    & .chinni-foot-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      & > * { border: 0; }
+      & > :not([data-open]) > :not(h2) { display: revert; }
+      & > :not([data-open]) > .chinni-foot-link { display: flex; }
+      & h2 { margin-bottom: 6px; opacity: .65; }
+      & h2 button { justify-content: flex-start; min-height: 32px; pointer-events: none; }
+      & h2 svg { display: none; }
+    }
+  }
+  @media (min-width: 1024px) {
+    & .chinni-strip-in { grid-template-columns: 1fr auto 1fr; min-height: 48px; }
+    & .chinni-strip-side:first-child { display: flex; }
+    & .chinni-strip-line { text-align: center; }
+    & .chinni-bar-in { height: 85px; gap: 24px; }
+    & .chinni-burger { display: none; }
+    & .chinni-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-width: 0;
+      font-size: 13.92px;
+      font-weight: 700;
+      line-height: 20.88px;
+      text-transform: uppercase;
+      & :where(a, .chinni-mega-host > button) { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; white-space: nowrap; }
+      & .chinni-mega :is(a) { white-space: normal; }
+      & .chinni-mega-host > button { text-transform: inherit; font-weight: inherit; }
+      & .chinni-mega-host > button svg { transition: rotate .3s; }
+      & .chinni-mega-host > button[aria-expanded="true"] svg { rotate: 180deg; }
+    }
+    & .chinni-nav-cat { max-width: 170px; & > span { overflow: hidden; text-overflow: ellipsis; } }
+    & .chinni-nav-cat:nth-of-type(n + 2) { display: none; }
+    & .chinni-logo { max-width: 34vw; }
+    & .chinni-logo-img { height: 48px; }
+    & .chinni-wordmark { font-size: 44px; line-height: 1.2; }
+    & .chinni-tools { gap: 18px; margin-right: 0; font-size: 16px; }
+    & .chinni-word { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+    & .chinni-cart { gap: 8px; & b { position: static; min-width: 24px; padding: 5px; border-radius: 12px; } }
+    & .chinni-cart-word { display: inline; }
+    & .chinni-cart-icon { display: none; }
+
+    /* The wide menu hangs from the bar over a dimmed page. */
+    & .chinni-mega-host > button { height: 85px; }
+    & .chinni-dim { position: absolute; inset: 100% 0 auto; height: 100vh; background: rgb(0 0 0 / .6); }
+    & .chinni-mega {
+      position: absolute;
+      top: 100%;
+      left: calc(var(--chinni-edge) + 8px);
+      right: calc(var(--chinni-edge) + 8px);
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr) 308px 308px;
+      gap: 40px 10px;
+      max-height: calc(100vh - 85px);
+      overflow-y: auto;
+      padding: 50px 32px;
+      /* The gap under the bar is the panel's own: the pointer crosses it without shutting the menu. */
+      border-top: 8px solid transparent;
+      border-radius: 0 0 6px 6px;
+      background: var(--color-page) padding-box;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 26px;
+      text-transform: none;
+    }
+    & .chinni-mega-lead { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-head); font-size: var(--t24); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; & a { min-height: 40px; } }
+    & .chinni-mega-list {
+      & > p { margin-bottom: 8px; font-size: 16px; font-weight: 700; line-height: 16px; text-transform: uppercase; color: var(--color-muted); }
+      & ul { columns: 2; column-gap: 24px; }
+      & li { break-inside: avoid; }
+    }
+    & .chinni-nav .chinni-mega-card {
+      display: block;
+      border-radius: 12px;
+      & .chinni-zoom { aspect-ratio: 3 / 2; background: #fff; }
+    }
+    & .chinni-mega-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-family: var(--font-head); font-size: var(--t24); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
+    & .chinni-mega-go { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border: 1px solid var(--color-line); border-radius: 50%; }
+
+    & .chinni-slide-product {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      width: 226px;
+      margin: 0;
+    }
+    & .chinni-card[data-shape="hero"] {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      & .chinni-card-link { flex-direction: column; align-items: stretch; }
+      & .chinni-photo { width: 100%; border-radius: 0; }
+      & .chinni-tag { top: 10px; left: 10px; }
+      & .chinni-card-words { align-items: center; padding: 10px 10px 18px; text-align: center; }
+      & .chinni-price { justify-content: center; }
+      & .chinni-act { position: absolute; aspect-ratio: 1; padding: 10px; }
+      & .add-stepper { width: 100%; }
+      & .chinni-count { position: absolute; }
+    }
+    & .chinni-slide-frame { height: 660px; }
+    & .chinni-slide-words { max-width: calc(100% - 280px); padding: 50px; gap: 20px; }
+    & .chinni-pages { top: 590px; left: 40px; }
+
+    & .chinni-shelf { margin-top: 32px; }
+    & .chinni-row { grid-auto-columns: calc((100% - 40px) / 5); }
+    & .chinni-row[data-size="side"] { grid-auto-columns: calc((100% - 20px) / 3); }
+    & .chinni-line { margin-top: 40px; }
+
+    & .chinni-sale { grid-template-columns: minmax(0, 1fr) minmax(0, 848px); align-items: center; padding: 32px; gap: 32px; }
+    & .chinni-sale-photos { order: 0; }
+    & .chinni-sale-words { align-items: flex-start; align-self: stretch; text-align: left; & .chinni-slip { margin-bottom: auto; } & .chinni-go { width: fit-content; } }
+
+    & .chinni-orbit { --card-w: 285px; --card-h: 380px; --step: 14deg; --far: 1750px; }
+    & .chinni-wheel { margin-top: 48px; }
+    & .chinni-wheel-name { position: relative; z-index: 1; max-width: 420px; }
+    & .chinni-orbit .chinni-arrows { position: relative; z-index: 1; }
+    & .chinni-wheel-count { display: none; }
+
+    & .chinni-show-card { width: 426px; }
+    & .chinni-stage { min-height: 560px; margin-top: 40px; }
+
+    & .chinni-about { min-height: 700px; padding: 40px 30px 30px; }
+    & .chinni-side { grid-template-columns: 440px minmax(0, 1fr); align-items: start; gap: 50px; & > .chinni-poster { position: sticky; top: 105px; height: 660px; } }
+    & .chinni-side .chinni-row { justify-content: start; }
+    & .chinni-poster { min-height: 660px; padding: 30px; }
+    & .chinni-side-rows { gap: 50px; align-content: space-between; }
+    & .chinni-ticker span::after { margin-inline: 30px; }
+    & .chinni-pass-card { width: 374px; margin-inline: auto; padding: 16px 16px 30px; }
+    & .chinni-fan { gap: 0; margin-top: 32px; & .chinni-poster { min-height: 620px; } }
+
+    & .chinni-footer { padding-top: 80px; }
+    & .chinni-foot-top { grid-template-columns: 1fr 1fr; gap: 80px; }
+    & .chinni-foot-brand { text-align: left; }
+    & .chinni-foot-name { font-size: 110px; }
+    & .chinni-foot-line { max-width: 440px; margin-top: 64px; }
+    & .chinni-foot-end { margin-top: 72px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .2); }
+    & .chinni-up { right: 30px; bottom: 30px; }
+  }
+  /* The upright card on the slideshow shows its button under the pointer, like the others. */
+  @media (min-width: 1024px) and (hover: hover) {
+    & .chinni-card[data-shape="hero"] button.add-pill:not(:focus-visible) { opacity: 0; transition: opacity .25s ease-out; }
+    & .chinni-card[data-shape="hero"]:hover button.add-pill { opacity: 1; }
+  }
+  @media (min-width: 1360px) {
+    & .chinni-nav-cat:nth-of-type(n + 2) { display: inline-flex; }
+    & .chinni-nav-cat:nth-of-type(n + 3) { display: none; }
+  }
+  @media (min-width: 1680px) {
+    & .chinni-nav-cat:nth-of-type(n + 3) { display: inline-flex; }
+  }
+}
+
+@keyframes chinni-up { from { opacity: 0; transform: translateY(30px); } }
+@keyframes chinni-fade { from { opacity: 0; } }
+@keyframes chinni-fill { from { transform: scaleX(0); } }
+@keyframes chinni-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes chinni-run { to { transform: translateX(-100%); } }
+@keyframes chinni-drop { from { opacity: 0; translate: 0 40px; } }
+@keyframes chinni-from-left { from { transform: translateX(-100%); } }
+@keyframes chinni-from-top { from { transform: translateY(-100%); } }
+
+/* ── The inner pages: catalogue, product, cart (looks/chinni-pages.tsx) ─────── */
+:root[data-theme="chinni"] {
+  & main:has(> * [data-part], > [data-part], .chinni-top, .chinni-cart-top, .chinni-cart-none) {
+    max-width: none;
+    padding-inline: var(--chinni-edge);
+  }
+  & main:has(.chinni-top, [data-part="product"], .chinni-cart-top, .chinni-cart-none) { padding-top: 0; & > div:has(.chinni-top) { padding-top: 0; } }
+
+  & [data-part="grid"], & [data-part="related"] > .soha-grid { gap: 8px; }
+  & .chinni-bar:not([data-home]) { border-bottom: 1px solid var(--color-line); }
+  & .chinni-trail {
+    padding: 14px 0;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-muted);
+    & ol { display: flex; min-width: 0; }
+    & li { display: flex; align-items: center; gap: 8px; flex: none; max-width: 45%; }
+    & li:not(:last-child) { padding-right: 8px; }
+    & li:last-child { display: block; flex: 0 1 auto; max-width: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #000; }
+    & a { position: relative; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 4px; transition: color .3s; &:hover { color: #000; } }
+    & svg { flex: none; }
+  }
+
+  & .chinni-circles {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 128px;
+    gap: 24px;
+    margin-inline: calc(-1 * var(--chinni-edge));
+    padding-inline: var(--chinni-edge);
+    scroll-padding-inline: var(--chinni-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    & .chinni-round-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    & [aria-current] .chinni-under { background-size: 100% 1px; }
+    & .chinni-zoom > * { transition: transform .5s ease; }
+  }
+  @media (hover: hover) {
+    & .chinni-circles a:hover .chinni-zoom > * { transform: scale(1.06); }
+  }
+
+  /* ── Catalogue ─────────────────────────────────────────────────────────── */
+  & .chinni-top .chinni-line { display: none; }
+  & .chinni-top-title {
+    margin: 48px auto 0;
+    max-width: 800px;
+    font-family: var(--font-head);
+    font-size: var(--t48);
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    &[data-found] { font-size: var(--t40); }
+    & em { font-style: italic; }
+  }
+  
+  & .chinni-sift {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 8px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+  }
+  & .chinni-sift-count { order: -2; flex: 1; min-width: 40%; }
+  & .chinni-sift-view {
+    order: -1;
+    display: flex;
+    & button { display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -4px; border-radius: 8px; color: #c5c0b6; transition: color .3s; }
+    & button:is(:hover, [aria-pressed="true"]) { color: #000; }
+    & svg { width: 24px; height: 24px; }
+  }
+  & .chinni-pick {
+    position: relative;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: calc(50% - 4px);
+    &[data-end] { margin-left: auto; }
+    & > button {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--chinni-sand);
+      border-radius: 40px;
+      background: var(--chinni-sand);
+      font-size: 16px;
+      transition: background-color .3s, border-color .3s;
+      & svg { flex: none; transition: rotate .2s cubic-bezier(.4, 0, .2, 1); }
+      &:hover { border-color: #000; }
+      &[aria-expanded="true"] { border-color: #000; background: #fff; & svg { rotate: 180deg; } }
+    }
+  }
+  & .chinni-pick-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    width: max-content;
+    min-width: 200px;
+    max-width: min(300px, calc(100vw - 2 * var(--chinni-edge)));
+    max-height: min(420px, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 8px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .12);
+    [data-end] > & { left: auto; right: 0; }
+    & button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-align: left;
+      outline: none;
+      &:is(:hover, :focus-visible) { background: var(--color-page); }
+      & i { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border: 1px solid rgb(0 0 0 / .25); border-radius: 50%; }
+      &[aria-checked="true"] i { border-color: #000; background: #000; color: #fff; }
+    }
+  }
+  /* So the mouse does not fall between the pill and its list. */
+  & .chinni-pick:hover::after { content: ""; position: absolute; top: 100%; right: 0; left: 0; height: 10px; }
+
+  /* The goods as lines: the photo, the words, what to do with it. */
+  & .chinni-cat[data-view="list"] .soha-grid {
+    grid-template-columns: minmax(0, 1fr);
+    & .chinni-card { flex-direction: row; align-items: center; min-height: 0; }
+    & .chinni-card-link { flex-direction: row; align-items: center; gap: 4px; }
+    & .chinni-photo { flex: none; width: 140px; }
+    & .chinni-card-words { align-items: flex-start; padding: 14px 10px; text-align: left; }
+    & .chinni-choices, & .chinni-price { justify-content: flex-start; }
+    & .chinni-act { position: static; flex: none; aspect-ratio: auto; width: 64px; & > * { min-width: 0; } }
+    & .chinni-card[data-stepper] .chinni-act { width: 128px; }
+    & .chinni-count { top: 50%; right: 14px; translate: 0 -50%; }
+  }
+
+  & .chinni-write {
+    display: grid;
+    gap: 10px;
+    margin-top: 60px;
+  }
+  & .chinni-write-photo { overflow: hidden; border-radius: 12px; aspect-ratio: 5 / 3; & img { width: 100%; height: 100%; object-fit: cover; } }
+  & .chinni-write-words {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 24px;
+    min-height: 260px;
+    padding: 32px 16px;
+    border-radius: 12px;
+    background: var(--chinni-sky);
+    text-align: center;
+    & > p { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    & .chinni-go:last-child:not(:first-child) { background: #fff; color: #000; }
+    & .chinni-go { transition: background-color .3s, color .3s; &:hover { background: #262626; color: #fff; } }
+  }
+
+  /* ── Product ───────────────────────────────────────────────────────────── */
+  & [data-part="product"] { margin-top: 0; padding-top: 0; gap: 24px 50px; }
+  & [data-part="gallery"] { margin-inline: calc(-1 * var(--chinni-edge)); & > .absolute { display: none; } }
+  & .chinni-gallery {
+    & ul {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 84%;
+      gap: 8px;
+      padding-inline: var(--chinni-edge);
+      scroll-padding-inline: var(--chinni-edge);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      outline: none;
+      &:not(:has(> :nth-child(2))) { grid-auto-columns: 100%; }
+    }
+    & li { overflow: hidden; border-radius: 12px; background: #fff; aspect-ratio: 1; scroll-snap-align: start; }
+    & img { width: 100%; height: 100%; object-fit: contain; }
+    & ul:focus-visible li { box-shadow: inset 0 0 0 2px #000; }
+    &[data-sold] img { opacity: .45; filter: grayscale(1); }
+  }
+  & .chinni-gallery .chinni-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    & span { width: 8px; height: 8px; border-radius: 4px; background: #000; opacity: .2; transition: opacity .3s; &[data-on] { opacity: 1; } }
+  }
+  & .chinni-gallery-none { display: grid; place-content: center; justify-items: center; gap: 12px; aspect-ratio: 1; margin-inline: var(--chinni-edge); border-radius: 12px; background: #fff; color: var(--color-gray-400); }
+
+  & [data-part="panel"] { display: flex; flex-direction: column; padding-top: 0; & > * { max-width: none; } }
+  & [data-part="title"] { order: -2; margin: 0; font-family: var(--font-head); font-size: var(--t32); font-weight: 400; line-height: 1.2; }
+  & [data-part="flags"] {
+    order: -1;
+    gap: 12px;
+    margin-top: 4px;
+    & span { background: none; }
+    & a > span { height: auto; padding: 0; border-radius: 0; border-bottom: 1px solid currentColor; font-size: 16px; font-weight: 500; line-height: 24px; color: #000; }
+    & > span { height: 26px; padding: 0 10px; line-height: 14px; border-radius: 5px; background: #d3f0d4; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #000; }
+  }
+  & [data-part="price"] {
+    margin-top: 8px;
+    & > span:not(.rounded-full) { font-size: 19.2px; font-weight: 700; line-height: 28.8px; letter-spacing: normal; color: inherit; }
+    & > span:not(.rounded-full):has(~ s) { color: var(--chinni-sale); }
+    & > s { order: -1; margin: 0 4px 0 0; font-size: 14px; font-weight: 700; line-height: 21px; }
+    & > .rounded-full { padding: 6.5px 9px; border-radius: 5px; background: var(--color-spot); font-size: 14px; font-weight: 700; line-height: 14px; text-transform: uppercase; color: #000; }
+  }
+  & [data-part="stock"] { margin-top: 12px; font-size: 16px; font-weight: 500; line-height: 24px; color: #06801f; & > span { width: 10px; height: 10px; margin: 0 5px; background: #069c24; outline: 4px solid rgb(6 156 36 / .25); } }
+  @media (prefers-reduced-motion: no-preference) {
+    & [data-part="stock"] > span { animation: chinni-pulse 2s linear infinite; }
+  }
+  & [data-part="options"] {
+    margin-top: 20px;
+    & [role="group"] > p { font-size: 16px; font-weight: 500; line-height: 24px; color: #000; & span { color: var(--color-muted); } }
+    & button {
+      min-width: 56px;
+      font-size: 16px;
+      line-height: 24px;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--color-line);
+      font-weight: 500;
+      color: #000;
+      transition: box-shadow .25s;
+      &:not(:disabled):hover { background: transparent; box-shadow: inset 0 0 0 1px #000; }
+      &[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 1.5px #000; color: #000; }
+      &:focus-visible { box-shadow: 0 0 0 2px var(--color-page), 0 0 0 4px #000; }
+    }
+  }
+  & [data-part="buy"] {
+    flex-wrap: wrap;
+    gap: 14px 12px;
+    margin-top: 24px;
+    & > :first-child { flex: 1 1 100%; }
+    & [data-part="quantity"] { height: 48px; border: 1px solid var(--color-line); background: transparent; & button { height: 46px; } }
+    & .buy-box .add-pill { height: 48px; padding-inline: 8px; white-space: nowrap; font-size: 16px; line-height: 36px; letter-spacing: -.02em; background: #fff; color: #000; border: 1px solid #fff; transition: border-color .3s; &:hover { background: #fff; border-color: #000; } &:focus-visible { box-shadow: 0 0 0 2px var(--color-page), 0 0 0 4px #000; } }
+  }
+  & .chinni-now { flex: 1 1 100%; }
+  & .chinni-go--wide { width: 100%; }
+  & [data-part="to-cart"] { flex: 1 1 100%; & a { width: auto; height: 44px; padding: 0; border-radius: 4px; background: none; text-decoration: underline; text-underline-offset: 4px; } }
+  & [data-part="details"] { margin-top: 24px; }
+  & .chinni-terms {
+    display: grid;
+    gap: 8px;
+    & li { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 16px; border-radius: 12px; background: var(--chinni-sand); font-size: 16px; line-height: 24px; color: #000; }
+    & svg { flex: none; width: 24px; height: 24px; }
+    & p { min-width: 0; overflow-wrap: anywhere; }
+    & b { display: block; font-weight: 700; letter-spacing: -.02em; }
+  }
+  & .chinni-more {
+    margin-top: 14px;
+    border-bottom: 1px solid var(--color-line);
+    & summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-radius: 4px; font-family: var(--font-head); font-size: var(--t28); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; color: #000; list-style: none; cursor: pointer; &::-webkit-details-marker { display: none; } & svg { flex: none; transition: rotate .3s; } }
+    &[open] summary svg { rotate: 45deg; }
+    & > p { padding-bottom: 20px; font-size: 16px; line-height: 24px; white-space: pre-line; overflow-wrap: anywhere; color: #000; }
+  }
+  & .chinni-share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -.02em;
+    color: #000;
+    & a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--chinni-sand); transition: background-color .3s, color .3s; &:hover { background: #000; color: #fff; } }
+    & svg { width: 20px; height: 20px; }
+  }
+  & [data-part="ask"] { order: 5; height: 48px; margin-top: 16px; background: var(--chinni-sand); font-size: 16px; font-weight: 700; line-height: 36px; letter-spacing: -.02em; color: #000; transition: background-color .3s, color .3s; &:hover { background: #000; color: #fff; } & svg { display: none; } }
+
+  & .chinni-float {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 32;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+    box-shadow: 0 0 24px rgb(0 0 0 / .12);
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    visibility: hidden;
+    translate: 0 110%;
+    transition: translate .4s cubic-bezier(.25, 1, .5, 1), visibility 0s .4s;
+    &[data-on] { visibility: visible; translate: 0 0; transition: translate .4s cubic-bezier(.25, 1, .5, 1); }
+    & :is(img, .chinni-float-none) { flex: none; width: 50px; height: 50px; object-fit: contain; }
+    & p { display: grid; flex: 1; min-width: 0; }
+    & button { flex: none; height: 44px; padding: 0 18px; font-weight: 700; line-height: 36px; letter-spacing: -.02em; border-radius: 40px; background: #000; color: #fff; transition: background-color .3s; &:hover { background: #333; } &[aria-disabled] { opacity: .4; } &:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; } }
+  }
+  &:has(.chinni-float[data-on]) .chinni-up { bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+  & .chinni-kinds, & [data-part="related"] { margin-top: var(--chinni-gap); }
+  & .chinni-kinds { & h2 { text-align: center; } & .chinni-circles { margin-top: 28px; } }
+  & [data-part="related"] {
+    & > div:first-child { justify-content: center; & a { display: none; } }
+    & h2 { font-family: var(--font-head); font-size: var(--t48); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; text-align: center; }
+    & > .soha-grid { margin-top: 28px; }
+  }
+
+  /* Beside the words, below them: three goods that go with this one. */
+  & .chinni-pair {
+    order: 9;
+    margin-top: 32px;
+    & .chinni-h3 { font-size: var(--t28); }
+    & ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 16px; }
+    & .chinni-card { flex-direction: row; align-items: center; border-radius: 8px; }
+    & .chinni-card-link { flex-direction: row; align-items: center; min-width: 0; border-radius: 8px; }
+    & .chinni-photo { flex: none; width: clamp(84px, 30vw, 140px); }
+    & .chinni-card-words { flex: 1; min-width: 0; align-items: flex-start; padding: 12px 10px 12px 16px; text-align: left; }
+    & :is(.chinni-dyes, .chinni-choices, .chinni-price) { justify-content: flex-start; }
+    & .chinni-act {
+      position: static;
+      flex: none;
+      aspect-ratio: auto;
+      padding: 0 16px 0 0;
+      & .add-pill {
+        width: 48px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        padding: 0;
+        gap: 0;
+        font-size: 0;
+        opacity: 1 !important;
+        transform: none !important;
+        &::before { content: ""; width: 24px; height: 24px; background: #fff; mask: var(--bag) center / contain no-repeat; }
+      }
+    }
+    & .chinni-card[data-stepper] .chinni-act { width: 136px; }
+    & .chinni-tag { display: none; }
+  }
+
+  /* Colours as dots: on a card and on the product page. */
+  & .chinni-dyes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 21px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 21px;
+    & i { width: 17px; height: 17px; border: 1px solid rgb(0 0 0 / .08); border-radius: 50%; }
+  }
+  & [data-part="options"] button[data-dye] {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--dye) content-box;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    font-size: 0;
+    box-shadow: 0 0 0 0 #000;
+    &:not(:disabled):hover { background: var(--dye) padding-box; box-shadow: 0 0 0 1px rgb(0 0 0 / .3); }
+    &[aria-pressed="true"] { background: var(--dye) padding-box; box-shadow: 0 0 0 1px #000; }
+    &:focus-visible { box-shadow: 0 0 0 2px #000; }
+  }
+
+  & .chinni-thumbs { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & [data-part="grid"] > *, & [data-part="gallery"], & [data-part="panel"], & [data-part="related"] .soha-grid > * { animation: chinni-up 1s ease backwards; }
+  }
+
+  /* ── Cart ──────────────────────────────────────────────────────────────── */
+  & .chinni-cart-top { text-align: center; & h1 { margin-top: 24px; font-size: var(--t40); line-height: 1.2; } }
+  & .chinni-free {
+    max-width: 500px;
+    margin: 20px auto 0;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #000;
+  }
+  & .chinni-free-line {
+    height: 4px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(0 0 0 / .1);
+    & span { display: block; height: 100%; border-radius: 2px; background: #000; transform-origin: 0 50%; transition: transform .5s ease; }
+  }
+  & [data-part="cart"] { margin-top: 40px; }
+  & [data-part="lines"] > ul { gap: 10px; }
+  & [data-part="line"] { padding: 16px 12px; border: 0; border-radius: 8px; background: #fff; }
+  & .cart-thumb { border-radius: 4px; background: #fff; }
+  & [data-part="line"] h3 { font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -.02em; }
+  & [data-part="line"] div:has(> input) { border: 1px solid var(--color-line); background: transparent; & input { font-size: 16px; font-weight: 500; } }
+  & [data-part="cart"] :is(h2) { font-family: var(--font-head); font-size: var(--t28); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
+  & [data-part="cart"] :is(input[type="tel"], input[type="text"], textarea):not([data-part="line"] input) { background: #fff; }
+  & [data-part="summary"] {
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 20px;
+    & > section { padding: 0; background: none; & .bg-white { background: var(--color-page); } }
+  }
+  /* The order form's small steps of type, brought to the page's two: 16 and 14. */
+  & [data-part="cart"] {
+    & :is(.text-\[14px\], .text-\[15px\], .text-\[16px\], .text-\[17px\], .text-sm, .text-md) { font-size: 16px; line-height: 24px; letter-spacing: normal; }
+    & :is(.text-\[11px\], .text-\[12px\], .text-\[13px\], .text-xs) { font-size: 14px; line-height: 21px; }
+    & label.text-\[13px\] { font-size: 16px; font-weight: 500; line-height: 24px; }
+    & .text-\[22px\] { font-size: 19.2px; line-height: 28.8px; letter-spacing: normal; }
+    & .text-\[0\.78em\] { font-size: 1em; font-weight: inherit; }
+    & [data-part="line"] h3 { letter-spacing: -.02em; }
+    & [data-part="summary"] button.h-14 { font-size: 18px; line-height: 44px; letter-spacing: -.02em; }
+  }
+  & main:has([data-part="cart"]) .fixed > button.h-14 {
+    font-size: 16px;
+    line-height: 36px;
+    letter-spacing: -.02em;
+    & :is(span, .tabular-nums) { font-size: 1em; line-height: inherit; letter-spacing: inherit; }
+    & .font-semibold { font-weight: inherit; }
+  }
+  /* "Nothing here": the catalogue without finds, the orders before the first one. */
+  & main :is(h1, h2, h3, p):has(+ p.max-w-\[300px\]),
+  & main > section > h2:has(+ p.max-w-\[34ch\]) { font-family: var(--font-head); font-size: var(--t28); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
+  & main p.max-w-\[300px\], & main > section > p.max-w-\[34ch\] { max-width: 34ch; font-size: 16px; line-height: 24px; }
+  & main p.max-w-\[300px\] + div :is(a, button), & main > section > p.max-w-\[34ch\] + a { min-height: 48px; padding-inline: 24px; border-radius: 999px; font-size: 16px; font-weight: 700; line-height: 36px; letter-spacing: -.02em; }
+  & .chinni-seen { margin-top: 60px; & .chinni-row { margin-top: 28px; justify-content: start; } }
+  & main:has(.chinni-cart-none) [data-part="cart-top"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .chinni-cart-none {
+    padding: 0 0 40px;
+    text-align: center;
+    & > p:not(.chinni-h3) { margin-top: 14px; font-size: 16px; line-height: 24px; }
+    & .chinni-circles { margin-top: 32px; grid-auto-columns: min(254px, 65vw); gap: 50px; }
+    & > .chinni-go { margin-top: 32px; }
+    & > .chinni-h3 { margin-top: 48px; font-size: var(--t48); }
+  }
+
+  /* The cart that comes in from the right. */
+  & .chinni-panel[data-side="right"] {
+    width: calc(100vw - 16px);
+    max-width: 428px;
+    height: calc(100dvh - 16px);
+    margin: 8px 8px 8px auto;
+    border-radius: 8px;
+    overflow: hidden;
+    & .chinni-panel-in { height: 100%; padding: 0; }
+    & .chinni-panel-x { z-index: 1; }
+  }
+  & .chinni-tray {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px 16px 12px;
+    & .chinni-free { width: 100%; margin-top: 14px; text-align: left; }
+  }
+  & .chinni-tray-title { padding-right: 48px; font-family: var(--font-head); font-size: var(--t32); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
+  & .chinni-tray-lines {
+    flex: 1;
+    min-height: 0;
+    margin-top: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    & li { display: flex; gap: 12px; margin-bottom: 8px; padding: 12px; border-radius: 8px; background: #fff; font-size: 16px; line-height: 24px; }
+  }
+  & .chinni-tray-photo { display: grid; flex: none; place-items: center; width: 92px; height: 92px; color: var(--color-gray-400); & img { width: 100%; height: 100%; object-fit: contain; } }
+  & .chinni-tray-words { flex: 1; min-width: 0; & > a { letter-spacing: -.02em; } }
+  & .chinni-tray-choice { font-size: 14px; line-height: 21px; color: var(--color-muted); }
+  & .chinni-qty {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    margin-top: 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 40px;
+    & button { display: grid; place-items: center; width: 34px; height: 36px; border-radius: 40px; &:disabled { opacity: .3; } }
+    & span { min-width: 22px; text-align: center; }
+  }
+  & .chinni-tray-end {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 44%;
+    text-align: right;
+    & button { min-height: 32px; border-radius: 4px; font-size: 14px; line-height: 21px; text-decoration: underline; text-underline-offset: 3px; color: var(--color-muted); &:hover { color: #000; } }
+  }
+  & .chinni-tray-foot { margin: 0 -16px; padding: 16px 16px 0; border-top: 1px solid var(--color-line); }
+  & .chinni-tray-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; & span { font-family: var(--font-head); font-size: var(--t28); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; } & b { font-size: 19.2px; line-height: 28.8px; } }
+  & .chinni-tray .chinni-go--wide { min-height: 56px; }
+  & .chinni-tray-back { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 6px; border-radius: 8px; font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: -.02em; & svg { transition: translate .3s; } &:hover svg { translate: 4px 0; } }
+  & .chinni-tray-empty { display: grid; flex: 1; align-content: center; justify-items: center; gap: 20px; font-size: 18px; text-align: center; }
+  & .chinni-panel[data-side="right"]::backdrop { background: rgb(0 0 0 / .7); }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-panel[data-side="right"][open] { animation: chinni-from-right .3s ease-in-out; &::backdrop { animation: chinni-fade .15s linear; } }
+  }
+
+  /* ── Wider ─────────────────────────────────────────────────────────────── */
+  @media (min-width: 750px) {
+    & [data-part="grid"], & [data-part="related"] > .soha-grid { gap: 10px; }
+    & .chinni-circles {
+      grid-auto-columns: calc((100% - 200px) / 5);
+      gap: 50px;
+      &[data-few] { grid-auto-columns: minmax(0, 228px); justify-content: center; }
+    }
+    & .chinni-top-title { margin-top: 90px; }
+    
+    & .chinni-sift { flex-wrap: nowrap; gap: 16px; margin-top: 60px; }
+    & .chinni-sift-count, & .chinni-sift-view { order: 0; }
+    & .chinni-sift-count { flex: none; min-width: 0; margin-left: auto; }
+    & .chinni-pick { max-width: 260px; &[data-end] { margin-left: 0; } & > button { height: 40px; } }
+    & .chinni-cat[data-view="list"] .soha-grid {
+      & .chinni-photo { width: 312px; }
+      & .chinni-card-link { gap: 20px; }
+      & .chinni-card-name { font-size: 24px; line-height: 36px; }
+      & .chinni-act, & .chinni-card[data-stepper] .chinni-act { width: 254px; padding: 20px; }
+      & .chinni-act .add-pill { width: 100% !important; min-height: 48px; height: 48px; font-size: 16px; opacity: 1; transform: none; &::before { display: none; } }
+      & .chinni-act a.add-pill { display: inline-flex; }
+    }
+    & .chinni-write { grid-template-columns: 1fr 1fr; margin-top: 80px; & .chinni-write-photo { aspect-ratio: auto; height: 396px; } & > :only-child { grid-column: 1 / -1; } }
+    & .chinni-kinds .chinni-circles, & [data-part="related"] > .soha-grid { margin-top: 48px; }
+    & .chinni-cart-top h1 { margin-top: 44px; }
+    & .chinni-cart-none > .chinni-h3 { margin-top: 64px; }
+    & .chinni-cart-none .chinni-circles { grid-auto-columns: 190px; justify-content: center; }
+    & [data-part="cart"] { margin-top: 72px; }
+    & .chinni-float { inset: auto 30px 30px auto; width: 420px; border-radius: 8px; & :is(img, .chinni-float-none) { width: 70px; height: 70px; } }
+    &:has(.chinni-float[data-on]) .chinni-up { bottom: 140px; }
+    & .chinni-panel[data-side="right"] { width: 428px; height: calc(100dvh - 32px); margin: 16px 16px 16px auto; border-radius: 8px; }
+    & .chinni-tray { padding: 24px 24px 16px; }
+    & .chinni-tray .chinni-go--wide { --roll: 44px; font-size: 18px; line-height: 44px; }
+    & .chinni-tray-foot { margin-inline: -24px; padding-inline: 24px; }
+    & .chinni-row[data-size="four"] { grid-auto-columns: calc((100% - 30px) / 4); }
+  }
+  @media (min-width: 768px) {
+    & [data-part="gallery"] { margin-inline: 0; }
+    & [data-part="product"] { grid-template-columns: minmax(0, 625fr) minmax(0, 665fr); padding-top: 0; }
+    & .chinni-gallery {
+      & ul { grid-auto-flow: row; grid-auto-columns: auto; gap: 10px; padding: 0; overflow: visible; }
+      & .chinni-dots { display: none; }
+    }
+    & .chinni-gallery-none { margin: 0; }
+    /* Above the goods below it: the floating card lives inside. */
+    /* Taller than the window: it stays by its foot, so all of it is read while the photos go by. */
+    & [data-part="panel"] { position: sticky; top: min(100px, 100vh - var(--panel, 0px) - 20px); z-index: 5; }
+    & .chinni-terms { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); & li { flex-direction: column; justify-content: center; gap: 10px; padding: 18px; text-align: center; } }
+    & .chinni-more summary { min-height: 72px; }
+    & .chinni-share { justify-content: flex-start; }
+  }
+  @media (min-width: 1200px) {
+    /* Four photos and more: a column of small ones that stays beside them. */
+    & [data-part="product"]:has(.chinni-gallery[data-many]) { grid-template-columns: minmax(0, 740fr) minmax(0, 550fr); }
+    & .chinni-gallery[data-many] { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 24px; }
+    & .chinni-thumbs {
+      position: sticky;
+      top: 100px;
+      display: grid;
+      gap: 10px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      & button { overflow: hidden; border: 1px solid transparent; border-radius: 8px; background: #fff; aspect-ratio: 1; transition: border-color .3s; &:is(:hover, [data-on]) { border-color: #000; } }
+      & img { width: 100%; height: 100%; object-fit: contain; }
+    }
+  }
+  @media (min-width: 1024px) {
+    /* Beside "share", as in the sample. */
+    & [data-part="ask"] { align-self: flex-end; width: auto; margin-top: -48px; }
+    & [data-part="cart"] { grid-template-columns: minmax(0, 1fr) 400px; gap: 50px; }
+    & [data-part="line"] { padding: 16px; gap: 16px; & > div:first-child { height: 124px; } & .cart-thumb { width: 124px; height: 124px; } & > div:last-child { min-height: 124px; justify-content: space-between; } }
+    & [data-part="summary"] { padding: 25px; }
+  }
+}
+@keyframes chinni-from-right { from { transform: translateX(105%); } }
+@keyframes chinni-pulse { 50% { outline-width: 7px; outline-color: rgb(6 156 36 / .12); } }

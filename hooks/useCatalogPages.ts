@@ -36,6 +36,7 @@ export function useCatalogPages({
   sort,
   query,
   sale = false,
+  page,
 }: {
   initialProducts: CatalogProduct[];
   initialTotal: number;
@@ -45,11 +46,13 @@ export function useCatalogPages({
   query: string;
   /** Only marked-down products (`?sale=1`). */
   sale?: boolean;
+  /** The numbered page the server rendered, for a look that has them. */
+  page?: number;
 }) {
   // The slug only exists in the browser; on the server render the cache is
   // never consulted, so a null slug there changes nothing.
   const [key] = useState(() =>
-    catalogQueryKey({ slug: getStoreSlugClient(), category, sort, query, sale })
+    catalogQueryKey({ slug: getStoreSlugClient(), category, sort, query, sale, page })
   );
   const preview = usePreviewTheme();
 

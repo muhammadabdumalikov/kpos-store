@@ -1,0 +1,51 @@
+/* Libos's numbers section (looks/libos-numbers.tsx): Blum's sizes and steps
+   (459, 769, 1025 and 1681 px), measured on its live page 2026-12-30. */
+.libos-numbers {
+  position: relative;
+  padding-block: 28px 49px;
+  text-align: center;
+}
+.libos-numbers > p { max-width: 650px; margin: 7px auto 0; font-size: 14px; line-height: 21px; }
+.libos-numbers > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 21px; margin: 28px -7px 0; }
+.libos-numbers li { padding: 24px 7px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+.libos-numbers strong { display: block; margin-bottom: 4px; font-family: var(--font-head); font-size: 40.6px; font-weight: 400; line-height: 1.25; white-space: nowrap; }
+.libos-numbers i { margin-left: .165em; font-style: normal; }
+/* In the free space under the figures, so that the section keeps the sample's height. */
+.libos-numbers > small { position: absolute; inset: auto 0 14px; font-size: 12px; line-height: 18px; color: var(--color-muted); }
+@media (min-width: 459px) {
+  .libos-numbers > .libos-h2 { font-size: 42.5px; }
+  .libos-numbers strong { font-size: 56.1px; }
+}
+@media (min-width: 769px) {
+  .libos-numbers { padding-block: 42px 73.5px; }
+  .libos-numbers > .libos-h2, .libos-numbers > p { max-width: 66.667%; margin-inline: auto; }
+  .libos-numbers > p { max-width: min(66.667%, 650px); margin-top: 10.5px; }
+  .libos-numbers > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 42px -10.5px 0; }
+  .libos-numbers li { padding-inline: 10.5px; }
+  .libos-numbers > small { bottom: 26px; }
+}
+@media (min-width: 1025px) {
+  .libos-numbers { padding-block: 56px 98px; }
+  .libos-numbers > p { margin-top: 14px; }
+  .libos-numbers > ul { margin: 56px -14px 0; }
+  .libos-numbers li { padding-inline: 14px; }
+  .libos-numbers > small { bottom: 40px; }
+}
+@media (min-width: 1681px) {
+  .libos-numbers { padding-block: 70px 122.5px; }
+  .libos-numbers > .libos-h2 { font-size: 50px; }
+  .libos-numbers > p { margin-top: 17.5px; }
+  .libos-numbers > ul { margin: 70px -17.5px 0; }
+  .libos-numbers li { padding-inline: 17.5px; }
+  .libos-numbers strong { font-size: 68.8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .libos-numbers :is(h2, p, li) { transition: opacity .6s, transform .6s; }
+  .libos-numbers > h2 { transition-delay: .3s; }
+  .libos-numbers > p { transition-delay: .6s; }
+  .libos-numbers li:nth-child(1) { transition-delay: .1s; }
+  .libos-numbers li:nth-child(2) { transition-delay: .2s; }
+  .libos-numbers li:nth-child(3) { transition-delay: .3s; }
+  .libos-numbers li:nth-child(4) { transition-delay: .4s; }
+  .libos-numbers[data-reveal]:not([data-seen]) :is(h2, p, li) { opacity: 0; transform: translateY(24px); }
+}

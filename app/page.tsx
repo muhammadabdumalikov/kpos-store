@@ -21,6 +21,8 @@ import {
   getStoreCategories,
   getStoreBanners,
   getStoreInfo,
+  getStoreSections,
+  type StoreCategory,
   type StoreInfo,
   type StoreProduct,
 } from "../lib/store-api";
@@ -33,8 +35,10 @@ import { toOldPrice } from "../lib/product-badges";
 import { sharedOrderLead, stockOf } from "../lib/stock";
 import { SOHA_LOOKS } from "../lib/soha-looks";
 import { normalizeSohaKey, normalizeStoreTheme } from "../lib/store-theme";
-import { sampleProducts, withDemoPictures } from "../lib/theme-preview";
+import { withDemoPictures } from "../lib/theme-preview";
 import { getThemePreview } from "../lib/theme-preview-server";
+import { bannersOf, categoriesOf, dressInfo, goodsOf } from "../lib/theme-samples";
+import { tabCategories } from "../lib/theme-sections";
 import { themeInfo } from "../lib/whole-cover";
 
 const HOME_PRODUCTS = 10;
@@ -70,6 +74,11 @@ function toHomeProduct(p: StoreProduct): HomeProduct {
     categoryId: p.categoryId,
     optionValues: valuesOnSale(p, optionGroups(p.options)[0]),
   };
+}
+
+function toHomeCategory(c: StoreCategory): HomeCategory {
+  const description = c.description?.trim();
+  return { id: c.id, name: c.name, image: c.image, ...(description ? { description } : {}) };
 }
 
 /**
@@ -108,16 +117,23 @@ export default async function Home() {
 
   // Settled separately: a failed category list should not hide the products,
   // and only a failed product list means "the shop could not be opened".
-  const [infoRes, categoriesRes, productsRes, banners] = await Promise.all([
+  const [infoRes, categoriesRes, productsRes, ownBanners, ownSections] = await Promise.all([
     settle(getStoreInfo(slug)),
     settle(getStoreCategories(slug)),
     settle(getStoreProducts({ limit: HOME_PRODUCTS, slug })),
     // Never rejects: a failed banner request is just "no banners".
     getStoreBanners(slug),
+    preview ? getStoreSections(slug, preview) : null,
   ]);
 
+  // A shop with nothing on sale yet previews as the theme's sample shop
+  // (lib/theme-samples): an empty page shows nothing of a theme.
+  const sampled = preview !== null && productsRes.status === "fulfilled" && productsRes.value.total === 0;
+  const banners = sampled && ownBanners.length === 0 ? bannersOf(preview) : ownBanners;
+
   const savedInfo: StoreInfo | null = infoRes.status === "fulfilled" ? infoRes.value : null;
-  const info: StoreInfo | null = savedInfo && preview ? { ...savedInfo, theme: preview } : savedInfo;
+  const info: StoreInfo | null =
+    savedInfo && preview ? { ...dressInfo(savedInfo, preview, sampled, ownBanners.length > 0, ownSections), theme: preview } : savedInfo;
   // A cover with words of its own is shown apart, whole; the theme then draws
   // itself as for a shop without one.
   const face = themeInfo(info);
@@ -126,14 +142,13 @@ export default async function Home() {
   const soha = normalizeSohaKey(info?.theme);
   let categories: HomeCategory[] =
     categoriesRes.status === "fulfilled"
-      ? categoriesRes.value.map((c) => ({ id: c.id, name: c.name, image: c.image }))
+      ? categoriesRes.value.map(toHomeCategory)
       : [];
   const failed = productsRes.status === "rejected";
-  // A shop with nothing on sale yet previews with sample cards: an empty page
-  // shows nothing of a theme.
-  const sampled = preview !== null && productsRes.status === "fulfilled" && productsRes.value.total === 0;
+  const sampleCategories = sampled && categories.length === 0 ? categoriesOf(preview) : [];
+  if (sampleCategories.length > 0) categories = sampleCategories.map(toHomeCategory);
   const newest: StoreProduct[] = sampled
-    ? sampleProducts(preview)
+    ? goodsOf(preview)
     : productsRes.status === "fulfilled"
       ? onSale(dress(productsRes.value.products))
       : [];
@@ -144,7 +159,10 @@ export default async function Home() {
   // the home page shows its range instead of only the newest ten. A small
   // shop already shows everything in the grid; shelves would repeat it.
   let sections: HomeSection[] = [];
-  const shelves = total > products.length && categories.length > 1 ? categories.slice(0, HOME_SHELVES) : [];
+  // The owner may choose the categories and their order; then they stand in a
+  // small shop too, however few goods each has.
+  const chosen = sampled ? [] : tabCategories(info).flatMap((id) => categories.find((c) => c.id === id) ?? []);
+  const shelves = chosen.length > 0 ? chosen : total > products.length && categories.length > 1 ? categories.slice(0, HOME_SHELVES) : [];
 
   // Owners rarely give a category its own picture, and a row of bare names
   // sells nothing: a category without one borrows the photo of its first
@@ -158,13 +176,13 @@ export default async function Home() {
   };
   notePhotos(newest);
   const uncovered = categories
-    .filter((c) => !c.image && !photoOf.has(c.id) && !shelves.some((s) => s.id === c.id))
+    .filter((c) => !sampled && !c.image && !photoOf.has(c.id) && !shelves.some((s) => s.id === c.id))
     .slice(0, CATEGORY_PHOTO_LOOKUPS);
 
   // Jurnal states each listed category's size; the shelf and photo requests
   // already carry most of those totals, the rest cost one small request each.
   const sizes = theme === "jurnal" || (soha !== null && SOHA_LOOKS[soha].counts === true);
-  const countable = sizes ? categories.slice(0, JURNAL_CATEGORIES) : [];
+  const countable = sizes && !sampled ? categories.slice(0, JURNAL_CATEGORIES) : [];
   const counted = new Set([...shelves, ...uncovered].map((c) => c.id));
   const toCount = countable.filter((c) => !counted.has(c.id));
 
@@ -199,8 +217,15 @@ export default async function Home() {
           products: res.status === "fulfilled" ? onSale(dress(res.value.products)).map(toHomeProduct) : [],
         };
       })
-      // One product is not a shelf.
-      .filter((section) => section.products.length > 1);
+      // One product is not a shelf, unless the owner asked for it.
+      .filter((section) => section.products.length > (chosen.length > 0 ? 0 : 1));
+  }
+  if (sampleCategories.length > 0) {
+    for (const c of sampleCategories) counts[c.id] = products.filter((p) => p.categoryId === c.id).length;
+    sections = sampleCategories
+      .map((c) => ({ id: c.id, name: c.name, products: products.filter((p) => p.categoryId === c.id).slice(0, SHELF_PRODUCTS) }))
+      .filter((section) => section.products.length > 1)
+      .slice(0, HOME_SHELVES);
   }
 
   const deals =

@@ -1,0 +1,241 @@
+/* Shabnam: the Katalog menu under the bar and the category cards of the
+   Katalog page (looks/shabnam-katalog.tsx), after the measurements of the
+   Eurus demo at 1440 and 390. Colours are the scheme's own tokens. */
+:root[data-theme="shabnam"] .shabnam-mega-item {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+}
+:root[data-theme="shabnam"] .shabnam-nav:has(.shabnam-mega-item) {
+  align-self: stretch;
+  align-items: center;
+}
+:root[data-theme="shabnam"] .shabnam-mega-toggle {
+  display: inline-flex;
+  width: 28px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-theme="shabnam"] .shabnam-mega-toggle svg {
+  transition: transform 0.3s var(--shabnam-ease);
+}
+:root[data-theme="shabnam"] .shabnam-mega-item[data-open] .shabnam-mega-toggle svg {
+  transform: rotate(180deg);
+}
+:root[data-theme="shabnam"] .shabnam-mega-item[data-open] > a {
+  color: var(--shabnam-sage);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+:root[data-theme="shabnam"] .shabnam-mega {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 40;
+  max-height: calc(100svh - var(--shabnam-header) - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--sn-bar);
+  color: var(--color-ink);
+  animation: shabnam-mega 0.35s ease-out;
+}
+:root[data-theme="shabnam"] .shabnam-mega[hidden] {
+  display: none;
+}
+@keyframes shabnam-mega {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+/* Over the page and the line above the bar, under the bar itself (30). */
+:root[data-theme="shabnam"] .shabnam-mega-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: rgb(0 0 0 / 0.4);
+  animation: shabnam-in 0.35s ease-out;
+}
+:root[data-theme="shabnam"] .shabnam-mega-in {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  max-width: 1720px;
+  padding: 32px var(--shabnam-edge);
+}
+:root[data-theme="shabnam"] .shabnam-mega-side [role="tab"] {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 8px 11px 10px;
+  border-bottom: 1px solid var(--color-line);
+  font: 400 14px/20px var(--font-outfit);
+  text-align: left;
+  transition: background-color 0.2s;
+}
+:root[data-theme="shabnam"] .shabnam-mega-side [role="tab"]:first-child {
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-mega-side [role="tab"] > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-mega-side [role="tab"] svg {
+  flex-shrink: 0;
+}
+:root[data-theme="shabnam"] .shabnam-mega-side [role="tab"][aria-selected="true"] {
+  background: var(--color-panel);
+  color: var(--shabnam-sage);
+}
+/* The bar's own rule for its links is for one line of words. */
+:root[data-theme="shabnam"] .shabnam-nav .shabnam-mega a {
+  max-width: none;
+  white-space: normal;
+}
+:root[data-theme="shabnam"] .shabnam-nav .shabnam-mega .shabnam-mega-whole {
+  margin-top: 8px;
+  padding-left: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:root[data-theme="shabnam"] .shabnam-mega-body {
+  grid-column: 2 / span 4;
+  animation: shabnam-in 0.3s ease-out;
+}
+:root[data-theme="shabnam"] .shabnam-mega-body ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 32px;
+}
+:root[data-theme="shabnam"] .shabnam-nav .shabnam-mega .shabnam-mega-head {
+  display: block;
+}
+:root[data-theme="shabnam"] .shabnam-mega-head b {
+  font: 600 14px/20px var(--font-outfit);
+}
+:root[data-theme="shabnam"] :is(.shabnam-mega-photo, .shabnam-card-photo) {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--color-panel);
+}
+:root[data-theme="shabnam"] .shabnam-mega-photo {
+  margin-block: 12px 6px;
+}
+:root[data-theme="shabnam"] :is(.shabnam-mega-photo, .shabnam-card-photo) > .shabnam-picture-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0, 0, 0.2, 1);
+}
+:root[data-theme="shabnam"] .shabnam-nav .shabnam-mega .shabnam-mega-link {
+  min-height: 32px;
+  padding-block: 6px;
+}
+:root[data-theme="shabnam"] .shabnam-mega-more {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 32px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+@media (max-width: 1023.98px) {
+  :root[data-theme="shabnam"] .shabnam-mega-dim {
+    display: none;
+  }
+}
+
+/* The Katalog page's categories */
+:root[data-theme="shabnam"] .shabnam-cards {
+  margin-top: 24px;
+}
+:root[data-theme="shabnam"] .shabnam-cards ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-cards li > a {
+  display: block;
+  padding-bottom: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-cards b {
+  margin-top: 20px;
+  color: var(--color-ink);
+  font: 500 12px/18px var(--font-head);
+  transition: color 0.2s;
+}
+:root[data-theme="shabnam"] .shabnam-cards small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-muted);
+  font: 300 13px/20px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-cards:not([data-all]) li:nth-child(n + 5) {
+  display: none;
+}
+:root[data-theme="shabnam"] .shabnam-cards > .shabnam-cards-all {
+  display: flex;
+  width: fit-content;
+  margin: 8px auto 0;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+}
+@media (min-width: 640px) {
+  :root[data-theme="shabnam"] .shabnam-cards:not([data-all]) li:nth-child(n + 5):nth-child(-n + 8) {
+    display: block;
+  }
+  :root[data-theme="shabnam"] .shabnam-cards > .shabnam-cards-all:not([data-wide]) {
+    display: none;
+  }
+  :root[data-theme="shabnam"] .shabnam-cards ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-cards {
+    margin-top: 48px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cards ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cards b {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cards small {
+    font-size: 14px;
+  }
+}
+@media (hover: hover) {
+  :root[data-theme="shabnam"] :is(.shabnam-mega-head, .shabnam-cards a):hover .shabnam-picture-img {
+    transform: scale(1.05);
+  }
+  :root[data-theme="shabnam"] .shabnam-cards a:hover b {
+    color: var(--shabnam-sage);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="shabnam"] :is(.shabnam-mega, .shabnam-mega-dim, .shabnam-mega-body) {
+    animation: none;
+  }
+  :root[data-theme="shabnam"] :is(.shabnam-mega-photo, .shabnam-card-photo) > .shabnam-picture-img,
+  :root[data-theme="shabnam"] .shabnam-mega-toggle svg {
+    transition: none;
+  }
+}
+/* The line above the bar goes under the shade too. */
+:root[data-theme="shabnam"] .shabnam-top:has(~ .shabnam-mega-dim) {
+  z-index: auto;
+}

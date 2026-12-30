@@ -1,0 +1,253 @@
+/* Shabnam's search (app/components/soha/looks/shabnam-search.tsx): a white band
+   in the bar's place, a list under its field, the page in sight below. */
+:root[data-theme="shabnam"] .shabnam-find {
+  position: fixed;
+  inset: var(--find-top, 0px) 0 auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 300;
+  outline: none;
+}
+:root[data-theme="shabnam"] .shabnam-find::backdrop {
+  background: transparent;
+}
+:root[data-theme="shabnam"] .shabnam-find-band {
+  position: relative;
+  padding: 56px 20px 64px;
+  background: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-find-box {
+  position: relative;
+  max-width: 992px;
+  margin: 0 auto;
+}
+:root[data-theme="shabnam"] .shabnam-find[data-size="wide"] .shabnam-find-box {
+  max-width: 1400px;
+}
+:root[data-theme="shabnam"] .shabnam-find-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d5d5d5;
+}
+:root[data-theme="shabnam"] .shabnam-find-close::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+}
+:root[data-theme="shabnam"] .shabnam-find-form {
+  position: relative;
+  margin: 0 20px;
+}
+:root[data-theme="shabnam"] .shabnam-find-form input {
+  width: 100%;
+  height: 53px;
+  padding: 0 60px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 300;
+  /* 16 px, or a phone zooms the page into the field. */
+  font-size: 16px;
+  outline: none;
+}
+:root[data-theme="shabnam"] .shabnam-find-form input:focus {
+  border-bottom-color: var(--color-ink);
+}
+:root[data-theme="shabnam"] .shabnam-find-form input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+:root[data-theme="shabnam"] .shabnam-find-form input::-webkit-search-cancel-button {
+  display: none;
+}
+:root[data-theme="shabnam"] .shabnam-find-form button {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-theme="shabnam"] .shabnam-find-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 12px);
+  right: 0;
+  left: 0;
+  padding-top: 24px;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(40 41 40 / 0.14);
+}
+:root[data-theme="shabnam"] .shabnam-find-list:not(:has(.shabnam-find-all)) {
+  padding-bottom: 28px;
+}
+:root[data-theme="shabnam"] .shabnam-find-scroll {
+  max-height: min(60vh, 100dvh - var(--find-top, 0px) - 230px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  transition: opacity 0.15s;
+}
+:root[data-theme="shabnam"] .shabnam-find-list[aria-busy] .shabnam-find-scroll {
+  opacity: 0.5;
+}
+:root[data-theme="shabnam"] .shabnam-find-list h2 {
+  padding: 8px 24px 0;
+  font-size: clamp(14px, 12px + 0.52vw, 18px);
+  letter-spacing: -0.01em;
+  line-height: 1.407;
+  text-transform: uppercase;
+}
+:root[data-theme="shabnam"] .shabnam-find-list section + section {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-find-terms {
+  padding: 10px 24px 8px;
+}
+:root[data-theme="shabnam"] .shabnam-find-terms a {
+  display: block;
+  padding: 10px 0;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-find-goods {
+  display: grid;
+  gap: 8px;
+  padding: 0 24px 10px;
+}
+:root[data-theme="shabnam"] .shabnam-find-goods a {
+  display: flex;
+  gap: 16px;
+  padding: 8px 0;
+}
+:root[data-theme="shabnam"] .shabnam-find-photo {
+  width: 96px;
+  height: 144px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-panel);
+}
+:root[data-theme="shabnam"] .shabnam-find-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-find-words {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-find-kind {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+:root[data-theme="shabnam"] .shabnam-find-name {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 23px;
+}
+:root[data-theme="shabnam"] .shabnam-find-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  line-height: 23px;
+}
+:root[data-theme="shabnam"] .shabnam-find-price[data-sale] > span {
+  color: var(--color-error-600);
+}
+:root[data-theme="shabnam"] .shabnam-find-price s {
+  font-size: 14px;
+}
+:root[data-theme="shabnam"] .shabnam-find-state {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+:root[data-theme="shabnam"] .shabnam-find-note {
+  padding: 14px 24px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+:root[data-theme="shabnam"] .shabnam-find-note button {
+  padding: 8px 4px;
+  text-decoration: underline;
+}
+:root[data-theme="shabnam"] .shabnam-find-all {
+  display: block;
+  padding: 20px 36px;
+  box-shadow: 0 0 6px -2px rgb(40 41 40 / 0.4);
+  font-size: 14px;
+  line-height: 20.3px;
+  text-align: center;
+}
+@media (hover: hover) {
+  :root[data-theme="shabnam"] :is(.shabnam-find-terms a, .shabnam-find-all):hover,
+  :root[data-theme="shabnam"] .shabnam-find-goods a:hover .shabnam-find-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-find-band {
+    padding-inline: 96px;
+  }
+  :root[data-theme="shabnam"] .shabnam-find-form {
+    margin: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-find-form input {
+    padding-left: 8px;
+    font-size: 14px;
+  }
+  :root[data-theme="shabnam"] .shabnam-find-scroll:has(> section + section) {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+  }
+  :root[data-theme="shabnam"] .shabnam-find-list :is(h2, .shabnam-find-terms, .shabnam-find-goods, .shabnam-find-note) {
+    padding-inline: 48px;
+  }
+  :root[data-theme="shabnam"] .shabnam-find-list section + section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="shabnam"] .shabnam-find[open] {
+    animation: shabnam-in 0.25s ease-out;
+  }
+}

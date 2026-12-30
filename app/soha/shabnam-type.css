@@ -1,0 +1,181 @@
+/* Shabnam: the letters of the blocks added to its pages (sets, showcase, tale,
+   catalogue), by the sizes measured in the open Eurus demo at 1440, 768 and
+   390 px on 2026-12-30. The tokens stand in shabnam.css. After those files. */
+:root[data-theme="shabnam"] :is(.shabnam-set-text, .shabnam-flash p:not(.shabnam-demo), .shabnam-present-text, .shabnam-match-end p, .shabnam-compare-side span),
+:root[data-theme="shabnam"] .shabnam-flash-clock div span span,
+:root[data-theme="shabnam"] .shabnam-present li p > span,
+:root[data-theme="shabnam"] :is(.shabnam-set-words > p, .shabnam-set-n, .shabnam-set-until p:not(.shabnam-demo), .shabnam-set-clock span span),
+:root[data-theme="shabnam"] .shabnam-mix-panel li button > span,
+:root[data-theme="shabnam"] .shabnam-tiers li {
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-set-picks select {
+  font: 300 var(--t-p);
+  letter-spacing: 0;
+}
+:root[data-theme="shabnam"] .shabnam-mix-panel li button small {
+  font: italic 300 12px/17.4px var(--font-outfit);
+  letter-spacing: 0.02em;
+}
+:root[data-theme="shabnam"] .shabnam-mix-steps button,
+:root[data-theme="shabnam"] .shabnam-mix-steps button > span {
+  font: 500 14px/20.176px var(--font-head);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] :is(.shabnam-mix-add, .shabnam-set-buy) {
+  font: 400 14px/20.176px var(--font-head);
+  letter-spacing: 0;
+}
+:root[data-theme="shabnam"] .shabnam-mix-panel > h3 {
+  font: 500 var(--t-h3);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-tiers > p:not(.shabnam-demo) {
+  font: 300 16px/23.2px var(--font-outfit);
+  letter-spacing: 0.02em;
+}
+:root[data-theme="shabnam"] .shabnam-sum b,
+:root[data-theme="shabnam"] .shabnam-set-foot .shabnam-sum > span {
+  font: 600 16px/23.2px var(--font-outfit);
+  letter-spacing: 0.02em;
+}
+:root[data-theme="shabnam"] .shabnam-mix-panel .shabnam-sum > span {
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-set-foot .shabnam-sum b {
+  font: 600 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-sum i {
+  font: 700 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-sum s {
+  font: 300 11px/15.95px var(--font-outfit);
+  letter-spacing: 0.02em;
+}
+:root[data-theme="shabnam"] .shabnam-flash h2 {
+  font: 500 40px/49.092px var(--font-head);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-flash-clock b {
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-set-until h3 {
+  font: 600 var(--t-h2);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] :is(.shabnam-present-eyebrow) {
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-present li b {
+  font: 500 var(--t-h5);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-match-eyebrow {
+  font: 300 14px/20px var(--font-outfit);
+  letter-spacing: 0;
+}
+:root[data-theme="shabnam"] .shabnam-match thead a > span {
+  font: 500 13px/18.876px var(--font-head);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-match tbody th {
+  font: 300 var(--t-p);
+  letter-spacing: 0.02em;
+}
+:root[data-theme="shabnam"] .shabnam-match-open {
+  font: 400 11px/16.176px var(--font-head);
+  letter-spacing: 0;
+}
+:root[data-theme="shabnam"] .shabnam-match-end h3 {
+  font: 700 var(--t-h3);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-mini-words h3 {
+  font: 500 var(--t-card);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-mini-price {
+  font: 300 var(--t-price);
+  letter-spacing: 0.02em;
+}
+/* A label beside its own left-hand words, not in the middle of the half. */
+:root[data-theme="shabnam"] .shabnam-halves .shabnam-demo {
+  margin-inline: 0;
+}
+@media (min-width: 768px) {
+  :root[data-theme="shabnam"] .shabnam-tiers > p:not(.shabnam-demo) {
+    font: 300 17px/24.65px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-mix-panel .shabnam-sum b,
+  :root[data-theme="shabnam"] .shabnam-set-foot .shabnam-sum > span {
+    font: 600 17px/24.65px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-sum s {
+    font: 300 12px/17.4px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-match tbody th {
+    font: 300 17px/24.65px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-match thead a > span {
+    font: 500 16px/22.876px var(--font-head);
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-tiers > p:not(.shabnam-demo) {
+    font: 300 18px/26.1px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-mix-panel .shabnam-sum b,
+  :root[data-theme="shabnam"] .shabnam-set-foot .shabnam-sum > span {
+    font: 600 18px/26.1px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-match-eyebrow {
+    font: 300 16px/22.6px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-match tbody th {
+    font: 300 18px/26.1px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-match-open {
+    font: 400 14px/20.176px var(--font-head);
+  }
+}
+/* A tile's round button holds a sign, not words: also where it opens the choice. */
+@media not all and (min-width: 1024px) and (hover: hover) {
+  :root[data-theme="shabnam"] .shabnam-item .shabnam-act .shabnam-act-view {
+    font-size: 0;
+  }
+}
+/* Under a category's list the pictures follow a filled band. */
+:root[data-theme="shabnam"] main:not(:has(.shabnam-home)) .shabnam-gram {
+  margin-top: 56px;
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] main:not(:has(.shabnam-home)) .shabnam-gram {
+    margin-top: 90px;
+  }
+}
+/* The category page's filters, looks and pills at Eurus's own sizes (measured at 1440). */
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-cols-title {
+    font: 600 20px/29px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-cols .shabnam-sift-group > summary {
+    font: 300 18px/26.1px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-cols .shabnam-sift-head {
+    font: 300 12px/17.4px var(--font-outfit);
+  }
+  :root[data-theme="shabnam"] .shabnam-cats[data-row] .shabnam-pill {
+    font-size: 18px;
+    line-height: 25.3px;
+    letter-spacing: -0.01em;
+  }
+  :root[data-theme="shabnam"] .shabnam-looks button {
+    font: 400 14px/20.176px var(--font-head);
+    letter-spacing: -0.1px;
+  }
+}

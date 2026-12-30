@@ -1,0 +1,659 @@
+/* Shabnam's cart at the side (looks/shabnam-cart.tsx), after Eurus's drawer: a
+   white sheet 10 px off the window's edges, the cart in a 540 px column and
+   other products beside it; a phone gets one column over the whole screen.
+   After it, the parts it lends to /cart. Colours: shabnam.css. */
+:root[data-theme="shabnam"] .shabnam-side {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #fff;
+  color: var(--color-ink);
+  outline: none;
+  overscroll-behavior: contain;
+}
+:root[data-theme="shabnam"] .shabnam-side::backdrop {
+  background: rgb(40 41 40 / 0.6);
+}
+:root[data-theme="shabnam"] .shabnam-side-in {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  outline: none;
+}
+:root[data-theme="shabnam"] .shabnam-side-head {
+  display: flex;
+  flex-shrink: 0;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 4px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-side-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 18px/24px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-side-head h2 b {
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 100px;
+  background: var(--sn-ink-btn);
+  color: var(--sn-on-fill);
+  font: 400 14px/20px var(--font-outfit);
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-side-x {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgb(69 70 69 / 0.16);
+}
+:root[data-theme="shabnam"] .shabnam-side-mid {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-theme="shabnam"] .shabnam-side-mid > * {
+  flex-shrink: 0;
+}
+:root[data-theme="shabnam"] .shabnam-side .shabnam-free {
+  padding: 14px 16px 26px;
+  border-radius: 0;
+}
+:root[data-theme="shabnam"] .shabnam-side .shabnam-free > span {
+  bottom: 13px;
+}
+:root[data-theme="shabnam"] .shabnam-reserve {
+  padding: 10px 16px;
+  background: var(--color-panel);
+  font: 300 14px/20px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-reserve b {
+  font-weight: 700;
+}
+:root[data-theme="shabnam"] .shabnam-reserve small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 17px;
+}
+:root[data-theme="shabnam"] .shabnam-side-lines {
+  flex: 1 0 auto;
+  padding: 8px 16px;
+}
+:root[data-theme="shabnam"] .shabnam-side-lines > li {
+  display: flex;
+  gap: 16px;
+  padding-block: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-side-lines > li + li {
+  border-top: 1px solid var(--color-line);
+}
+/* Unticked on the cart page: not in the sum. */
+:root[data-theme="shabnam"] .shabnam-side-lines > li[data-off] :is(.shabnam-side-photo, .shabnam-side-price) {
+  opacity: 0.45;
+}
+:root[data-theme="shabnam"] .shabnam-side-photo {
+  display: flex;
+  width: 64px;
+  height: 96px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-panel);
+  color: var(--color-gray-400);
+}
+:root[data-theme="shabnam"] .shabnam-side-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="shabnam"] .shabnam-side-words {
+  min-width: 0;
+  flex: 1;
+}
+:root[data-theme="shabnam"] .shabnam-side-words small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-gray-600);
+  font: 300 12px/17.4px var(--font-outfit);
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-side-name {
+  display: block;
+  font: 500 16px/22.8px var(--font-head);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-side-price {
+  font: 300 14px/20.3px var(--font-outfit);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:root[data-theme="shabnam"] .shabnam-side-price[data-less] {
+  color: var(--color-error-600);
+}
+:root[data-theme="shabnam"] .shabnam-side-price s {
+  display: block;
+  color: var(--color-gray-600);
+}
+:root[data-theme="shabnam"] .shabnam-side-qty {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 100px;
+}
+:root[data-theme="shabnam"] .shabnam-side-qty button {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+:root[data-theme="shabnam"] .shabnam-side-qty button[aria-disabled] {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+:root[data-theme="shabnam"] .shabnam-side-qty span {
+  min-width: 28px;
+  font: 300 14px/20px var(--font-outfit);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+:root[data-theme="shabnam"] .shabnam-side-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+:root[data-theme="shabnam"] .shabnam-side-end .shabnam-icon {
+  margin: -8px -10px 0 0;
+}
+:root[data-theme="shabnam"] .shabnam-side-wait {
+  height: 128px;
+}
+:root[data-theme="shabnam"] .shabnam-side-wait::before {
+  width: 64px;
+  height: 96px;
+  border-radius: 6px;
+  background: var(--color-panel);
+  content: "";
+}
+:root[data-theme="shabnam"] .shabnam-side-none {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px 16px;
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-side-none p {
+  font: 500 20px/26px var(--font-head);
+}
+
+/* Other products: a row to turn under the lines; a column of its own on a wide screen. */
+:root[data-theme="shabnam"] .shabnam-side-more {
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-side-more h3 {
+  padding-inline: 16px;
+  color: var(--color-gray-600);
+  font: 300 16px/24px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-side-more ul {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-inline: 16px;
+  overflow-x: auto;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="shabnam"] .shabnam-side-more li {
+  display: flex;
+  flex: 0 0 min(264px, 78%);
+  gap: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f5f5f4;
+  scroll-snap-align: start;
+}
+:root[data-theme="shabnam"] .shabnam-side-more p {
+  min-width: 0;
+  flex: 1;
+}
+:root[data-theme="shabnam"] .shabnam-side-more .shabnam-side-price {
+  display: block;
+  margin-top: 6px;
+  white-space: normal;
+}
+:root[data-theme="shabnam"] .shabnam-side-add {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--sn-ink-btn);
+  color: var(--sn-on-fill);
+}
+
+/* The foot: three buttons, the sum, the way on. */
+:root[data-theme="shabnam"] .shabnam-side-foot {
+  flex-shrink: 0;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+}
+:root[data-theme="shabnam"] .shabnam-side-tabs {
+  display: flex;
+  margin: 0 -16px;
+  border-block: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-side-tabs button {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 6px;
+  font: 300 14px/18px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-side-tabs button + button {
+  border-left: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-side-tabs svg {
+  display: none;
+  flex-shrink: 0;
+}
+:root[data-theme="shabnam"] .shabnam-side-foot dl {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  font: 300 14px/20.3px var(--font-outfit);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="shabnam"] .shabnam-side-foot dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+:root[data-theme="shabnam"] .shabnam-side-foot [data-sum] {
+  font: 500 14px/20.2px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-side-foot > small {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-gray-600);
+  font: 300 12px/17.4px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-side-go {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-side-go .shabnam-btn {
+  min-width: 0;
+  min-height: 44px;
+  flex: 1 1 0;
+  padding-inline: 10px;
+}
+
+/* The sheet of one of the three, over the foot. */
+:root[data-theme="shabnam"] .shabnam-side-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgb(40 41 40 / 0.22);
+}
+:root[data-theme="shabnam"] .shabnam-side-sheet {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 100%;
+  padding: 20px 16px max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-side-sheet h3 {
+  padding-right: 48px;
+  font: 500 18px/26px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-side-sheet .shabnam-side-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+:root[data-theme="shabnam"] .shabnam-field {
+  display: grid;
+  gap: 8px;
+  color: var(--color-ink);
+}
+:root[data-theme="shabnam"] .shabnam-side-sheet .shabnam-field {
+  margin-top: 14px;
+}
+:root[data-theme="shabnam"] .shabnam-field label {
+  font: 300 12px/17.4px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-field > div {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: 100px;
+  background: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-field input {
+  min-width: 0;
+  height: 44px;
+  flex: 1;
+  padding-inline: 18px 10px;
+  background: none;
+  /* With less than 16 px an iPhone zooms the page into the field. */
+  font: 300 16px/23.2px var(--font-outfit);
+  outline: none;
+  text-overflow: ellipsis;
+}
+:root[data-theme="shabnam"] .shabnam-field :is(div:focus-within, textarea:focus) {
+  border-color: var(--color-ink);
+  outline: none;
+}
+:root[data-theme="shabnam"] .shabnam-field > div button {
+  min-height: 44px;
+  flex-shrink: 0;
+  padding-inline: 18px;
+  border: 1px solid var(--color-ink);
+  border-radius: 100px;
+  font: 400 14px/20px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-field > div button[data-ink] {
+  border-color: var(--sn-ink-btn);
+  background: var(--sn-ink-btn);
+  color: var(--sn-on-fill);
+}
+:root[data-theme="shabnam"] .shabnam-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  font: 300 16px/23.2px var(--font-outfit);
+  resize: none;
+}
+:root[data-theme="shabnam"] .shabnam-field small {
+  color: var(--color-gray-600);
+  font: 300 12px/17.4px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-field small:empty {
+  display: none;
+}
+
+/* A cart someone sent. */
+:root[data-theme="shabnam"] .shabnam-sent {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  padding: 28px 24px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-ink);
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-sent::backdrop {
+  background: rgb(40 41 40 / 0.6);
+}
+:root[data-theme="shabnam"] .shabnam-sent h2 {
+  font: 500 20px/26px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-sent p {
+  margin-top: 8px;
+  font: 300 14px/20.3px var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-sent > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+:root[data-theme="shabnam"] .shabnam-sent .shabnam-btn {
+  min-height: 44px;
+  flex: 1 1 150px;
+  padding-inline: 12px;
+}
+
+/* /cart: the same parts. */
+:root[data-theme="shabnam"] .shabnam-cart-top .shabnam-reserve {
+  width: 100%;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+:root[data-theme="shabnam"] .shabnam-cart-more {
+  display: grid;
+  gap: 20px;
+  padding: 20px 16px;
+  border-radius: 12px;
+  background: var(--color-panel);
+}
+:root[data-theme="shabnam"] .shabnam-cart-more label {
+  font: 500 16px/22px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-cart-more .shabnam-field > div {
+  border-radius: 6px;
+}
+:root[data-theme="shabnam"][data-theme] .shabnam-cart-more .shabnam-field input {
+  height: 44px;
+  border: 0;
+  background: none;
+}
+:root[data-theme="shabnam"] .shabnam-turns {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  :root[data-theme="shabnam"] .shabnam-side {
+    width: min(540px, calc(100% - 20px));
+    height: calc(100dvh - 20px);
+    margin: 10px 10px 10px auto;
+    border-radius: 12px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-tabs svg {
+    display: block;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-side:has(.shabnam-side-more) {
+    width: min(960px, calc(100% - 20px));
+  }
+  :root[data-theme="shabnam"] .shabnam-side-in:has(.shabnam-side-more) {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 540fr) minmax(0, 420fr);
+  }
+  :root[data-theme="shabnam"] .shabnam-side-head {
+    grid-column: 1 / -1;
+    padding: 4px 8px 4px 36px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-head h2 {
+    font: 500 26px/34.8px var(--font-head);
+  }
+  :root[data-theme="shabnam"] .shabnam-side-in:has(.shabnam-side-more) .shabnam-side-mid {
+    display: contents;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-top {
+    grid-area: 2 / 1;
+  }
+
+  :root[data-theme="shabnam"] .shabnam-side .shabnam-reserve {
+    padding: 10px 36px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side .shabnam-free {
+    padding: 12px 36px 34px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side .shabnam-free > span {
+    bottom: 13px;
+    left: 36px;
+    max-width: calc(100% - 72px);
+  }
+  :root[data-theme="shabnam"] .shabnam-side-lines {
+    grid-area: 3 / 1;
+    padding: 14px 36px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-lines .shabnam-side-photo {
+    width: 96px;
+    height: 144px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-lines > li {
+    padding-block: 24px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-none {
+    grid-area: 2 / 1 / 5 / 2;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-more {
+    grid-area: 2 / 2 / 5 / 3;
+    min-height: 0;
+    padding: 32px 36px 16px 56px;
+    overflow-y: auto;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+    overscroll-behavior: contain;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-more h3 {
+    padding: 0;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-more ul {
+    display: block;
+    margin-top: 20px;
+    padding: 0;
+    overflow: visible;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-more li {
+    padding: 0 0 20px;
+    border-radius: 0;
+    background: none;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-more li + li {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-line);
+  }
+  :root[data-theme="shabnam"] .shabnam-side-more .shabnam-side-price {
+    font-size: 16px;
+    line-height: 23.2px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-add {
+    width: 40px;
+    height: 40px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-foot {
+    grid-area: 4 / 1;
+    padding: 0 36px 24px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-tabs {
+    margin: 0 -36px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-go {
+    margin-top: 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-sheet {
+    padding: 20px 28px 28px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-in:has(.shabnam-side-more) .shabnam-side-sheet {
+    width: calc(100% * 540 / 960);
+  }
+  :root[data-theme="shabnam"] .shabnam-field input {
+    font-size: 14px;
+  }
+  /* /cart */
+  :root[data-theme="shabnam"] .shabnam-cart-top .shabnam-reserve {
+    width: auto;
+    padding-inline: 16px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cart-more {
+    padding: 28px;
+  }
+  /* More than a row holds: it turns, a card at a time. */
+  :root[data-theme="shabnam"] .shabnam-suggested[data-turns] .shabnam-rail {
+    display: flex;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow-x: auto;
+    scroll-padding-inline: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-suggested[data-turns] .shabnam-rail > li {
+    flex: 0 0 calc((100% - 3 * 29px) / 4);
+  }
+  :root[data-theme="shabnam"] .shabnam-turns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  :root[data-theme="shabnam"] .shabnam-turns button {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+  }
+  :root[data-theme="shabnam"] .shabnam-turns button[aria-disabled] {
+    opacity: 0.35;
+  }
+}
+@media (hover: hover) {
+  :root[data-theme="shabnam"] .shabnam-side-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  :root[data-theme="shabnam"] .shabnam-side-add:hover {
+    background: var(--sn-ink-hover);
+  }
+  :root[data-theme="shabnam"] .shabnam-side-tabs button:hover {
+    background: var(--color-panel);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="shabnam"] .shabnam-side[open] {
+    animation: shabnam-side 0.4s var(--shabnam-ease);
+  }
+  :root[data-theme="shabnam"] .shabnam-side-sheet {
+    animation: shabnam-up 0.3s var(--shabnam-ease);
+  }
+}
+@keyframes shabnam-up {
+  from {
+    transform: translateY(100%);
+  }
+}

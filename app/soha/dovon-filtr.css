@@ -1,0 +1,496 @@
+/* Dovon: the menu's inner column (looks/dovon-menu.tsx) and the catalogue's
+   filters (looks/dovon-filters.tsx). Comes after dovon.css. */
+
+/* ── The menu in two columns ─────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-drawer:has(.dovon-sub) {
+  width: min(800px, 100%);
+  background: #3a3a3a;
+}
+:root[data-theme="dovon"] .dovon-drawer:has(.dovon-sub) > * {
+  width: 50%;
+}
+:root[data-theme="dovon"] .dovon-ways > button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+:root[data-theme="dovon"] .dovon-ways > :is(a, button) {
+  transition: color 0.2s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-ways > button:hover svg {
+  transform: translateX(4px);
+}
+:root[data-theme="dovon"] .dovon-ways [data-sale] {
+  color: var(--color-spot);
+}
+/* The open group runs into its column; the others step back. */
+:root[data-theme="dovon"] .dovon-ways:has([aria-expanded="true"]) > :is(a, button):not([aria-expanded="true"], :hover, :focus-visible) {
+  color: #bdbdbd;
+}
+:root[data-theme="dovon"] .dovon-ways > [aria-expanded="true"] {
+  width: calc(100% + 45px);
+  margin-inline: -15px -30px;
+  padding-inline: 15px 30px;
+  border-radius: 200px 0 0 200px;
+  background: var(--color-page);
+}
+:root[data-theme="dovon"] .dovon-ways > [aria-expanded="true"] svg,
+:root[data-theme="dovon"] .dovon-ways > [aria-expanded="true"]:hover svg {
+  transform: scaleX(-1);
+}
+:root[data-theme="dovon"] .dovon-sub {
+  position: absolute;
+  inset: 0 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-page);
+}
+:root[data-theme="dovon"] .dovon-sub-head {
+  display: flex;
+  min-height: 84px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 12px 30px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-sub-body {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 30px 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-theme="dovon"] .dovon-sub-way {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+@media (hover: hover) {
+  :root[data-theme="dovon"] :is(.dovon-sub-way, .dovon-sift-way):hover {
+    color: var(--color-spot);
+  }
+}
+:root[data-theme="dovon"] .dovon-sub-body > hr {
+  margin-block: 20px;
+  border-color: var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-sub-body > ul {
+  display: grid;
+  gap: 24px;
+}
+:root[data-theme="dovon"] .dovon-sub-way ~ ul {
+  margin-top: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dovon"] .dovon-sub {
+    animation: dovon-fade 0.25s ease-out;
+  }
+}
+
+/* ── The panel of filters ────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-drawer-body:has(> .dovon-sift) {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+:root[data-theme="dovon"] .dovon-sift {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex-direction: column;
+}
+:root[data-theme="dovon"] .dovon-sift-groups {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 24px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-theme="dovon"] .dovon-sift-group {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-line);
+}
+/* A closed group: its line goes right under its name. */
+:root[data-theme="dovon"] .dovon-sift-group:not([open]) {
+  padding-bottom: 0;
+}
+:root[data-theme="dovon"] .dovon-sift-group:last-of-type {
+  border-bottom: 0;
+}
+:root[data-theme="dovon"] .dovon-sift-group > summary {
+  display: flex;
+  min-height: 51px;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--t-body);
+  font-weight: 700;
+  line-height: 1.6;
+  list-style: none;
+  cursor: pointer;
+}
+:root[data-theme="dovon"] .dovon-sift-group > summary::-webkit-details-marker {
+  display: none;
+}
+:root[data-theme="dovon"] .dovon-sift-group > summary > svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: transform 0.2s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-sift-group[open] > summary > svg {
+  transform: rotate(180deg);
+}
+:root[data-theme="dovon"] .dovon-sift-picked {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 200px;
+  background: #3a3a3a;
+  font-size: var(--t-tiny);
+  font-weight: 400;
+}
+:root[data-theme="dovon"] .dovon-sift-group > summary + * {
+  margin-top: 6px;
+}
+:root[data-theme="dovon"] .dovon-tick {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding-left: 12px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  cursor: pointer;
+}
+:root[data-theme="dovon"] .dovon-tick > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+:root[data-theme="dovon"] .dovon-tick:has(:focus-visible) {
+  outline: 2px solid var(--color-spot);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+:root[data-theme="dovon"] .dovon-tick .dovon-pick-box {
+  width: 18px;
+  height: 18px;
+  border-color: #fff;
+}
+:root[data-theme="dovon"] .dovon-tick > :checked ~ .dovon-pick-box {
+  border-color: var(--color-spot);
+  background: var(--color-spot);
+  color: var(--color-on-spot);
+}
+:root[data-theme="dovon"] .dovon-tick small {
+  font-size: var(--t-tiny);
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-tick[data-none] {
+  cursor: default;
+}
+:root[data-theme="dovon"] .dovon-tick[data-none] > * {
+  opacity: 0.5;
+}
+:root[data-theme="dovon"] .dovon-tick[data-none] > input {
+  opacity: 0;
+}
+/* A colour: its dot, the box on the dot's shoulder. */
+:root[data-theme="dovon"] .dovon-tick > i {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+:root[data-theme="dovon"] .dovon-tick[data-colour] > .dovon-pick-box {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  background: var(--color-page);
+}
+:root[data-theme="dovon"] .dovon-tick[data-colour] > :checked ~ .dovon-pick-box {
+  background: var(--color-spot);
+}
+:root[data-theme="dovon"] .dovon-sift-way {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding-left: 12px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-sift-way[aria-current] {
+  font-weight: 700;
+  color: var(--color-spot);
+}
+:root[data-theme="dovon"] :is(.dovon-sift-wait, .dovon-sift-failed) {
+  padding-block: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-sift-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  color: #fff;
+}
+:root[data-theme="dovon"] .dovon-sift-failed > button {
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-spot);
+}
+:root[data-theme="dovon"] .dovon-sift-foot {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-sift-foot > .dovon-btn {
+  min-width: 0;
+  height: 45px;
+  min-height: 0;
+  padding-inline: 24px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+:root[data-theme="dovon"] .dovon-sift-foot > .dovon-btn:last-child {
+  flex: 1;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: 18px;
+  font-size: 15.3px;
+}
+:root[data-theme="dovon"] .dovon-sift-foot > :disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:root[data-theme="dovon"] .dovon-sift-count {
+  padding: 3px 10px;
+  border-radius: 200px;
+  background: var(--color-page);
+  font-family: var(--font-outfit);
+  font-size: 10.4px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+/* The price: two handles on one line. */
+:root[data-theme="dovon"] .shabnam-range {
+  padding-inline: 12px;
+}
+:root[data-theme="dovon"] .shabnam-range-line {
+  position: relative;
+  height: 44px;
+}
+:root[data-theme="dovon"] .shabnam-range-line::before {
+  content: "";
+  position: absolute;
+  inset: 21px 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-line) calc(var(--from) * 100%),
+    var(--color-spot) calc(var(--from) * 100%) calc(var(--to) * 100%),
+    var(--color-line) calc(var(--to) * 100%)
+  );
+}
+:root[data-theme="dovon"] .shabnam-range-line input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  outline: none;
+  pointer-events: none;
+}
+/* Both handles at the right end: the lower one must stay the one on top. */
+:root[data-theme="dovon"] .shabnam-range-line input:first-child {
+  z-index: calc(var(--from) * 2 - 0.5);
+}
+:root[data-theme="dovon"] .shabnam-range-line input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--color-spot);
+  cursor: grab;
+  pointer-events: auto;
+}
+:root[data-theme="dovon"] .shabnam-range-line input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--color-spot);
+  cursor: grab;
+  pointer-events: auto;
+}
+:root[data-theme="dovon"] .shabnam-range-line input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(247 184 41 / 0.45);
+}
+:root[data-theme="dovon"] .shabnam-range-line input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgb(247 184 41 / 0.45);
+}
+:root[data-theme="dovon"] .shabnam-range > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .shabnam-range-sums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+:root[data-theme="dovon"] .shabnam-range-sums label {
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .shabnam-range-sums input {
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  padding-inline: 12px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: 6px;
+  background: #3a3a3a;
+  font-size: 16px;
+  color: #fff;
+}
+:root[data-theme="dovon"] .shabnam-range-sums input:focus-visible {
+  outline: 2px solid var(--color-spot);
+}
+
+/* ── What is picked, over the list ───────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+:root[data-theme="dovon"] .dovon-pills > li {
+  min-width: 0;
+  max-width: 100%;
+}
+:root[data-theme="dovon"] .dovon-pills button {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 16px 12px;
+  border-radius: 200px;
+  background: var(--color-spot);
+  font-family: var(--font-head);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: #2b2b2b;
+}
+/* A finger's width without a taller pill. */
+:root[data-theme="dovon"] .dovon-pills button::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
+:root[data-theme="dovon"] .dovon-pills svg {
+  flex-shrink: 0;
+}
+:root[data-theme="dovon"] .dovon-pills .dovon-pills-clear {
+  padding-inline: 4px;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:root[data-theme="dovon"] .dovon-sift-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+:root[data-theme="dovon"] .dovon-sift-more > .dovon-btn {
+  height: 45px;
+  padding-inline: 27px;
+  font-size: 15.3px;
+}
+@media (min-width: 768px) {
+  :root[data-theme="dovon"] .dovon-sift-groups {
+    padding: 30px 30px 0;
+  }
+  :root[data-theme="dovon"] .dovon-sift-group > summary {
+    min-height: 57px;
+  }
+  :root[data-theme="dovon"] .dovon-sift-group > summary + * {
+    margin-top: 8px;
+  }
+  :root[data-theme="dovon"] .dovon-tick:not([data-colour]) {
+    min-height: 41px;
+  }
+  :root[data-theme="dovon"] .dovon-sift-foot {
+    padding: 30px;
+  }
+  :root[data-theme="dovon"] .dovon-sift-count {
+    font-size: 11.7px;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-theme="dovon"] .dovon-drawer:has(.dovon-sift) .dovon-drawer-head {
+    padding-left: 24px;
+  }
+}
+/* The narrowest phones get the bare numbers. */
+:root[data-theme="dovon"] .dovon-sift-brief {
+  display: none;
+}
+@media (max-width: 359px) {
+  :root[data-theme="dovon"] .dovon-sift-long {
+    display: none;
+  }
+  :root[data-theme="dovon"] .dovon-sift-brief {
+    display: inline;
+  }
+}
+@media (max-width: 389px) {
+  :root[data-theme="dovon"] .dovon-drawer:has(.dovon-sift) .dovon-drawer-head {
+    padding-left: 18px;
+  }
+  :root[data-theme="dovon"] :is(.dovon-sift-groups, .dovon-sift-foot) {
+    padding-inline: 18px;
+  }
+  :root[data-theme="dovon"] .dovon-sift-foot > .dovon-btn {
+    padding-inline: 14px;
+  }
+}

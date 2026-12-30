@@ -1,0 +1,307 @@
+/* Shabnam's product page: the product's own words. Parts:
+   app/components/soha/looks/shabnam-product-page.tsx. Sizes measured in the
+   open demo at 390 and 1440 px on 2026-12-30. Stands after shabnam.css. */
+:root[data-theme="shabnam"] [data-part="options"] button[aria-pressed="true"] {
+  border-color: var(--color-gray-600);
+  background: var(--color-gray-600);
+  box-shadow: none;
+  color: var(--sn-on-fill, #fff);
+  font-weight: 400;
+}
+:root[data-theme="shabnam"] .shabnam-demo {
+  display: block;
+  width: fit-content;
+  margin: 6px 0;
+  padding: 2px 10px;
+  border: 1px dashed currentColor;
+  border-radius: 100px;
+  color: var(--color-muted);
+  font: 400 var(--t-cap);
+}
+:root[data-theme="shabnam"] :is(.shabnam-about, .shabnam-made, .shabnam-routine) > .shabnam-demo {
+  margin-inline: auto;
+}
+
+/* The goods that go with it */
+:root[data-theme="shabnam"] .shabnam-together {
+  margin-top: 24px;
+}
+:root[data-theme="shabnam"] .shabnam-together h2 {
+  color: var(--color-ink);
+  font: 500 var(--t-h4);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-together ul {
+  display: flex;
+  gap: 8px;
+  margin: 8px calc(-1 * var(--shabnam-edge)) 0;
+  padding-inline: var(--shabnam-edge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--shabnam-edge);
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="shabnam"] .shabnam-together li {
+  flex: 0 0 41%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+:root[data-theme="shabnam"] .shabnam-together a {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  align-items: flex-end;
+  border-radius: 10px;
+  background: var(--shabnam-sage);
+  color: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-together img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-together a > span {
+  position: relative;
+  width: 100%;
+  padding: 44px 10px 12px;
+  background: linear-gradient(transparent, rgb(29 30 29 / 0.78) 55%);
+  font: 400 var(--t-cap);
+}
+:root[data-theme="shabnam"] .shabnam-together b {
+  margin-bottom: 2px;
+  font: 500 var(--t-h6);
+}
+
+/* The description */
+:root[data-theme="shabnam"] .shabnam-about {
+  margin-top: 56px;
+  padding: 40px var(--shabnam-edge);
+  background: var(--color-panel);
+  color: var(--color-gray-600);
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-about > p {
+  max-width: 1048px;
+  margin: 8px auto 0;
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-about + .shabnam-reel {
+  margin-top: 0;
+}
+
+/* What it is made of */
+:root[data-theme="shabnam"] .shabnam-made {
+  padding-top: 34px;
+}
+:root[data-theme="shabnam"] :is(.shabnam-made, .shabnam-routine) > .shabnam-h2 {
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-made > div {
+  margin-top: 18px;
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-made .shabnam-fold :is(summary, div) {
+  padding-inline: 12px;
+}
+
+/* A picture and a text, turn about */
+:root[data-theme="shabnam"] .shabnam-halves {
+  margin-top: 56px;
+  background: var(--color-panel);
+  color: var(--color-gray-600);
+}
+:root[data-theme="shabnam"] .shabnam-halves img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-halves section > div {
+  padding: 16px var(--shabnam-edge) 40px;
+}
+:root[data-theme="shabnam"] .shabnam-halves h2 {
+  color: var(--color-ink);
+  font: 500 var(--t-h2);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-halves p {
+  margin-top: 8px;
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+
+/* The steps of a routine */
+:root[data-theme="shabnam"] .shabnam-routine {
+  padding-top: 34px;
+}
+:root[data-theme="shabnam"] .shabnam-routine > div {
+  margin-top: 18px;
+  padding: 24px 32px 32px;
+  background: var(--color-panel);
+  color: var(--color-gray-600);
+}
+:root[data-theme="shabnam"] .shabnam-routine li {
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-routine h3 button {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  color: var(--color-ink);
+  font: 500 var(--t-h4);
+  text-align: left;
+}
+:root[data-theme="shabnam"] .shabnam-routine h3 button > span {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+:root[data-theme="shabnam"] .shabnam-routine small {
+  color: var(--color-gray-600);
+  font: 300 var(--t-sub);
+  text-transform: uppercase;
+}
+:root[data-theme="shabnam"] .shabnam-routine h3 img {
+  width: 78px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 44px;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-routine li > div {
+  padding-bottom: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-routine li > div > p {
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-routine .shabnam-btn {
+  margin-top: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-routine li > div > img {
+  width: 100%;
+  margin-top: 16px;
+  aspect-ratio: 0.815;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-routine-view {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  :root[data-theme="shabnam"] .shabnam-together ul {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-together li {
+    flex-basis: calc((100% - 32px) / 5);
+    min-width: 116px;
+  }
+  :root[data-theme="shabnam"] .shabnam-made > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 10px;
+    align-items: start;
+    border-top: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-made .shabnam-fold:nth-child(-n + 2) {
+    border-top: 1px solid var(--color-line);
+  }
+  :root[data-theme="shabnam"] .shabnam-made .shabnam-fold :is(summary, div) {
+    padding-inline: 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-made .shabnam-fold summary {
+    min-height: 72px;
+  }
+  :root[data-theme="shabnam"] .shabnam-halves section {
+    display: grid;
+    min-height: 550px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  :root[data-theme="shabnam"] .shabnam-halves img {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    contain: size;
+  }
+  :root[data-theme="shabnam"] .shabnam-halves section:nth-child(even) img {
+    order: 2;
+  }
+  :root[data-theme="shabnam"] .shabnam-halves section > div {
+    padding: 40px 48px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-about {
+    margin-top: 90px;
+    padding-block: 66px;
+  }
+  :root[data-theme="shabnam"] .shabnam-about > p {
+    margin-top: 28px;
+  }
+  :root[data-theme="shabnam"] :is(.shabnam-made, .shabnam-routine) {
+    padding-top: 50px;
+  }
+  :root[data-theme="shabnam"] .shabnam-made > div,
+  :root[data-theme="shabnam"] .shabnam-routine > div {
+    margin-top: 27px;
+  }
+  :root[data-theme="shabnam"] .shabnam-halves {
+    margin-top: 90px;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine > div:not([data-plain]) {
+    display: grid;
+    min-height: 750px;
+    grid-template-columns: 2fr 3fr;
+    padding: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine ol {
+    align-self: center;
+    padding: 40px 48px;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine h3 button {
+    padding-block: 28px 24px;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine li > div {
+    padding-bottom: 24px;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine li > div > img {
+    display: none;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine-view {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine-view img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-routine-view img[data-on] {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-theme="shabnam"] .shabnam-together img {
+    transition: transform 0.5s var(--shabnam-ease);
+  }
+  :root[data-theme="shabnam"] .shabnam-together a:hover img {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="shabnam"] .shabnam-routine-view img {
+    transition: opacity 0.5s var(--shabnam-ease);
+  }
+}

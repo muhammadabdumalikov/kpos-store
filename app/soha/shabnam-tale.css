@@ -1,0 +1,753 @@
+/* Shabnam's last blocks (looks/shabnam-tale.tsx, shabnam-letter.tsx), after the
+   Eurus demo as measured at 1440 and 390 px. Text sizes are the theme's own
+   (--t-* in shabnam.css). */
+:root[data-theme="shabnam"] .shabnam-sample {
+  display: block;
+  padding-top: 14px;
+  color: var(--color-muted);
+  font: 300 var(--t-cap);
+  text-align: center;
+}
+
+:root[data-theme="shabnam"] {
+  --t-tale: 14px/19.954px var(--font-outfit);
+}
+@media (min-width: 768px) {
+  :root[data-theme="shabnam"] {
+    --t-tale: 16px/22.552px var(--font-outfit);
+  }
+}
+
+/* ── The founder ─────────────────────────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-tale {
+  position: relative;
+  margin-top: 40px;
+  background: #282928;
+  color: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-tale .shabnam-em {
+  color: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-tale-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+:root[data-theme="shabnam"] .shabnam-tale-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-tale-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+}
+:root[data-theme="shabnam"] .shabnam-tale-in {
+  position: relative;
+  padding-block: 40px;
+}
+:root[data-theme="shabnam"] .shabnam-tale-side {
+  padding: 35px 20px 0;
+}
+:root[data-theme="shabnam"] .shabnam-tale-side > div {
+  position: relative;
+  width: 100%;
+  max-width: 575px;
+  margin-inline: auto;
+  aspect-ratio: 5 / 4;
+}
+:root[data-theme="shabnam"] .shabnam-tale-side img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+:root[data-theme="shabnam"] .shabnam-tale-side img[data-on] {
+  opacity: 1;
+}
+:root[data-theme="shabnam"] .shabnam-tale-in > ul {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="shabnam"] .shabnam-tale-in > ul > li {
+  width: 100%;
+  flex-shrink: 0;
+  padding: 47px 20px 0;
+  scroll-snap-align: start;
+}
+:root[data-theme="shabnam"] .shabnam-tale li p {
+  margin-top: 8px;
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-tale li .shabnam-tale-label {
+  margin: 0 0 8px;
+  font: 300 var(--t-tale);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:root[data-theme="shabnam"] .shabnam-tale li .shabnam-tale-sign {
+  margin-top: 26px;
+  font-weight: 400;
+}
+:root[data-theme="shabnam"] .shabnam-tale .shabnam-btn {
+  margin-top: 20px;
+  min-height: 44px;
+  padding: 11px 24px;
+}
+:root[data-theme="shabnam"] .shabnam-tale-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+:root[data-theme="shabnam"] .shabnam-tale-dots button {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-theme="shabnam"] .shabnam-tale-dots button::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+:root[data-theme="shabnam"] .shabnam-tale-dots button[aria-current]::after {
+  opacity: 1;
+}
+:root[data-theme="shabnam"] .shabnam-tale > .shabnam-sample {
+  position: relative;
+  padding: 0 20px 16px;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ── Reviews ─────────────────────────────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-reviews {
+  padding-block: 61px 62px;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-head p {
+  display: none;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-row {
+  position: relative;
+  margin: 24px calc(-1 * var(--shabnam-edge)) 0;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-row > ul {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--shabnam-edge);
+  padding-inline: var(--shabnam-edge);
+}
+:root[data-theme="shabnam"] .shabnam-reviews-row > ul > li {
+  display: flex;
+  width: 100%;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+:root[data-theme="shabnam"] .shabnam-reviews article {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+:root[data-theme="shabnam"] .shabnam-review-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-reviews article > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 28px 28px;
+  border: 1px solid var(--color-line);
+  border-radius: 0 0 10px 10px;
+  background: #fff;
+  color: var(--color-gray-600);
+}
+:root[data-theme="shabnam"] .shabnam-reviews article[data-bare] > div {
+  border-radius: 10px;
+}
+:root[data-theme="shabnam"] .shabnam-reviews header {
+  display: flex;
+  width: 100%;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-line);
+  align-items: center;
+  gap: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-reviews header > :is(img, span) {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-panel);
+  color: var(--shabnam-sage);
+  font: 500 var(--t-h3);
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-reviews header p {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+:root[data-theme="shabnam"] .shabnam-reviews header p > * {
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+}
+:root[data-theme="shabnam"] .shabnam-reviews header b {
+  font-weight: 700;
+}
+:root[data-theme="shabnam"] .shabnam-stars {
+  display: flex;
+  gap: 3px;
+  margin-top: 20px;
+}
+:root[data-theme="shabnam"] .shabnam-stars svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-stars svg[data-on] {
+  fill: #a67f63;
+}
+:root[data-theme="shabnam"] .shabnam-reviews h3 {
+  margin-top: 18px;
+  color: var(--color-ink);
+  font: 500 var(--t-h5);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-review-text {
+  margin: 16px 0 24px;
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+:root[data-theme="shabnam"] .shabnam-stars + .shabnam-review-text {
+  margin-top: 28px;
+}
+:root[data-theme="shabnam"] .shabnam-review-good {
+  display: flex;
+  width: 100%;
+  min-height: 93px;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: auto;
+  padding: 20px 14px;
+  border-radius: 10px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+:root[data-theme="shabnam"] .shabnam-review-good img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-review-good > span {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+:root[data-theme="shabnam"] .shabnam-review-good b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 var(--t-card);
+  letter-spacing: -0.01em;
+}
+:root[data-theme="shabnam"] .shabnam-review-good span > span {
+  font: 300 var(--t-price);
+}
+:root[data-theme="shabnam"] .shabnam-review-good [data-sale] {
+  color: var(--color-error-600);
+}
+:root[data-theme="shabnam"] .shabnam-review-good s {
+  margin-left: 8px;
+  color: var(--color-ink);
+  font: 300 var(--t-p);
+  white-space: nowrap;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-row > button {
+  position: absolute;
+  top: calc((100vw - 40px) * 0.625);
+  z-index: 1;
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-ink);
+  translate: 0 -50%;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-row > button[data-side="prev"] {
+  left: 28px;
+}
+:root[data-theme="shabnam"] .shabnam-reviews-row > button[data-side="next"] {
+  right: 28px;
+}
+
+/* A phone swipes, as in the demo. */
+@media (min-width: 768px) {
+  :root[data-theme="shabnam"] .shabnam-reviews-row > button {
+    display: flex;
+  }
+}
+
+/* ── Questions ───────────────────────────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-faq {
+  padding-block: 48px 32px;
+}
+:root[data-theme="shabnam"] .shabnam-faq .shabnam-h2,
+:root[data-theme="shabnam"] .shabnam-gram .shabnam-h2 {
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-faq > div:nth-child(2) {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+:root[data-theme="shabnam"] .shabnam-faq-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 350 / 275;
+}
+:root[data-theme="shabnam"] .shabnam-faq-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-faq-list {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+:root[data-theme="shabnam"] .shabnam-faq details {
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  color: var(--color-gray-600);
+}
+:root[data-theme="shabnam"] .shabnam-faq summary {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  font: 500 var(--t-p);
+  list-style: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-faq summary::-webkit-details-marker {
+  display: none;
+}
+:root[data-theme="shabnam"] .shabnam-faq details[open] summary {
+  font-weight: 600;
+}
+:root[data-theme="shabnam"] .shabnam-faq summary svg {
+  flex-shrink: 0;
+  transition: rotate 0.3s;
+}
+:root[data-theme="shabnam"] .shabnam-faq details[open] summary svg {
+  rotate: 180deg;
+}
+:root[data-theme="shabnam"] .shabnam-faq details p {
+  padding: 4px 12px 20px;
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* ── Instagram ───────────────────────────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-gram {
+  padding-block: 29px 40px;
+}
+:root[data-theme="shabnam"] .shabnam-gram-follow {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  margin: 6px auto 0;
+  padding: 0 28px;
+  border: 1px solid #28292880;
+  border-radius: 100px;
+  color: var(--color-ink);
+  font: 400 14px/20.176px var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-gram > ul {
+  display: flex;
+  gap: 8px;
+  margin: 12px calc(-1 * var(--shabnam-edge)) 0;
+  padding-inline: var(--shabnam-edge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--shabnam-edge);
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="shabnam"] .shabnam-gram li {
+  position: relative;
+  width: calc((100% - 0px) * 0.863);
+  max-width: 302px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 1;
+  scroll-snap-align: start;
+}
+:root[data-theme="shabnam"] .shabnam-gram li > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-gram-open {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-ink);
+}
+/* The whole square opens the post; the goods lie above it. */
+:root[data-theme="shabnam"] .shabnam-gram-open::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 100vw;
+  height: 100vw;
+}
+:root[data-theme="shabnam"] .shabnam-gram li > div {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+:root[data-theme="shabnam"] .shabnam-gram li > div img {
+  width: 56px;
+  height: 56px;
+  border-radius: 5px;
+  background: #fff;
+  object-fit: cover;
+}
+
+/* ── The newsletter, in the footer ───────────────────────────────────────── */
+:root[data-theme="shabnam"] .shabnam-foot-letter {
+  grid-column: 1 / -1;
+}
+:root[data-theme="shabnam"] .shabnam-foot-lines {
+  margin-top: 8px;
+}
+:root[data-theme="shabnam"] .shabnam-foot-lines a {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+}
+:root[data-theme="shabnam"] .shabnam-foot-lines p {
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-letter form {
+  display: flex;
+  gap: 4px;
+}
+:root[data-theme="shabnam"] .shabnam-letter input {
+  min-width: 0;
+  height: 44px;
+  flex: 1;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 1px solid #d0d0d0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  /* With less than 16 px an iPhone zooms the page into the field. */
+  font: 300 16px/23.2px var(--font-outfit);
+  outline: none;
+}
+:root[data-theme="shabnam"] .shabnam-letter input::placeholder {
+  color: #d0d0d0;
+  opacity: 1;
+}
+:root[data-theme="shabnam"] .shabnam-letter input:focus {
+  border-bottom-color: #fff;
+  box-shadow: 0 1px 0 #fff;
+}
+:root[data-theme="shabnam"] .shabnam-letter input[aria-invalid] {
+  border-bottom-color: #ffb08a;
+}
+:root[data-theme="shabnam"] .shabnam-letter button {
+  display: flex;
+  width: 48px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #d0d0d0;
+  color: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-letter > p {
+  margin-top: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-letter > .shabnam-letter-said {
+  margin-top: 8px;
+  color: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-letter > .shabnam-letter-said:empty {
+  margin: 0;
+}
+:root[data-theme="shabnam"] .shabnam-letter > .shabnam-sample {
+  padding-top: 8px;
+  color: #d0d0d0;
+  text-align: left;
+}
+@media (min-width: 768px) {
+  :root[data-theme="shabnam"] .shabnam-tale-back {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-top: -100vh;
+    padding: 0 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale[data-plain] .shabnam-tale-in {
+    grid-template-columns: minmax(0, 720px);
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    order: 1;
+    padding: 0 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-side > div {
+    max-width: 540px;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-in > ul {
+    display: block;
+    overflow: visible;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-in > ul > li {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    padding: 80px 40px;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale li > div {
+    max-width: 540px;
+    opacity: var(--seen, 1);
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-dots {
+    display: none;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale > .shabnam-sample {
+    position: absolute;
+    inset: auto 0 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews article {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-height: 578px;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews article[data-bare] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-theme="shabnam"] .shabnam-review-photo {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 10px;
+    /* The words set the height, not the picture. */
+    min-height: 0;
+    contain: size;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews article > div {
+    padding: 28px clamp(20px, 4.2vw, 60px);
+    border-radius: 10px;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews-row > ul > li {
+    padding-inline: 16px;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews-row > button {
+    top: 50%;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews-head p {
+    display: flex;
+    align-items: center;
+    color: var(--color-gray-600);
+    font: 300 var(--t-p);
+    letter-spacing: var(--t-tr);
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews-head p i {
+    width: 20px;
+    height: 1px;
+    margin-inline: 6px;
+    background: currentColor;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq > div:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq > div[data-plain]:nth-child(2) {
+    grid-template-columns: minmax(0, 860px);
+    justify-content: center;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq-photo {
+    min-height: 340px;
+    aspect-ratio: auto;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq summary {
+    min-height: 72px;
+    padding: 22px 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq details[open] summary {
+    padding-bottom: 8px;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq details p {
+    padding: 8px 20px 30px;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram > ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram li {
+    width: auto;
+    max-width: none;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-tale {
+    margin-top: 64px;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-in {
+    padding-inline: 20px;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale-in > ul > li {
+    padding-inline: 80px;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews {
+    padding-block: 48px 64px;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews-row {
+    margin-top: 52px;
+  }
+  :root[data-theme="shabnam"] .shabnam-reviews-row > ul > li {
+    width: 50%;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq {
+    padding-block: 28px 48px;
+  }
+  :root[data-theme="shabnam"] .shabnam-faq > div:nth-child(2) {
+    margin-top: 28px;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram {
+    padding-block: 0 60px;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram-follow {
+    margin-top: 36px;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram > ul {
+    margin-top: 32px;
+  }
+  :root[data-theme="shabnam"] .shabnam-foot-letter {
+    grid-column: auto;
+  }
+  :root[data-theme="shabnam"] .shabnam-letter input {
+    height: 41px;
+    font: 300 var(--t-p);
+  }
+  :root[data-theme="shabnam"] .shabnam-letter button {
+    height: 41px;
+  }
+}
+@media (min-width: 1280px) {
+  :root[data-theme="shabnam"] .shabnam-tale-side > div {
+    max-width: 575px;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  :root[data-theme="shabnam"] .shabnam-gram-open {
+    right: 0;
+    translate: 100% 0;
+    transition:
+      right 0.5s,
+      translate 0.5s;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram li:is(:hover, :focus-within) .shabnam-gram-open {
+    right: 12px;
+    translate: 0 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram li > div {
+    bottom: 0;
+    translate: 0 100%;
+    transition:
+      bottom 0.5s,
+      translate 0.5s;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram li:is(:hover, :focus-within) > div {
+    bottom: 12px;
+    translate: 0 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-gram li > img {
+    transition: scale 0.7s var(--shabnam-ease);
+  }
+  :root[data-theme="shabnam"] .shabnam-gram li:hover > img {
+    scale: 1.05;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="shabnam"] :is(.shabnam-tale, .shabnam-faq, .shabnam-gram) * {
+    transition: none;
+  }
+  :root[data-theme="shabnam"] .shabnam-tale li > div {
+    opacity: 1;
+  }
+}

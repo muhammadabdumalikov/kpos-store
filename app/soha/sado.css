@@ -1,0 +1,3520 @@
+/* Sado: headphones, speakers, gadgets, after Shopify's Impact demo ("Sound"),
+   as the owner asked on 2026-12-29. A pale grey page, near-black ink, white
+   cards, an olive gradient; Barlow in bold for titles (Sofia Sans for Cyrillic),
+   capsule buttons. Sizes, hovers and the way things appear were measured on the
+   demo and written here anew.
+   Parts: app/components/soha/looks/sado.tsx (home, card), sado-chrome.tsx (bar,
+   menu, catalogue's top, footer). */
+:root[data-theme="sado"] {
+  --font-outfit: 'kpos-apos', var(--font-barlow), var(--font-sofia), 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --font-head: var(--font-outfit);
+  --font-title: var(--font-outfit);
+  --color-black: #1a1a1a;
+  --color-white: #f0f0f0;
+  --color-gray-25: #f8f8f8;
+  --color-gray-50: #f0f0f0;
+  --color-gray-100: #e5e5e5;
+  --color-gray-200: #d6d6d6;
+  --color-gray-300: #bdbdbd;
+  --color-gray-400: #8b8b8b;
+  --color-gray-500: #5a5a5a;
+  --color-gray-600: #4a4a4a;
+  --color-gray-700: #383838;
+  --color-gray-800: #282828;
+  --color-gray-900: #1a1a1a;
+  --color-gray-950: #0f0f0f;
+  --color-page: #f0f0f0;
+  --color-card: #ffffff;
+  --color-panel: #e5e5e5;
+  --color-line: #d8d8d8;
+  --color-ink: #1a1a1a;
+  --color-muted: #5a5a5a;
+  --color-band: #4d523c;
+  --color-on-band: #ffffff;
+  --color-spot: #c0291b; /* 5.2:1 on page */
+  --color-on-spot: #ffffff;
+  --color-error-600: #c0291b;
+  --color-primary: #1a1a1a;
+  --color-primary-hover: #3c3c3c;
+  --color-on-primary: #ffffff;
+  --r-card: 12px;
+  --r-tile: 6px;
+  --r-ctl: 60px;
+  --nav-height: 0px;
+  --sado-bar: 58px;
+  --sado-gut: 20px;
+  --sado-side: max(var(--sado-gut), calc(50vw - 800px));
+  --sado-gap: 12px;
+  --sado-step: 48px;
+  --sado-olive: linear-gradient(90deg, #4d523c, #858d67);
+  --sado-soft: 0 5px 15px rgb(26 26 26 / 0.1);
+  --sado-wide: 0 20px 60px rgb(26 26 26 / 0.12);
+  --sado-zoom: cubic-bezier(.22, 1, .36, 1);
+}
+@media (min-width: 700px) {
+  :root[data-theme="sado"] {
+    --sado-gut: 32px;
+    --sado-gap: 24px;
+    --sado-step: 64px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="sado"] {
+    --sado-bar: 94px;
+    --sado-gut: 48px;
+    --sado-step: 96px;
+  }
+}
+/* An olive scale for a shop that chose no accent; :where() lets a chosen one win. */
+:where(:root[data-theme="sado"]) {
+  --color-brand-25: #f8f9f4;
+  --color-brand-50: #eff1e8;
+  --color-brand-100: #dfe3d2;
+  --color-brand-200: #c5cbb0;
+  --color-brand-300: #a7af8b;
+  --color-brand-400: #858d67;
+  --color-brand-500: #6d7552;
+  --color-brand-600: #5d6447;
+  --color-brand-700: #4d523c;
+  --color-brand-800: #3d4130;
+  --color-brand-900: #2f3225;
+  --color-brand-950: #1c1e16;
+}
+
+:root[data-theme="sado"] {
+  & body {
+    overflow-x: clip;
+  }
+  & main.max-w-7xl {
+    max-width: 1696px;
+    padding-inline: var(--sado-gut);
+  }
+  & .sado-bleed {
+    margin-inline: calc(50% - 50vw);
+  }
+
+  /* ── Type ── */
+  & :is(h1, .sado-h1, .sado-h2, .sado-h3, .sado-h4) {
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  & .sado-lines {
+    position: relative;
+    display: inline-block;
+  }
+  & .sado-lines > span {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  /* ── Buttons ── */
+  & .sado-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 32px;
+    border-radius: 60px;
+    background: rgb(26 26 26);
+    color: #fff;
+    text-align: center;
+    transition: background-color .15s ease-in-out;
+  }
+  & .sado-btn--light {
+    background: #fff;
+    color: #3d4130;
+  }
+
+  /* ── Running text ── */
+  & .sado-run {
+    display: flex;
+    overflow: hidden;
+  }
+  & .sado-run > span {
+    display: flex;
+    flex: none;
+    white-space: nowrap;
+  }
+  & .sado-news {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  & .sado-news-item {
+    display: flex;
+    align-items: center;
+  }
+  & .sado-news-item::after {
+    width: 4px;
+    height: 4px;
+    margin-inline: 48px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+  }
+  & .sado-words {
+    margin-top: calc(var(--sado-step) * .8);
+  }
+  & .sado-words-text {
+    display: block;
+    padding-bottom: .16em;
+    background: linear-gradient(90deg, #4d523c, #858d67 50%, #4d523c) 0 0 / 2400px 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* ── The bar ── */
+  & .sado-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #f0f0f0;
+    color: #1a1a1a;
+    transition: color .25s, background-color .25s;
+  }
+  & .sado-bar[data-home] {
+    margin-bottom: calc(-1 * var(--sado-bar));
+  }
+  & body:not(:has(.sado-hero)) .sado-bar[data-home] {
+    margin-bottom: 0;
+  }
+  /* It leaves with the hero and slides in again once the hero has passed. */
+  & .sado-bar[data-state="top"] {
+    position: relative;
+    background: transparent;
+    color: #fff;
+    transition: none;
+  }
+  & .sado-bar[data-state="top"][data-ink-logo] .sado-logo-img {
+    filter: invert(1);
+  }
+  & .sado-barin {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    height: var(--sado-bar);
+    padding-inline: calc(var(--sado-gut) - 11px);
+  }
+  & .sado-bar-start,
+  & .sado-tools {
+    display: flex;
+    align-items: center;
+  }
+  & .sado-tools {
+    justify-self: end;
+  }
+  & .sado-nav,
+  & .sado-drop.sado-wide,
+  & .sado-icon.sado-wide {
+    display: none;
+  }
+  & .sado-logo {
+    display: block;
+    min-width: 0;
+    max-width: 46vw;
+  }
+  & .sado-logo-img {
+    max-width: 100%;
+    height: 28px;
+  }
+  & .sado-wordmark {
+    display: block;
+    overflow: hidden;
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & .sado-icon {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  & .sado-icon b {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 5px;
+    border-radius: 18px;
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+  }
+  & .sado-bar[data-state="top"] .sado-icon b {
+    background: #fff;
+    color: #1a1a1a;
+  }
+  & .sado-drop {
+    position: relative;
+  }
+  & .sado-drop > :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  & .sado-drop > :is(a, button) svg {
+    transition: transform .2s;
+  }
+  & .sado-drop-list {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    z-index: 5;
+    min-width: 220px;
+    padding: 16px 0;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: var(--sado-soft);
+    color: #1a1a1a;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  & .sado-tools .sado-drop-list {
+    left: auto;
+    right: 0;
+    min-width: 150px;
+  }
+  & .sado-drop-list :is(a, button) {
+    display: block;
+    width: 100%;
+    padding: 9px 24px;
+    text-align: left;
+  }
+  & .sado-drop-list [aria-pressed="true"] {
+    font-weight: 700;
+  }
+  & .sado-drop:is(:hover, :focus-within) > .sado-drop-list {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  & .sado-drop:is(:hover, :focus-within) > :is(a, button) svg {
+    transform: rotate(180deg);
+  }
+
+  /* ── The menu and the search ── */
+  /* Sheets stand 8px (16 from 700px up) off the window's edges. On a phone the
+     menu comes up from the foot and the search down from the top; wider, the
+     menu stands on the left and the search on the right, at full height. */
+  & .sado-drawer {
+    --covered: inset(100% 0 0 round 6px);
+    position: fixed;
+    inset: auto 8px 8px;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: calc(100dvh - 16px);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border-radius: 6px;
+    background: #fff;
+    color: #1a1a1a;
+  }
+  & .sado-drawer[data-side="top"] {
+    --covered: inset(0 0 100% round 6px);
+    inset: 8px 8px auto;
+  }
+  @media (min-width: 700px) {
+    & .sado-drawer {
+      --covered: inset(0 100% 0 0 round 6px);
+      inset: 16px auto 16px 16px;
+      width: 380px;
+      max-height: none;
+    }
+    & .sado-drawer[data-side="top"] {
+      --covered: inset(0 0 0 100% round 6px);
+      inset: 16px 16px 16px auto;
+      width: min(648px, 100vw - 32px);
+    }
+  }
+  & .sado-drawer::backdrop {
+    background: rgb(26 26 26 / 0.4);
+  }
+  & .sado-drawer-in {
+    position: relative;
+    min-height: 100%;
+    padding: 24px var(--sado-gut) 32px;
+  }
+  & .sado-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  & .sado-menu {
+    display: flex;
+    flex-direction: column;
+    padding-right: 40px;
+  }
+  & .sado-menu a {
+    padding-block: 7px;
+    overflow-wrap: anywhere;
+  }
+  & .sado-menu-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  & .sado-menu-languages button {
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 60px;
+    background: #f0f0f0;
+  }
+  & .sado-menu-languages [aria-pressed="true"] {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  /* The menu fills its sheet: the languages stand at its foot over a line. */
+  & .sado-drawer[data-side="left"] .sado-drawer-in {
+    display: flex;
+    flex-direction: column;
+    min-height: min(70dvh, 591px);
+  }
+  & .sado-drawer[data-side="left"] .sado-menu-languages {
+    margin-top: auto;
+    border-top: 1px solid #e3e3e3;
+    padding-top: 20px;
+  }
+  & .sado-drawer[data-side="left"] .sado-menu {
+    padding-bottom: 24px;
+  }
+  /* The search is one line of large type, the shop's sections under it. */
+  & .sado-drawer[data-side="top"] input {
+    height: 48px;
+    padding: 0 132px 0 0;
+    border: 0;
+    border-bottom: 2px solid #1a1a1a;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  & .sado-drawer[data-side="top"] input::placeholder {
+    color: #707070;
+    font-weight: 700;
+  }
+  & .sado-drawer[data-side="top"] form > button[type="submit"] {
+    right: 44px;
+    left: auto;
+  }
+  & .sado-drawer[data-side="top"] form > button[type="button"] {
+    right: 84px;
+  }
+  & .sado-drawer[data-side="top"] .sado-close {
+    top: 26px;
+    z-index: 1;
+  }
+  & .sado-search-sections {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 20px;
+  }
+  & .sado-search-sections p {
+    margin-bottom: 6px;
+    color: #707070;
+  }
+  & .sado-search-sections a {
+    padding-block: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── The hero ── */
+  & .sado-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--sado-bar) var(--sado-side) 40px;
+    background: #4d523c;
+    color: #fff;
+  }
+  & .sado-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(120deg, #3f4630, #6f7a5b 60%, #8a9c79);
+    opacity: 0;
+    transition: opacity .3s ease-in-out;
+  }
+  & .sado-ground[data-tone="1"] {
+    background: linear-gradient(120deg, #1d2a46, #566374 50%, #7b6556);
+  }
+  & .sado-ground[data-tone="2"] {
+    background: linear-gradient(120deg, #55311f, #8a5638 55%, #a98a72);
+  }
+  & .sado-ground[data-on] {
+    opacity: 1;
+  }
+  & .sado-slides {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    height: 560px;
+    border-radius: 12px;
+  }
+  & .sado-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 32px 24px 88px;
+    overflow: hidden;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease-in-out, visibility .3s;
+  }
+  & .sado-slide[data-on] {
+    opacity: 1;
+    visibility: visible;
+  }
+  & .sado-slide[data-kind="cover"] .sado-slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .sado-slide[data-kind="cover"]::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(26 26 26 / .78), rgb(26 26 26 / .42) 58%, rgb(26 26 26 / .06));
+    content: "";
+  }
+  & .sado-slide[data-kind="plain"] {
+    align-items: center;
+    padding-bottom: 32px;
+    background: var(--sado-olive);
+  }
+  & .sado-slide[data-kind="product"] {
+    background: radial-gradient(circle at 70% 45%, #fff, #e4e6e6 70%);
+    color: #1a1a1a;
+  }
+  & .sado-slide-pack {
+    position: absolute;
+    inset: 24px 24px 45%;
+  }
+  & .sado-slide-pack > * {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+  & .sado-slide-words {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 640px;
+    min-width: 0;
+  }
+  & .sado-slide-words > .sado-h1 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  & .sado-lines > span {
+    max-width: 100%;
+    white-space: pre-wrap;
+  }
+  & .sado-slide-words > .sado-btn {
+    margin-top: 8px;
+  }
+  & .sado-slide[data-kind="product"] .sado-btn {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  & .sado-nums {
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    color: #fff;
+  }
+  & .sado-slides:has([data-kind="product"][data-on]) .sado-nums {
+    color: #1a1a1a;
+  }
+  & .sado-nums button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    opacity: .6;
+    transition: opacity .2s;
+  }
+  & .sado-nums button[aria-current] {
+    opacity: 1;
+  }
+  & .sado-nums svg {
+    position: absolute;
+    inset: 6px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transform: rotate(-90deg);
+  }
+  & .sado-nums circle {
+    opacity: .4;
+  }
+  & .sado-nums .sado-ring {
+    opacity: 1;
+    stroke-dasharray: 100;
+  }
+
+  /* ── Sections ── */
+  & .sado-sec {
+    margin-top: var(--sado-step);
+  }
+  & .sado-sec--tight {
+    margin-top: calc(var(--sado-step) * .75);
+  }
+  & .sado-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  & .sado-all {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-bottom: -6px;
+  }
+  & .sado-all > span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .3s;
+  }
+  & :is(.sado-all, .sado-answers) i {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #dcdcdc;
+    transition: background-color .2s, color .2s;
+  }
+  /* A row swiped to the window's edges on a phone. */
+  & .sado-swipe {
+    display: grid;
+    grid-auto-flow: column;
+    gap: var(--sado-gap);
+    margin-inline: calc(-1 * var(--sado-side));
+    padding-inline: var(--sado-side);
+    overflow-x: auto;
+    scroll-padding-inline: var(--sado-side);
+    scroll-snap-type: x mandatory;
+  }
+  & .sado-swipe > li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  & .sado-zoom {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s var(--sado-zoom);
+  }
+
+  /* Departments as white squares. */
+  & .sado-tiles {
+    grid-auto-columns: 187px;
+  }
+  & .sado-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #fff;
+  }
+  /* The photo ends above the name, so nothing of the goods is covered. */
+  & :is(.sado-tile, .sado-sub-tile) > .sado-zoom {
+    height: 80%;
+    background: #fff;
+  }
+  & .sado-tile-name {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 20px 20px;
+    background: #fff;
+  }
+  & .sado-arrow {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    color: #fff;
+    opacity: 0;
+    transition: opacity .2s ease-in-out, transform .2s ease-in-out;
+  }
+
+  /* Tall pictures with a white name. */
+  & .sado-posters {
+    grid-auto-columns: 81%;
+    padding-block: 24px;
+    margin-block: -24px;
+  }
+  & .sado-poster {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 6px;
+    --deep: #343a26;
+    background: radial-gradient(circle at 50% 36%, #dfe4cf, #8f9873 85%);
+    box-shadow: var(--sado-soft);
+    color: #fff;
+  }
+  & .sado-posters .sado-poster {
+    aspect-ratio: 432 / 484;
+  }
+  & .sado-poster[data-tone="1"] {
+    --deep: #4a2616;
+    background: radial-gradient(circle at 50% 36%, #ecd6c6, #b0765a 85%);
+  }
+  & .sado-poster[data-tone="2"] {
+    --deep: #1c2740;
+    background: radial-gradient(circle at 50% 36%, #d5dce6, #6d7d95 85%);
+  }
+  & .sado-poster[data-tone="3"] {
+    --deep: #2b2b2b;
+    background: radial-gradient(circle at 50% 36%, #e6e6e6, #8f8f8f 85%);
+  }
+  & .sado-poster > .sado-zoom {
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+  & .sado-poster::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--deep) 12%, color-mix(in srgb, var(--deep) 62%, transparent) 30%, transparent 58%);
+    content: "";
+  }
+  & .sado-poster-words {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  /* A scene keeps its own colours and fills the tile (SadoPhoto). */
+  & .sado-poster:has(> [data-scene]) {
+    --deep: #000;
+    background: #1a1a1a;
+  }
+  & .sado-poster:has(> [data-scene]) > .sado-zoom {
+    mix-blend-mode: normal;
+  }
+  & .sado-poster:has(> [data-scene])::after {
+    background: linear-gradient(0deg, rgb(0 0 0 / .72), rgb(0 0 0 / .45) 28%, transparent 60%);
+  }
+  & :is(.sado-tile, .sado-sub-tile):has(> [data-scene]) {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  & :is(.sado-tile, .sado-sub-tile):has(> [data-scene]) > .sado-zoom {
+    height: 100%;
+  }
+  & .sado-tile:has(> [data-scene]) > .sado-tile-name,
+  & .sado-sub-tile:has(> [data-scene]) > span:last-child {
+    padding-top: 40px;
+    background: linear-gradient(0deg, rgb(0 0 0 / .75), rgb(0 0 0 / .5) 45%, transparent) border-box;
+  }
+  & .sado-arrow--up {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    color: #1a1a1a;
+    transform: translateY(8px);
+  }
+
+  /* ── The card ── */
+  & .sado-goods {
+    grid-auto-columns: 66vw;
+  }
+  & .sado-goods > li {
+    display: grid;
+  }
+  & :is(.sado-goods, .sado-grid) > li > * {
+    min-width: 0;
+    height: 100%;
+  }
+  & .sado-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #fff;
+    color: #1a1a1a;
+  }
+  & .sado-card-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  & .sado-card-pic {
+    position: relative;
+    display: block;
+  }
+  & .sado-card-photo {
+    aspect-ratio: 1;
+    background: #fff;
+  }
+  & .sado-card-photo img {
+    transform: none;
+    transition: opacity .2s ease-in-out;
+  }
+  & .sado-card-second {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .2s ease-in-out;
+  }
+  & .sado-card-words {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 14px 16px 20px;
+  }
+  & .sado-price {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    color: #5a5a5a;
+  }
+  & .sado-price [data-sale] {
+    color: #c0291b;
+  }
+  & .sado-price s {
+    color: #6b6b6b;
+  }
+  & .sado-card-values {
+    color: #5a5a5a;
+  }
+  & .sado-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 1px 8px;
+    border-radius: 60px;
+    background: #1a1a1a;
+    color: #fff;
+  }
+  & .sado-tag--new {
+    background: #7a34e0;
+  }
+  & .sado-tag--sale {
+    background: #c0291b;
+  }
+  /* The control lies on the photo's bottom corner: 1:1 photo, so its bottom is the card's width. */
+  & .sado-quick {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    aspect-ratio: 1;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 10px;
+    pointer-events: none;
+  }
+  & .sado-quick > * {
+    pointer-events: auto;
+  }
+  & .sado-quick > .sado-quick-see,
+  & .sado-quick > span {
+    pointer-events: none;
+  }
+  & .sado-quick-see {
+    display: none;
+    padding: 12px 24px;
+    border-radius: 60px;
+    background: #1a1a1a;
+    color: #fff;
+  }
+  & .sado-quick .add-pill {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 0;
+  }
+  & .sado-quick .add-stepper {
+    width: 100%;
+    max-width: 160px;
+    background: #1a1a1a;
+  }
+
+  & .sado-grid {
+    gap: var(--sado-gap);
+  }
+  & .soha-grid {
+    gap: var(--sado-gap);
+  }
+
+  & .sado-shelf {
+    position: relative;
+  }
+  & .sado-turn {
+    display: none;
+  }
+
+  /* ── One product at large ── */
+  & .sado-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  & .sado-room {
+    container-type: inline-size;
+    width: 100%;
+  }
+  & .sado-giant {
+    padding-block: .05em .12em;
+    background: linear-gradient(180deg, rgb(26 26 26 / .2), rgb(26 26 26 / 0) 95%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+  }
+  & .sado-feature > .sado-h3 {
+    max-width: 760px;
+    margin-top: 16px;
+  }
+  & .sado-feature-price {
+    margin-block: 10px 24px;
+  }
+  & :is(.sado-feature-price, .sado-buy-price) s {
+    margin-left: 6px;
+    color: #6b6b6b;
+  }
+  & .sado-feature-photo {
+    display: block;
+    isolation: isolate;
+    background: #f0f0f0;
+    width: min(100%, 640px);
+    aspect-ratio: 1;
+    margin-top: 32px;
+  }
+  & .sado-feature-photo > * {
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+
+  & .sado-feature-photo:has(> [data-scene]) {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  /* ── The mosaic ── */
+  & .sado-mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sado-gap);
+  }
+  & .sado-mosaic > li {
+    min-width: 0;
+    height: 187px;
+  }
+  & .sado-mosaic > :is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+    height: 300px;
+  }
+  & .sado-mosaic > :first-child {
+    height: 310px;
+  }
+  /* The clip stands still under the mouse, as in the demo; the words lie above it. */
+  & .sado-clip-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  /* A light veil, only behind the words: the demo's tiles stay clear. */
+  & .sado-mosaic .sado-poster:has(> [data-scene])::after {
+    background: linear-gradient(0deg, rgb(0 0 0 / .55), rgb(0 0 0 / .3) 20%, transparent 42%);
+  }
+  @media (max-width: 699px) {
+    & .sado-mosaic .sado-clip:has(> [data-scene])::after {
+      background: linear-gradient(0deg, transparent 12%, rgb(0 0 0 / .32) 50%, transparent 88%);
+    }
+    & .sado-mosaic .sado-clip .sado-poster-words {
+      top: 0;
+      bottom: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+  & .sado-mosaic .sado-poster {
+    border-radius: 12px;
+  }
+  & .sado-mosaic .sado-poster-words {
+    right: 20px;
+    bottom: 18px;
+    left: 20px;
+  }
+
+  /* ── The olive ground ── */
+  & .sado-band {
+    padding: 48px var(--sado-side);
+    background: var(--sado-olive);
+    color: #fff;
+  }
+  & .sado-band-top {
+    display: grid;
+    gap: 32px;
+  }
+  & .sado-band-words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+  }
+  & .sado-band-photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #fff;
+  }
+  & .sado-band-photo > * {
+    background: transparent;
+  }
+  & .sado-figures {
+    display: grid;
+    text-align: center;
+  }
+  & .sado-band-top + .sado-figures {
+    margin-top: 40px;
+  }
+  & .sado-figures > li {
+    min-width: 0;
+    padding-block: 28px;
+  }
+  & .sado-figures > li + li {
+    border-top: 1px solid rgb(255 255 255 / .2);
+  }
+  & .sado-figures a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* ── The shop ── */
+  & .sado-about {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  & .sado-lean {
+    display: flex;
+    align-items: center;
+    padding: 12px 8px;
+  }
+  & .sado-lean > span {
+    display: block;
+    overflow: hidden;
+    width: 45%;
+    aspect-ratio: 4 / 5;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: var(--sado-soft);
+    transform: rotate(-2deg);
+  }
+  & .sado-lean > span + span {
+    z-index: 1;
+    width: 58%;
+    margin-left: -3%;
+    transform: rotate(2deg);
+  }
+  & .sado-about .sado-h1 {
+    margin-top: 16px;
+  }
+  & .sado-about-text {
+    margin-top: 20px;
+  }
+
+  /* ── White plates ── */
+  & .sado-plate {
+    display: grid;
+    gap: 32px;
+    padding: 24px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--sado-wide);
+  }
+  & .sado-buy-photo {
+    display: block;
+    align-self: start;
+    aspect-ratio: 1;
+  }
+  & .sado-buy-photo > * {
+    background: transparent;
+  }
+  & .sado-quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #5a5a5a;
+  }
+  & .sado-buy-price {
+    margin-top: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #dedede;
+  }
+  & .sado-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  & .sado-values > li {
+    max-width: 100%;
+    padding: 8px 16px;
+    border: 1px solid #dedede;
+    border-radius: 4px;
+  }
+  & .sado-buy-row {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  & .sado-buy-row :is(.sado-btn, .add-pill, .add-stepper) {
+    height: 56px;
+  }
+  & :is(.sado-buy-row, main > .grid:has(h1)) :is(.add-pill, .add-stepper).bg-primary {
+    background-color: var(--color-brand-600);
+    color: #fff;
+  }
+  & .sado-ship {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-radius: 6px;
+    background: #f0f0f0;
+  }
+  & .sado-answers {
+    align-self: start;
+    padding: 8px 20px;
+    border-radius: 12px;
+    background: #f3f3f3;
+  }
+  & .sado-answers > * + * {
+    border-top: 1px solid #dadada;
+  }
+  & .sado-answers :is(summary, .sado-answer-plain) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 20px;
+    cursor: pointer;
+    list-style: none;
+  }
+  & .sado-answers .sado-answer-plain {
+    cursor: auto;
+  }
+  & .sado-answers summary::-webkit-details-marker {
+    display: none;
+  }
+  & .sado-answers i svg {
+    transition: transform .2s;
+  }
+  & .sado-answers details[open] i svg {
+    transform: rotate(180deg);
+  }
+  & .sado-answers details > p {
+    padding-bottom: 20px;
+    color: #4a4a4a;
+  }
+
+  /* ── The departments' rows ── */
+  & .sado-tabs {
+    display: flex;
+    gap: 24px;
+    min-width: 0;
+    margin-left: calc(-1 * var(--sado-gut));
+    padding-left: var(--sado-gut);
+    overflow-x: auto;
+  }
+  & .sado-tabs button {
+    flex: none;
+    color: rgb(26 26 26 / .3);
+    transition: color .2s;
+  }
+  & .sado-tabs button[aria-pressed="true"] {
+    color: #1a1a1a;
+  }
+
+  & .sado-icons {
+    display: grid;
+    gap: 32px var(--sado-gap);
+  }
+  & .sado-icons > li > * {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+  & .sado-icons strong {
+    margin-top: 14px;
+  }
+
+  /* ── The catalogue ── */
+  & .sado-cat {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    align-items: center;
+    min-height: 220px;
+    padding: 40px var(--sado-side);
+    background: var(--sado-olive);
+    color: #fff;
+  }
+  & .sado-cat p {
+    position: relative;
+    max-width: 760px;
+  }
+  & .sado-cat-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    object-fit: cover;
+  }
+  & .sado-cat[data-photo="goods"] > .sado-cat-img {
+    left: auto;
+    width: 62%;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+    mask-image: linear-gradient(90deg, transparent, #000 45%);
+  }
+  & .sado-cat[data-photo="cover"]::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(26 26 26 / .5), rgb(26 26 26 / .15) 60%);
+    content: "";
+  }
+  /* A department whose photo is a scene gets it from edge to edge, like the cover. */
+  & .sado-cat[data-photo="goods"]:has(> [data-scene]) {
+    & > .sado-cat-img {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: normal;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgb(26 26 26 / .5), rgb(26 26 26 / .15) 60%);
+      content: "";
+    }
+  }
+  & .sado-cat-words {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+  & .sado-cat-words > span {
+    margin-top: 16px;
+  }
+  & .sado-subs {
+    display: flex;
+    gap: var(--sado-gap);
+    max-width: 1696px;
+    margin-inline: auto;
+    padding: var(--sado-gap) var(--sado-gut) 0;
+    overflow-x: auto;
+  }
+  & .sado-sub-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 124px;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #fff;
+  }
+  & .sado-sub-tile > span:last-child {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 6px 14px 0;
+    /* A border, not padding: a clamped third line would show in padding. */
+    border-bottom: 12px solid transparent;
+    background: #fff;
+  }
+  & .sado-sub-tile[data-all] {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  & .sado-sub-tile[data-all] > span {
+    background: none;
+  }
+  /* The tiles do the chips' work; the picture shows the title. */
+  & body:has(.sado-cat) main {
+    & h1 {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+
+  & body:has(.sado-subs) main div:has(> [role="radiogroup"]) {
+    display: none;
+  }
+
+  /* ── The product: one white plate, thumbnails on the left ── */
+  & main > .grid:has(h1) {
+    margin-inline: calc(-1 * var(--sado-gut));
+    padding: 0 var(--sado-gut) 28px;
+    background: #fff;
+  }
+  & main > .grid:has(h1) a.group > span {
+    padding: 0;
+    background: none;
+    color: #5a5a5a;
+  }
+  & main > .grid:has(h1) .product-slide {
+    background: #fff;
+  }
+  & main > .grid:has(h1) li > button:has(> img) {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: none;
+    transition: box-shadow .2s;
+  }
+  & main > .grid:has(h1) li > button[aria-current]:has(> img) {
+    box-shadow: 0 2px #1a1a1a;
+  }
+  & main > .grid:has(h1) [role="group"] button {
+    border: 1px solid #dedede;
+    border-radius: 4px;
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 400;
+  }
+  & main > .grid:has(h1) [role="group"] button[aria-pressed="true"],
+  & main > .grid:has(h1) [role="group"] button[aria-checked="true"],
+  & main > .grid:has(h1) [role="group"] button.bg-gray-900 {
+    border-color: #1a1a1a;
+    box-shadow: inset 0 0 0 1px #1a1a1a;
+    font-weight: 700;
+  }
+  /* The stepper's own group keeps its colours. */
+  & main > .grid:has(h1) .add-stepper[role="group"] button {
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+  & main > .grid:has(h1) h1 + p {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dedede;
+  }
+  & main > .grid:has(h1) h1 + p > span:not(.bg-error-600) {
+    color: inherit;
+  }
+  & main > .grid:has(h1) > :last-child > ul {
+    max-width: none;
+    padding: 18px 20px;
+    border-radius: 6px;
+    background: #f0f0f0;
+  }
+  & :is(.product-slide, .cart-thumb) {
+    background: #fff;
+  }
+
+  /* ── The footer ── */
+  & .sado-footer {
+    padding: 48px var(--sado-side) max(32px, env(safe-area-inset-bottom));
+    background: #fff;
+    color: #1a1a1a;
+  }
+  & .sado-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+  }
+  & .sado-foot-brand {
+    grid-column: 1 / -1;
+    max-width: 440px;
+  }
+  & .sado-foot-brand .sado-wordmark {
+    font-size: 34px;
+  }
+  & .sado-foot-brand .sado-logo {
+    max-width: 100%;
+  }
+  & .sado-foot-brand .sado-logo-img {
+    height: 40px;
+  }
+  & .sado-foot-brand > p {
+    margin-top: 28px;
+  }
+  & .sado-foot-social {
+    display: flex;
+    gap: 8px;
+    margin: 24px 0 0 -10px;
+  }
+  & .sado-foot-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    transition: opacity .2s;
+  }
+  & .sado-foot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    color: #5a5a5a;
+  }
+  & .sado-foot-col > strong {
+    margin-bottom: 12px;
+    color: #1a1a1a;
+  }
+  & .sado-foot-col > :is(a, p) {
+    padding-block: 9px;
+    transition: color .2s;
+  }
+  & .sado-foot-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 48px;
+    color: #5a5a5a;
+  }
+}
+
+/* ── Wider windows ─────────────────────────────────────────────────────────── */
+@media (min-width: 700px) {
+  :root[data-theme="sado"] {
+    & .sado-tiles {
+      grid-auto-columns: 220px;
+    }
+    & .sado-posters {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    & .sado-goods {
+      grid-auto-columns: calc((100% - 2 * var(--sado-gap)) / 3);
+    }
+    & .sado-mosaic > li {
+      height: 288px;
+    }
+    & .sado-figures {
+      grid-template-columns: 1fr 1fr;
+    }
+    & .sado-figures > li + li {
+      border-top: 0;
+      border-left: 1px solid rgb(255 255 255 / .2);
+    }
+    & .sado-band-top {
+      grid-template-columns: 1fr 1fr;
+    }
+    & .sado-plate {
+      padding: 32px;
+      grid-template-columns: 1fr 1fr;
+    }
+    & .sado-icons {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    & .sado-answers {
+      padding: 12px 32px;
+    }
+    & .sado-foot {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    & .sado-foot-brand {
+      grid-column: auto;
+    }
+    & .sado-cat {
+      min-height: 360px;
+    }
+    & main > .grid:has(h1) {
+      margin-inline: 0;
+      padding: 32px;
+      margin-top: 24px;
+      border-radius: 24px;
+      box-shadow: var(--sado-wide);
+    }
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="sado"] {
+    & .sado-btn {
+      min-height: 60px;
+      padding: 17px 40px;
+    }
+    & .sado-news-item::after {
+      margin-inline: 78px;
+    }
+    & .sado-barin {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 32px;
+      padding-inline: var(--sado-side);
+    }
+    & .sado-bar-start {
+      display: none;
+    }
+    & .sado-logo {
+      max-width: 240px;
+    }
+    & .sado-wordmark {
+      font-size: 30px;
+    }
+    & .sado-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      min-width: 0;
+    }
+    & .sado-nav > a {
+      max-width: 200px;
+      padding-block: 10px;
+    }
+    & .sado-drop.sado-wide,
+    & .sado-icon.sado-wide {
+      display: inline-flex;
+    }
+    & .sado-tools {
+      gap: 2px;
+      margin-right: -11px;
+      font-weight: 700;
+    }
+    & .sado-tools .sado-drop {
+      margin-right: 12px;
+    }
+    & .sado-drawer:not([data-side="right"]) .sado-drawer-in {
+      padding: 36px 40px 40px;
+    }
+    & .sado-drawer[data-side="left"] .sado-drawer-in {
+      min-height: 100%;
+      padding: 96px 32px 24px;
+    }
+    & .sado-drawer[data-side="left"] .sado-menu {
+      padding-right: 0;
+    }
+    & .sado-drawer[data-side="left"] .sado-close {
+      top: 32px;
+      right: auto;
+      left: 32px;
+      border: 1px solid #e3e3e3;
+    }
+    & .sado-drawer[data-side="top"] .sado-close {
+      top: 38px;
+      right: 30px;
+    }
+    & .sado-drawer[data-side="top"] input {
+      height: 62px;
+    }
+    & .sado-search-sections {
+      margin-top: 32px;
+    }
+    & .sado-search-sections p {
+      margin-bottom: 10px;
+    }
+    & .sado-hero {
+      padding-bottom: 72px;
+    }
+    & .sado-slides {
+      height: 640px;
+    }
+    & .sado-slide,
+    & .sado-slide[data-kind="plain"] {
+      align-items: center;
+      justify-content: flex-start;
+      padding: 72px;
+      text-align: left;
+    }
+    & .sado-slide[data-kind="cover"]::after {
+      background: linear-gradient(90deg, rgb(26 26 26 / .6), rgb(26 26 26 / .12) 60%, rgb(26 26 26 / 0));
+    }
+    & .sado-slide-words {
+      align-items: flex-start;
+      gap: 32px;
+    }
+    & .sado-slide-words > .sado-btn {
+      margin-top: 0;
+    }
+    & .sado-slide[data-kind="product"] > .sado-slide-words {
+      max-width: 48%;
+    }
+    & .sado-slide-pack {
+      inset: 40px 40px 40px 50%;
+    }
+    & .sado-nums {
+      right: 50px;
+      bottom: 50px;
+      left: auto;
+      gap: 0;
+      margin: 0;
+    }
+    & .sado-nums button {
+      width: 40px;
+    }
+    & .sado-nums svg {
+      inset: 6px 4px;
+    }
+    & .sado-tiles {
+      grid-auto-columns: calc((100% - 4 * var(--sado-gap)) / 5);
+    }
+    & .sado-tile-name {
+      padding: 8px 24px 24px;
+    }
+    & .sado-poster-words {
+      right: 48px;
+      bottom: 48px;
+      left: 48px;
+    }
+    & .sado-goods {
+      grid-auto-columns: calc((100% - 3 * var(--sado-gap)) / 4);
+    }
+    & .sado-head {
+      margin-bottom: 40px;
+    }
+    & .sado-card-words {
+      padding: 24px 32px 32px;
+    }
+    & .sado-tag {
+      top: 16px;
+      left: 16px;
+      padding-inline: 8px;
+    }
+    & .sado-quick {
+      padding: 16px;
+    }
+    & .sado-mosaic {
+      grid-template: 288px 288px / 660fr 318fr 318fr;
+    }
+    & .sado-mosaic > li {
+      height: auto;
+    }
+    & .sado-mosaic > :first-child {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      height: auto;
+    }
+    & .sado-mosaic > :last-child {
+      grid-column: 2 / 4;
+      height: auto;
+    }
+    & .sado-mosaic .sado-poster-words {
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+    }
+    & .sado-mosaic > :is(:first-child, :last-child) .sado-poster-words {
+      right: 48px;
+      bottom: 48px;
+      left: 48px;
+    }
+    /* A square photo stands 480 high; a wide one may take the whole row. */
+    & .sado-feature-photo {
+      width: 100%;
+      height: 480px;
+      aspect-ratio: auto;
+    }
+    & .sado-feature-photo:has(> [data-scene]) {
+      width: min(100%, 640px);
+    }
+    & .sado-band {
+      padding-block: 56px 96px;
+    }
+    & .sado-band-top {
+      grid-template-columns: 1fr 1.1fr 1fr;
+    }
+    & .sado-band-photo {
+      aspect-ratio: 440 / 400;
+    }
+    & .sado-band-top + .sado-figures {
+      margin-top: 96px;
+    }
+    & .sado-about {
+      grid-template-columns: 1fr minmax(0, 0.62fr);
+      gap: 96px;
+    }
+    & .sado-plate {
+      gap: 72px;
+      padding: 48px;
+    }
+    & .sado-help {
+      padding: 72px;
+    }
+    & .sado-answers {
+      padding: 20px 48px;
+    }
+    & .sado-tabs {
+      gap: 40px;
+    }
+    & .sado-buy-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    & .sado-buy-row :is(.sado-btn, .add-pill, .add-stepper) {
+      height: 60px;
+    }
+    & .sado-cat {
+      min-height: 500px;
+    }
+    & .sado-sub-tile {
+      width: 204px;
+    }
+    & .sado-sub-tile > span:last-child {
+      padding: 8px 24px 0;
+      border-bottom-width: 20px;
+    }
+    & .sado-foot {
+      grid-template-columns: 1.7fr 1fr 1fr;
+    }
+    & .sado-footer {
+      padding-top: 64px;
+    }
+    & main > .grid:has(h1) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+      column-gap: 72px;
+      padding: 48px;
+      margin-top: 12px;
+    }
+    & main > .grid:has(h1) .add-pill,
+    & main > .grid:has(h1) .add-stepper,
+    & main > .grid:has(h1) a.h-\[52px\] {
+      height: 60px;
+    }
+    & main > .grid:has(h1) > :last-child > div:has(.add-pill, .add-stepper) {
+      max-width: none;
+    }
+    /* The product's column: the demo's sizes. */
+    /* On a phone they stay on the right: the round back button is on the left. */
+    & main > .grid:has(h1) > :first-child > .flex {
+      flex-direction: row-reverse;
+      gap: 24px;
+    }
+    & main > .grid h1 {
+      margin-top: 16px;
+    }
+  }
+}
+
+/* ── Under the pointer ─────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  :root[data-theme="sado"] {
+    & .sado-btn:hover {
+      background: rgb(26 26 26 / .85);
+    }
+    & .sado-btn--light:hover {
+      background: rgb(255 255 255 / .85);
+    }
+    & .sado-all:hover > span {
+      background-size: 100% 1px;
+    }
+    & .sado-all:hover i,
+    & .sado-answers summary:hover i {
+      background: #1a1a1a;
+      color: #f0f0f0;
+    }
+    & :is(.sado-tile, .sado-poster, .sado-sub-tile):hover .sado-zoom {
+      transform: scale(1.06);
+    }
+    & :is(.sado-tile, .sado-sub-tile):hover .sado-arrow {
+      opacity: 1;
+    }
+    & .sado-poster-words > .sado-h3 {
+      transition: transform .2s ease-in-out;
+    }
+    & .sado-poster:hover .sado-arrow {
+      opacity: 1;
+      transform: none;
+    }
+    & .sado-posters .sado-poster:hover .sado-h3 {
+      transform: translateY(8px);
+    }
+    & .sado-card:hover .sado-card-second {
+      opacity: 1;
+    }
+    & .sado-tabs button:hover {
+      color: rgb(26 26 26 / .6);
+    }
+    & .sado-tabs button[aria-pressed="true"]:hover {
+      color: #1a1a1a;
+    }
+    & main > .grid:has(h1) a.group:hover > span {
+      color: #1a1a1a;
+    }
+    & .sado-foot-col > a:hover,
+    & .sado-foot-legal a:hover {
+      color: #1a1a1a;
+    }
+    & .sado-foot-social a:hover,
+    & :is(.sado-menu, .sado-search-sections) a:hover {
+      opacity: .6;
+    }
+    & .sado-drop-list :is(a, button):hover {
+      background: #f3f3f3;
+    }
+    & .sado-nums button:hover {
+      opacity: 1;
+    }
+  }
+}
+/* A mouse: the add button with its word waits under the pointer. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  :root[data-theme="sado"] {
+    & .sado-quick-see {
+      display: block;
+    }
+    & .sado-quick .add-pill {
+      width: auto;
+      padding: 12px 24px;
+      font-size: 14px;
+    }
+    & .sado-quick .add-pill svg {
+      width: 14px;
+      height: 14px;
+    }
+    & .sado-quick :is(.add-pill, .sado-quick-see) {
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .2s ease-in-out, transform .2s ease-in-out, background-color .15s ease-in-out;
+    }
+    & .sado-card:is(:hover, :has(:focus-visible)) .sado-quick :is(.add-pill, .sado-quick-see) {
+      opacity: 1;
+      transform: none;
+    }
+    & .sado-quick .add-pill:hover {
+      background: #3c3c3c;
+    }
+    & .sado-quick > span:not(.sado-quick-see) + .sado-quick-see {
+      margin-left: 8px;
+    }
+    /* The row's round arrows, half over its ends. */
+    & .sado-turn {
+      position: absolute;
+      top: 50%;
+      right: -28px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin-top: -28px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: var(--sado-soft);
+      opacity: 0;
+      transform: scale(.8);
+      transition: opacity .2s, transform .2s;
+    }
+    & .sado-turn--back {
+      right: auto;
+      left: -28px;
+    }
+    & .sado-turn--back svg {
+      rotate: 180deg;
+    }
+    & .sado-shelf:hover .sado-turn:not(:disabled),
+    & .sado-turn:focus-visible {
+      opacity: 1;
+      transform: none;
+    }
+    & .sado-turn:disabled {
+      visibility: hidden;
+    }
+  }
+}
+
+/* ── Movement ──────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="sado"] {
+    & .sado-zoomed[open] {
+      animation: sado-zoomed .3s ease-out;
+    }
+    & .sado-run > span {
+      animation: sado-run var(--run) linear infinite;
+    }
+    & .sado-run:hover > span {
+      animation-play-state: paused;
+    }
+    & .sado-bar[data-state="in"] {
+      animation: sado-drop .15s ease-out;
+    }
+    & .sado-icon b {
+      animation: sado-pop .2s ease-out;
+    }
+    /* As measured on the demo: the ground dims in .15s, then the sheet is
+       uncovered from its edge in .4s, then its contents come up in .15s. On
+       closing it is covered again. */
+    & .sado-drawer {
+      clip-path: var(--covered);
+      transition: clip-path .4s cubic-bezier(.86, 0, .07, 1), display .4s allow-discrete, overlay .4s allow-discrete;
+    }
+    & .sado-drawer:not([open]) {
+      pointer-events: none;
+    }
+    & .sado-drawer[open] {
+      clip-path: inset(0 round 6px);
+      transition-delay: .15s, 0s, 0s;
+      @starting-style {
+        clip-path: var(--covered);
+      }
+    }
+    & .sado-drawer[open] .sado-drawer-in {
+      animation: sado-fade .15s ease-out .55s backwards;
+    }
+    & .sado-drawer::backdrop {
+      opacity: 0;
+      transition: opacity .15s ease-out, display .4s allow-discrete, overlay .4s allow-discrete;
+    }
+    & .sado-drawer[open]::backdrop {
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    /* A slide: the picture settles, then the words come line by line. */
+    & .sado-slide[data-on] .sado-slide-img {
+      animation: sado-settle .5s ease-out both;
+    }
+    & .sado-slide[data-on] .sado-lines > span {
+      animation: sado-line .3s ease-out both;
+      animation-delay: calc(.3s + var(--line, 0) * .1s);
+    }
+    & .sado-slide[data-on] :is(.sado-sub, .sado-btn) {
+      animation: sado-fade .3s ease-out .3s both;
+    }
+    & .sado-ring {
+      animation: sado-ring 6s linear both;
+    }
+    & .sado-hero[data-held] .sado-ring {
+      animation: none;
+    }
+
+    /* Below the window: waits, then appears. */
+    & [data-rise="card"] {
+      &[data-wait] {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      &[data-seen] {
+        animation: sado-rise .35s ease calc(var(--i, 0) * 75ms) backwards;
+        --from: 15px;
+      }
+    }
+    & :is([data-rise="tile"], [data-rise="up"]) {
+      &[data-wait] {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      &[data-seen] {
+        animation: sado-rise .3s ease calc(var(--i, 0) * 75ms) backwards;
+        --from: 10px;
+      }
+    }
+    & [data-rise="fade"] {
+      &[data-wait] {
+        opacity: 0;
+      }
+      &[data-seen] {
+        animation: sado-fade .5s ease backwards;
+      }
+    }
+    & [data-rise="poster"] {
+      &[data-wait] {
+        opacity: 0;
+      }
+      &[data-seen] {
+        animation: sado-fade .2s ease-out calc(var(--i, 0) * 75ms) backwards;
+      }
+      &[data-seen] .sado-zoom {
+        animation: sado-settle-in .4s ease-out calc(var(--i, 0) * 75ms) backwards;
+      }
+      &[data-seen] .sado-h3 {
+        animation: sado-fade .2s ease-out calc(.2s + var(--i, 0) * 75ms) backwards;
+      }
+    }
+    & [data-rise="lines"] {
+      &[data-wait] {
+        opacity: 0;
+      }
+      &[data-seen] .sado-lines > span {
+        animation: sado-line .3s ease-out both;
+        animation-delay: calc(var(--line, 0) * .1s);
+      }
+    }
+    & [data-rise="lean"] {
+      &[data-wait] {
+        opacity: 0;
+      }
+      &[data-seen] {
+        animation: sado-lean .6s var(--sado-zoom) backwards;
+      }
+    }
+    & [data-rise="lean"] + [data-rise="lean"][data-seen] {
+      animation-delay: .15s;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="sado"] {
+    & .sado-news-run {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    & .sado-run > [aria-hidden] {
+      display: none;
+    }
+    & .sado-words-run {
+      justify-content: center;
+    }
+    & :is(.sado-zoom, .sado-arrow, .sado-slide, .sado-ground, .sado-drop-list) {
+      transition: none;
+    }
+    & :is(.sado-tile, .sado-poster, .sado-sub-tile):hover .sado-zoom {
+      transform: none;
+    }
+  }
+}
+@keyframes sado-run {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sado-drop {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes sado-pop {
+  from {
+    transform: scale(.4);
+  }
+}
+@keyframes sado-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sado-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+@keyframes sado-settle-in {
+  from {
+    transform: scale(1.03);
+  }
+}
+@keyframes sado-line {
+  from {
+    opacity: 0;
+    transform: translateY(.5em) rotateZ(5deg);
+  }
+}
+@keyframes sado-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from));
+  }
+}
+@keyframes sado-lean {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) translateY(20px);
+  }
+}
+@keyframes sado-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+:root[data-theme="sado"] .sado-help-btn {
+  margin-top: 24px;
+}
+
+/* Phone alone: what the wide rules above would otherwise have to undo. */
+@media (max-width: 1023.98px) {
+  :root[data-theme="sado"] {
+    & .sado-quick .add-pill {
+      border: 1px solid #dadada;
+      background: #f0f0f0;
+      color: #1a1a1a;
+    }
+  }
+}
+@media (max-width: 699.98px) {
+  :root[data-theme="sado"] {
+    & .sado-nums {
+      right: 14px;
+      left: auto;
+    }
+    & .sado-cat {
+      justify-content: center;
+      min-height: 400px;
+      text-align: center;
+    }
+    & .sado-cat[data-photo="cover"]::after {
+      background: rgb(26 26 26 / .3);
+    }
+    & .sado-cat[data-photo="goods"]:has(> [data-scene]) {
+      align-items: center;
+      &::after {
+        background: rgb(26 26 26 / .3);
+      }
+    }
+    & .sado-cat[data-photo="goods"] {
+      align-items: flex-start;
+    }
+    & .sado-cat[data-photo="goods"] > .sado-cat-img {
+      top: auto;
+      left: 0;
+      width: 100%;
+      height: 74%;
+      -webkit-mask-image: linear-gradient(transparent, #000 30%);
+      mask-image: linear-gradient(transparent, #000 30%);
+    }
+  }
+}
+
+/* ── The cart: a sheet from the right, and the cart page ───────────────────── */
+:root[data-theme="sado"] {
+  & .sado-btn--sun {
+    background: #f0c417;
+    color: #1a1a1a;
+  }
+  & .sado-drawer[data-side="right"] {
+    --covered: inset(0 0 0 100% round 6px);
+    inset: 8px 8px 8px auto;
+    max-height: none;
+    width: min(664px, 100vw - 16px);
+    border-radius: 6px;
+  }
+  @media (min-width: 700px) {
+    & .sado-drawer[data-side="right"] {
+      inset: 16px 16px 16px auto;
+      width: min(648px, 100vw - 32px);
+    }
+  }
+  & .sado-drawer[data-side="right"] .sado-drawer-in {
+    height: 100%;
+    padding: 0;
+  }
+  & .sado-sheet {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px 24px 0;
+  }
+  & .sado-sheet-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 44px;
+  }
+  & .sado-sheet-title b {
+    min-width: 22px;
+    padding-inline: 5px;
+    border-radius: 22px;
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+  }
+  & .sado-free > div {
+    overflow: hidden;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: rgb(26 26 26 / .12);
+  }
+  & .sado-free > div > span {
+    display: block;
+    height: 100%;
+    background: #1a1a1a;
+    transform-origin: 0 50%;
+  }
+  & .sado-sheet > .sado-free {
+    margin-top: 12px;
+  }
+  & .sado-sheet-lines {
+    flex: 1;
+    min-height: 0;
+    margin: 0 -24px;
+    padding: 8px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  & .sado-sheet-lines > li {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding-block: 16px;
+  }
+  & .sado-sheet-wait {
+    height: 112px;
+  }
+  & .sado-line-photo {
+    grid-row: span 2;
+    width: 80px;
+    height: 80px;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  & .sado-line-photo + div > p {
+    color: #5a5a5a;
+  }
+  & .sado-line-name {
+    font-weight: 700;
+  }
+  & .sado-line-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  & .sado-line-count > input {
+    width: 48px;
+    height: 36px;
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    background: transparent;
+    text-align: center;
+    outline-offset: 2px;
+  }
+  & .sado-line-count > button {
+    min-height: 44px;
+    padding-inline: 8px;
+    color: #5a5a5a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .sado-sheet-foot {
+    margin: 0 -24px;
+    padding: 20px 24px max(24px, env(safe-area-inset-bottom));
+    border-top: 1px solid #dedede;
+  }
+  & .sado-sheet-foot > p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  & .sado-sheet-foot > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  & .sado-sheet-foot .sado-btn {
+    min-height: 54px;
+    padding-inline: 12px;
+  }
+  & .sado-sheet-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding-bottom: 40px;
+    text-align: center;
+  }
+
+  /* The page: its title in the middle, the free delivery line under it. */
+  & main:has(> :is(.sado-cart-top, [data-part="cart-top"])) {
+    max-width: 1696px;
+    padding: 32px var(--sado-gut) 0;
+  }
+  & .sado-cart-top {
+    display: grid;
+    gap: 20px;
+    max-width: 450px;
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+  & [data-part="cart-top"] {
+    justify-content: center;
+  }
+  & main:has(> .sado-cart-none) > [data-part="cart-top"] {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  & .sado-cart-none {
+    min-height: 420px;
+    padding: 0;
+  }
+  & [data-part="line"] {
+    padding-block: 24px;
+    border-bottom: 1px solid #d8d8d8;
+  }
+  & [data-part="line"] .cart-thumb {
+    border-radius: 4px;
+    background: transparent;
+  }
+  & [data-part="line"] .cart-thumb img {
+    mix-blend-mode: multiply;
+  }
+  & [data-part="line"] h3 {
+    font-weight: 700;
+  }
+  & [data-part="line"] .text-\[17px\] {
+    color: #5a5a5a;
+  }
+  & [data-part="cart"] :is(input:not([type="checkbox"], [type="radio"]), textarea).rounded-2xl {
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    background: transparent;
+    font-weight: 400;
+  }
+  & [data-part="cart"] :is(input, textarea).rounded-2xl:focus {
+    border-color: #1a1a1a;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px #1a1a1a;
+  }
+  & [data-part="cart"] :is(input, textarea).border-error-500 {
+    border-color: var(--color-error-600);
+  }
+  & [data-part="summary"] {
+    gap: 24px;
+    padding: 24px;
+    border: 1px solid #d0d0d0;
+    border-radius: 12px;
+  }
+  & [data-part="summary"] > section {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* ── The product: "buy now", its words and facts, the card that follows ── */
+  & [data-part="buy"] {
+    display: grid;
+    gap: 8px;
+    max-width: none;
+  }
+  & [data-part="buy"] > div:has(> .buy-box),
+  & .buy-box {
+    display: contents;
+  }
+  & [data-part="quantity"] {
+    justify-self: start;
+    height: 48px;
+    margin-bottom: 12px;
+    border: 1px solid #dedede;
+    background: transparent;
+  }
+  & main > .grid:has(h1) [data-part="quantity"][role="group"] button {
+    height: 46px;
+    border: 0;
+    background: none;
+  }
+  & [data-part="quantity"] > input {
+    width: 48px;
+  }
+  & [data-part="buy"] :is(.add-pill, .sado-now) {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding-inline: 16px;
+  }
+  & .sado-sub-name {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  & :is(.sado-tile, .sado-sub-tile):has(> [data-scene]) .sado-arrow {
+    background: #fff;
+    color: #1a1a1a;
+  }
+  & .sado-sub-name > .sado-arrow {
+    width: 20px;
+    height: 20px;
+  }
+  & .sado-qty-name {
+    grid-column: 1 / -1;
+    order: -3;
+    margin-bottom: 4px;
+    color: #5c5c5c;
+  }
+  & [data-part="quantity"] {
+    order: -2;
+  }
+  & .sado-instock {
+    display: flex;
+    grid-column: 1 / -1;
+    order: -1;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #00802f;
+  }
+  /* A choice of size or colour can leave no box to name. */
+  & [data-part="buy"]:not(:has([data-part="quantity"])) .sado-qty-name {
+    display: none;
+  }
+  & .sado-glass {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #1a1a1a;
+    transition: background-color .2s;
+  }
+  & .sado-zoomed {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    background: #fff;
+  }
+  & .sado-zoomed::backdrop {
+    background: #fff;
+  }
+  & .sado-zoomed > ul {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  & .sado-zoomed li {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+  & .sado-zoomed img {
+    width: 100%;
+    height: 100%;
+    padding: 16px 16px 96px;
+    object-fit: contain;
+  }
+  & .sado-zoomed-tools {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    pointer-events: none;
+  }
+  & .sado-zoomed-tools > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    pointer-events: auto;
+    transition: opacity .2s;
+  }
+  & .sado-zoomed-tools > button:disabled {
+    opacity: .4;
+  }
+  /* The sheet and the bag show the way to the cart. */
+  & [data-part="to-cart"] {
+    display: none;
+  }
+  & .sado-more {
+    display: grid;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  & .sado-more-words {
+    margin-top: 16px;
+    white-space: pre-line;
+    background: linear-gradient(90deg, #3d4130, #6d7552);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  /* A long text is for reading, not for looking at. */
+  & .sado-more-words[data-long] {
+    max-width: 68ch;
+    background: none;
+    color: #383838;
+  }
+  & .sado-more dl {
+    align-self: start;
+    margin-inline: calc(-1 * var(--sado-gut));
+    padding: 8px var(--sado-gut);
+    background: #e5e5e5;
+  }
+  & .sado-more dl > div {
+    display: grid;
+    gap: 4px;
+    padding-block: 20px;
+  }
+  & .sado-more dl > div + div {
+    border-top: 1px solid #cfcfcf;
+  }
+  & .sado-more dt {
+    font-weight: 700;
+  }
+  & .sado-more dd {
+    color: #4a4a4a;
+  }
+  /* Told in full under the plate, so not twice. */
+  & body:has(.sado-more) main > .grid:has(h1) > :last-child > section:last-child:has(> h2) {
+    display: none;
+  }
+  /* A phone has the button alone, over the tab bar, whenever the page's own is out of sight. */
+  & .sado-follow {
+    position: fixed;
+    right: var(--sado-gut);
+    bottom: calc(var(--nav-total, 0px) + 10px);
+    left: var(--sado-gut);
+    z-index: 20;
+    transition: opacity .2s ease-in-out, transform .2s ease-in-out, visibility .2s;
+  }
+  & .sado-follow[data-place="here"] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  & .sado-follow > .sado-btn {
+    width: 100%;
+    min-height: 48px;
+    background: var(--color-brand-600);
+  }
+  & :is(.sado-follow-photo, .sado-follow-words) {
+    display: none;
+  }
+  /* The flag over the category, as the demo's violet label. */
+  & main > .grid:has(h1) > :last-child > div:first-child:has(> a.group) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  & main > .grid:has(h1) > :last-child > div:first-child > span {
+    order: -1;
+    height: 23px;
+    padding: 0 8px;
+    background: #803cee;
+    color: #fff;
+  }
+  & main > .grid:has(h1) > :last-child > div:first-child > span.bg-gray-900 {
+    background: #1a1a1a;
+  }
+  & main > .grid:has(h1) > :last-child > ul {
+    background: #e6f1ea;
+    color: #0b6b34;
+  }
+  & main > .grid:has(h1) > :last-child > ul :is(li, li span) {
+    color: inherit;
+  }
+
+  /* ── The catalogue: the banner's product, the wide picture among goods ── */
+  & .sado-featured {
+    display: none;
+  }
+  & [data-part="grid"] > .sado-wide-tile {
+    grid-column: span 2;
+  }
+  & .sado-wide-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 200px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 50% 40%, #a7835f, #55311f 75%);
+    color: #fff;
+    text-align: center;
+  }
+  & .sado-wide-tile > .sado-zoom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+  }
+  & .sado-wide-tile::after {
+    position: absolute;
+    inset: 0;
+    background: rgb(26 26 26 / .35);
+    content: "";
+  }
+  /* A scene keeps its own colours here too, only dimmed for the words. */
+  & .sado-wide-tile:has(> [data-scene]) > .sado-zoom {
+    mix-blend-mode: normal;
+  }
+  /* As in the demo, sold out goods keep their colours: the badge says it. */
+  & main .grayscale {
+    opacity: 1;
+    filter: none;
+  }
+  & .sado-wide-words {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 420px;
+    padding: 24px;
+  }
+  & .sado-wide-go {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  & .sado-wide-go i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    position: relative;
+  }
+  & .sado-wide-go svg {
+    transition: transform .2s ease-in-out;
+  }
+  /* The arrow grows its shaft under the pointer. */
+  & .sado-wide-go i::after {
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 12px;
+    width: 12px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(.5);
+    transform-origin: right;
+    transition: opacity .2s ease-in-out, transform .2s ease-in-out;
+    content: "";
+  }
+  /* The sort, bold on the page as in the demo. */
+  & main button[aria-haspopup="menu"] {
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+  & main button[aria-haspopup="menu"]:hover {
+    background: none;
+  }
+  & main button[aria-haspopup="menu"] > svg:first-child {
+    display: none;
+  }
+  & main button[aria-haspopup="menu"] > svg:last-child {
+    width: 24px;
+    height: 24px;
+    margin-left: 6px;
+    padding: 6px;
+    border-radius: 50%;
+    background: #dcdcdc;
+    color: #1a1a1a;
+  }
+
+  & .sado-contacts {
+    padding: 0 var(--sado-side) var(--sado-step);
+  }
+}
+@media (max-width: 999.98px) {
+  :root[data-theme="sado"] {
+    /* The thumbnails as the demo's dots, under the photo. */
+    & main > .grid:has(h1) > :first-child > .flex {
+      flex-direction: column;
+      gap: 0;
+    }
+    & main > .grid:has(h1) > :first-child > .flex > :last-child {
+      width: 100%;
+      height: 44px;
+    }
+    & main > .grid:has(h1) > :first-child > .flex > :last-child > ul {
+      flex-direction: row;
+      gap: 0;
+      justify-content: safe center;
+      padding: 0;
+    }
+    & main > .grid:has(h1) > :first-child li > button:has(> img) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 44px;
+      aspect-ratio: auto;
+      box-shadow: none;
+    }
+    & main > .grid:has(h1) > :first-child li > button > img {
+      display: none;
+    }
+    & main > .grid:has(h1) > :first-child li > button::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgb(26 26 26 / .3);
+      content: "";
+      transition: background-color .2s;
+    }
+    & main > .grid:has(h1) > :first-child li > button[aria-current]::before {
+      background: #1a1a1a;
+    }
+  }
+}
+@media (min-width: 700px) {
+  :root[data-theme="sado"] {
+    & .sado-sheet {
+      padding: 32px 40px 0;
+    }
+    & .sado-sheet-lines {
+      margin: 0 -40px;
+      padding: 14px 40px;
+    }
+    & .sado-sheet-lines > li {
+      grid-template-columns: 96px minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 24px;
+    }
+    & .sado-line-photo {
+      grid-row: auto;
+      width: 96px;
+      height: 96px;
+    }
+    & .sado-line-count {
+      flex-direction: column;
+      gap: 0;
+    }
+    & .sado-sheet-foot {
+      margin: 0 -40px;
+      padding: 24px 40px 40px;
+    }
+    & .sado-sheet-foot .sado-btn {
+      min-height: 60px;
+    }
+    & .sado-more dl {
+      margin-inline: 0;
+      padding: 28px 48px;
+      border-radius: 12px;
+    }
+    & .sado-more dl > div {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 4px;
+      padding-block: 24px;
+    }
+    & [data-part="line"] .cart-thumb,
+    & [data-part="line"] > div:has(> [role="checkbox"]) {
+      height: 96px;
+    }
+    & [data-part="line"] .cart-thumb {
+      width: 96px;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="sado"] {
+    & main:has(> :is(.sado-cart-top, [data-part="cart-top"])) {
+      padding-top: 64px;
+    }
+    & .sado-cart-top {
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+    & [data-part="cart"] {
+      gap: 96px;
+    }
+    & [data-part="summary"] {
+      padding: 40px 47px;
+    }
+    & [data-part="summary"] h2 {
+      display: none;
+    }
+    /* The demo has no "back": the category over the name leads there. */
+    & main:has(> [data-part="product"]) > .lg\:block:first-child {
+      display: none;
+    }
+    & main > .grid:has(h1) {
+      margin-top: 24px;
+    }
+    & .sado-more {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+      gap: 88px;
+      margin-top: 96px;
+    }
+    & .sado-more[data-alone] {
+      grid-template-columns: minmax(0, 900px);
+      gap: 32px;
+    }
+    & .sado-glass {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      height: 48px;
+    }
+    & [data-part="buy"] {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    & [data-part="quantity"],
+    & [data-part="buy"] > :only-child:not(:has(.buy-box)) {
+      grid-column: 1 / -1;
+    }
+    & [data-part="quantity"] {
+      margin-bottom: 8px;
+    }
+    & [data-part="buy"] :is(.add-pill, .sado-now) {
+      height: 60px;
+    }
+    & .sado-follow {
+      right: 32px;
+      bottom: 16px;
+      left: auto;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      width: min(560px, 100vw - 64px);
+      padding: 16px;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: var(--sado-wide);
+    }
+    & .sado-follow[data-place="below"] {
+      visibility: hidden;
+      opacity: 0;
+    }
+    & .sado-follow > .sado-btn {
+      width: auto;
+    }
+    & .sado-follow-photo {
+      display: block;
+      width: 72px;
+      height: 72px;
+    }
+    & .sado-follow-words {
+      display: grid;
+    }
+    & .sado-follow-words > span {
+      color: #5a5a5a;
+    }
+    & .sado-featured {
+      position: absolute;
+      right: var(--sado-side);
+      bottom: 48px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      width: 290px;
+    }
+    & .sado-featured > small {
+      padding: 6px 16px;
+      border-radius: 6px 6px 0 0;
+      background: rgb(26 26 26 / .55);
+      backdrop-filter: blur(12px);
+    }
+    & .sado-featured > span {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 16px;
+      border-radius: 6px 0 6px 6px;
+      background: rgb(26 26 26 / .55);
+      backdrop-filter: blur(12px);
+    }
+    & .sado-featured-photo {
+      width: 64px;
+      height: 64px;
+      border-radius: 4px;
+      background: #fff;
+    }
+    & .sado-featured span + span > span {
+      color: rgb(255 255 255 / .8);
+    }
+  }
+}
+@media (hover: hover) {
+  :root[data-theme="sado"] {
+    & .sado-btn--sun:hover {
+      background: rgb(240 196 23 / .85);
+    }
+    & .sado-glass:hover {
+      background: #e2e2e2;
+    }
+    & .sado-wide-tile:hover .sado-zoom {
+      transform: scale(1.06);
+    }
+    & .sado-wide-tile:hover .sado-wide-go svg {
+      transform: translateX(2px);
+    }
+    & .sado-wide-tile:hover .sado-wide-go i::after {
+      opacity: 1;
+      transform: none;
+    }
+    & :is(.sado-buy-row, main > .grid:has(h1)) .add-pill.bg-primary:hover {
+      background-color: color-mix(in srgb, var(--color-brand-600) 85%, transparent);
+    }
+    & .sado-line-count > button:hover {
+      color: #1a1a1a;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="sado"] {
+    & .sado-free > div > span {
+      transition: transform .4s var(--sado-zoom);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="sado"] {
+    & .sado-wide-tile:hover .sado-zoom {
+      transform: none;
+    }
+    & .sado-follow {
+      transition: none;
+    }
+  }
+}
+/* ── The inner pages, set against the demo once more ───────────────────────── */
+:root[data-theme="sado"] {
+  /* Tight lines cut the tails of g, y and q where the text is clamped. */
+  & :is(.sado-cat p, .sado-wide-words > .sado-h2) {
+    padding-bottom: .14em;
+  }
+  /* The page's ground under the photo: a white photo melts into it. */
+  & [data-part="line"] .cart-thumb {
+    background: #f0f0f0;
+  }
+  & [data-part="line"] .cart-thumb + div {
+    padding-left: 8px;
+  }
+  & main > .grid:has(h1) > :last-child > div:first-child {
+    row-gap: 10px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="sado"] {
+    & [data-part="tools"] {
+      margin: 36px 0 22px;
+    }
+    & [data-part="grid"] {
+      row-gap: 48px;
+    }
+    /* One row of the department; "Hammasi" leads to the rest. */
+    & [data-part="related"] :is(.grid, ul) > :nth-child(n + 5) {
+      display: none;
+    }
+    & main > .grid:has(h1) > :last-child {
+      padding-top: 0;
+    }
+    & main > .grid:has(h1) h1 + p {
+      padding-bottom: 28px;
+    }
+    & [data-part="buy"] {
+      margin-top: 28px;
+    }
+    & [data-part="quantity"] {
+      margin-bottom: 16px;
+    }
+    & main [data-part="delivery"] {
+      margin-top: 24px;
+      padding: 20px 22px;
+    }
+    & .sado-sheet {
+      padding-top: 34px;
+    }
+    & .sado-drawer[data-side="right"] .sado-close {
+      top: 28px;
+      right: 28px;
+    }
+    & .sado-sheet > .sado-free {
+      margin-top: 16px;
+    }
+    & [data-part="line"] .cart-thumb + div {
+      padding-left: 24px;
+    }
+  }
+}
+@media (min-width: 700px) {
+  :root[data-theme="sado"] .sado-icons-dots {
+    display: none;
+  }
+}
+@media (max-width: 1023.98px) {
+  :root[data-theme="sado"] {
+    /* The demo's bag on the cards of a phone, in place of the plus. */
+    & .sado-quick .add-pill > svg {
+      display: none;
+    }
+    & .sado-quick .add-pill::before {
+      width: 20px;
+      height: 20px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 8h14l1 13H4L5 8zM9 11V6a3 3 0 0 1 6 0v5'/%3E%3C/svg%3E") center / contain no-repeat;
+      content: "";
+    }
+  }
+}
+@media (max-width: 699.98px) {
+  :root[data-theme="sado"] {
+    & .sado-cat {
+      min-height: 480px;
+    }
+    & .sado-sub-tile {
+      width: 148px;
+    }
+    & .sado-icons {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    & .sado-icons > li {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+    & .sado-icons > li > * {
+      align-items: center;
+      text-align: center;
+    }
+    & .sado-icons-dots {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    & .sado-icons-dots > button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 44px;
+    }
+    & .sado-icons-dots > button::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgb(26 26 26 / .3);
+      transition: background-color .2s;
+      content: "";
+    }
+    & .sado-icons-dots > button[data-on]::before {
+      background: #1a1a1a;
+    }
+  }
+}
+/* A product's wide photo fills its slide. */
+:root[data-theme="sado"] .sado-slide[data-kind="cover"] > .sado-slide-pack {
+  display: contents;
+}
+:root[data-theme="sado"] .sado-slide-pack > img {
+  object-fit: contain;
+}
+:root[data-theme="sado"] .sado-slide[data-kind="cover"] > .sado-slide-pack > img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+@keyframes sado-zoomed {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+}
+
+/* ── The type, in one place ──────────────────────────────────────────────────
+   Sizes, weights, lines and spacing as measured on the sample at the same
+   widths: the small sizes change at 700, the titles at 700 and at 1400. */
+:root[data-theme="sado"] {
+  --t-tag: 9px;
+  --t-xs: 11px;
+  --t-sm: 12px;
+  --t-base: 14px;
+  --t-lg: 18px;
+  --t-h0: 48px;
+  --t-h1: 40px;
+  --t-h2: 32px;
+  --t-h3: 24px;
+  --t-h4: 22px;
+  --t-h5: 18px;
+  --t-h6: 16px;
+  --t-menu: 24px;
+  --t-menu-line: 1.2;
+  --t-run: 80px;
+  --t-giant: 65px;
+  --t-figure: 97.5px;
+}
+@media (min-width: 700px) {
+  :root[data-theme="sado"] {
+    --t-tag: 12px;
+    --t-xs: 12px;
+    --t-sm: 14px;
+    --t-base: 16px;
+    --t-lg: 20px;
+    --t-h0: 64px;
+    --t-h1: 48px;
+    --t-h2: 40px;
+    --t-h3: 32px;
+    --t-h4: 26px;
+    --t-h5: 20px;
+    --t-h6: 18px;
+    --t-menu: 26px;
+    --t-menu-line: 1.3;
+    --t-run: 140px;
+    --t-giant: min(15vw, 240px);
+    --t-figure: min(11.25vw, 180px);
+  }
+}
+@media (min-width: 1400px) {
+  :root[data-theme="sado"] {
+    --t-h0: 80px;
+    --t-h1: 60px;
+    --t-h2: 48px;
+    --t-h3: 36px;
+    --t-h4: 32px;
+    --t-h5: 24px;
+    --t-h6: 20px;
+  }
+}
+:root[data-theme="sado"] {
+  & body {
+    font-size: var(--t-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: auto;
+  }
+  /* The shared parts' own steps, put on this scale. */
+  & :where(main, dialog, [role="dialog"]) {
+    & :is(.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-xs) {
+      font-size: var(--t-xs);
+      line-height: 1.7;
+      letter-spacing: normal;
+    }
+    & :is(.text-\[13px\], .text-\[13\.5px\], .text-\[14px\], .text-sm) {
+      font-size: var(--t-sm);
+      line-height: 1.6;
+      letter-spacing: normal;
+    }
+    & :is(.text-\[15px\], .text-\[16px\], .text-\[17px\], .text-md, .text-base) {
+      font-size: var(--t-base);
+      line-height: 1.6;
+      letter-spacing: normal;
+    }
+    & :is(.text-\[18px\], .text-\[19px\], .text-\[20px\]) {
+      font-size: var(--t-h6);
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+    }
+    & :is(.text-\[22px\], .text-\[24px\], .text-\[26px\]) {
+      font-size: var(--t-h5);
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+    }
+    & .font-medium {
+      font-weight: 400;
+    }
+    & :is(.font-semibold, .font-extrabold) {
+      font-weight: 700;
+    }
+    /* The currency stands in the price's own size. */
+    & .text-\[0\.78em\] {
+      font-size: 1em;
+      font-weight: inherit;
+    }
+  }
+
+  /* Titles. */
+  & .sado-cat p {
+    font-size: var(--t-h0);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  & .sado-h1 {
+    font-size: var(--t-h1);
+    line-height: 1.1;
+  }
+  & .sado-h2,
+  & .sado-tabs button,
+  & #related-title,
+  & .sado-more-words,
+  & main > .grid:has(h1) h1,
+  & .sado-cart-top > h1,
+  & [data-part="cart-top"] > h1,
+  & main section p.mt-4.text-\[17px\] {
+    font-size: var(--t-h2);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  & .sado-h3,
+  & .sado-foot-brand > p {
+    font-size: var(--t-h3);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  & .sado-feature > .sado-h3,
+  & .sado-figures .sado-h4,
+  & .sado-sheet-empty {
+    font-size: var(--t-h4);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+  & .sado-h4,
+  & .sado-search-sections,
+  & .sado-sheet-title,
+  & .sado-sheet-foot > p,
+  & [data-part="summary"] .text-\[16px\],
+  & [data-part="summary"] .text-\[22px\] {
+    font-size: var(--t-h5);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+  & .sado-icons strong,
+  & [data-part="cart"] section > h2 {
+    font-size: var(--t-h6);
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+  & .sado-menu {
+    font-size: var(--t-menu);
+    font-weight: 700;
+    line-height: var(--t-menu-line);
+    letter-spacing: -0.025em;
+  }
+  & .sado-slide-words > .sado-h1[data-size="m"] {
+    font-size: var(--t-h2);
+  }
+  & .sado-slide-words > .sado-h1[data-size="s"] {
+    font-size: var(--t-h3);
+    line-height: 1.2;
+  }
+  & .sado-words-text {
+    font-size: var(--t-run);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  & .sado-giant {
+    font-size: min(var(--t-giant), calc(100cqw / var(--ems)));
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  & .sado-figure {
+    font-size: var(--t-figure);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  /* Text, bold and plain. */
+  & .sado-sub,
+  & .sado-btn,
+  & .sado-nav,
+  & .sado-tile-name,
+  & .sado-wide-go,
+  & .sado-nums button,
+  & .sado-buy-row :is(.add-pill, .add-stepper),
+  & [data-part="buy"] :is(.add-pill, .sado-now),
+  & main [data-part="ask"],
+  & main [role="radiogroup"] span.truncate,
+  & .sado-answers :is(summary, .sado-answer-plain),
+  & .sado-sub-tile > span:last-child,
+  & .sado-line-name,
+  & [data-part="line"] h3,
+  & [data-part="cart"] button.h-\[52px\] > .font-bold,
+  & [data-part="summary"] button.inline-flex {
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  & .sado-drop-list,
+  & .sado-all,
+  & .sado-price,
+  & .sado-feature-price,
+  & .sado-about-text,
+  & .sado-quiet,
+  & .sado-values > li,
+  & .sado-answers details > p,
+  & .sado-cat-words > span,
+  & .sado-foot-col,
+  & .sado-qty-name,
+  & .sado-instock,
+  & .sado-more-words[data-long],
+  & .sado-more dl,
+  & .sado-follow,
+  & .sado-free,
+  & .sado-sheet-lines > li,
+  & main > .grid:has(h1) a.group > span,
+  & [data-part="quantity"] > input,
+  & [data-part="tools"] p,
+  & [data-part="related"] h2 + a,
+  & [data-part="line"] .text-\[17px\],
+  & [data-part="line"] .text-\[17px\] > span,
+  & [data-part="cart"] :is(input:not([type="checkbox"], [type="radio"]), textarea),
+  & [data-part="cart"] label.text-\[13px\],
+  & [data-part="summary"] .text-\[15px\] {
+    font-size: var(--t-base);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  & .sado-foot-col > strong,
+  & .sado-follow-words > strong,
+  & .sado-more dt {
+    font-weight: 700;
+  }
+  & .sado-buy-price,
+  & main > .grid:has(h1) h1 + p > span:not(.bg-error-600) {
+    font-size: var(--t-lg);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  & .sado-card h3 {
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  & .sado-ship,
+  & .sado-card-values,
+  & .sado-foot-legal,
+  & .sado-foot-legal small,
+  & .sado-line-photo + div > .sado-line-choice,
+  & .sado-featured {
+    font-size: var(--t-sm);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  & .sado-menu-languages button,
+  & .sado-tools .sado-drop > button,
+  & .sado-quick-see {
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  & .sado-line-count > button {
+    font-size: var(--t-xs);
+    line-height: 1.7;
+  }
+  & .sado-line-count > input {
+    font-size: var(--t-xs);
+    line-height: 1.6;
+  }
+  & [data-part="line"] input.h-10 {
+    font-size: var(--t-xs);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  & .sado-featured > small {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1.7;
+  }
+  & .sado-news {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1.7;
+    padding-block: calc((39px - 1.7em) / 2);
+  }
+  & .sado-tag,
+  & main > .grid:has(h1) > :last-child > div:first-child > span {
+    font-size: var(--t-tag);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  & .sado-tag {
+    padding-block: 3px;
+  }
+  & .sado-sheet-title b {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    min-width: 24px;
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: normal;
+  }
+  & .sado-icon b {
+    display: grid;
+    place-items: center;
+    height: 16px;
+    min-width: 16px;
+    padding-inline: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  /* One line of large type; a field, so its size keeps to the sample's own steps. */
+  & .sado-drawer[data-side="top"] input {
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+  & .sado-search-sections p {
+    font-size: var(--t-base);
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+}
+@media (min-width: 700px) {
+  :root[data-theme="sado"] {
+    & .sado-tag {
+      padding-block: 2px;
+    }
+    & .sado-drawer[data-side="top"] input {
+      font-size: 26px;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="sado"] {
+    & .sado-news {
+      padding-block: calc((48px - 1.7em) / 2);
+    }
+    /* "Umumiy narx" and a price in millions on one line at the total's size. */
+    & [data-part="summary"] {
+      padding-inline: 34px;
+    }
+    & [data-part="summary"] .whitespace-nowrap > span {
+      color: inherit;
+    }
+    /* The sort's value is plain where the sample has room for its name. */
+    & main button[aria-haspopup="menu"] {
+      font-size: var(--t-base);
+      font-weight: 400;
+    }
+  }
+}
+@media (min-width: 1400px) {
+  :root[data-theme="sado"] .sado-drawer[data-side="top"] input {
+    font-size: 32px;
+  }
+}
+@media (max-width: 1023.98px) {
+  :root[data-theme="sado"] main button[aria-haspopup="menu"] {
+    font-size: var(--t-base);
+    font-weight: 700;
+  }
+}
+/* An iPhone zooms the page into a field under 16px and stays there. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 699.98px) {
+    :root[data-theme="sado"] :is(main, dialog) :is(input, textarea, select) {
+      font-size: 16px;
+    }
+  }
+}
+@media (min-width: 700px) and (max-width: 999.98px) {
+  :root[data-theme="sado"] {
+    /* As the demo here: the photo over the whole card, its words under it; two goods in a row. */
+    & main > .grid:has(h1) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 8px;
+    }
+    & main > .grid:has(h1) [data-part="photo"] {
+      aspect-ratio: 1 !important;
+    }
+    & [data-part="grid"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

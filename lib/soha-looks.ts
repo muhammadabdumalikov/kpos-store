@@ -35,13 +35,17 @@ export const SOHA_KEYS = [
   "usta",
   "guldasta",
   "mayin",
+  "shabnam",
   "oynoqi",
   "texno",
+  "sado",
   "rozgor",
   "kitob",
   "marafon",
+  "dovon",
   "tuhfa",
   "uy",
+  "chinni",
   "garaj",
   "daftar",
   "butik",
@@ -53,6 +57,8 @@ export const SOHA_KEYS = [
   "rasta",
   "qator",
   "juft",
+  "lavha",
+  "libos",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -110,6 +116,8 @@ export type SohaLook = {
   /** Cards in one row of a product grid on a phone and on a wide screen. */
   phoneCols: 1 | 2 | 3;
   cols: 3 | 4 | 5 | 6;
+  /** The catalogue comes this many at a time, on numbered pages (?page=2), not by scrolling. */
+  pageSize?: number;
   /** The home page lists each category's size (Garaj's catalogue). */
   counts?: boolean;
   /** The search field's own prompt (a message key); the plain "Qidirish..." otherwise. */
@@ -143,20 +151,31 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   guldasta: { scheme: "light", page: "#fbf7f1", accent: "rose", corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
   // Kosmetika: white and nude, a flared sans, small shelves with an outlined button.
   mayin: { scheme: "light", page: "#ffffff", accent: "rose", corner: "round", bar: "field", phoneCols: 2, cols: 5 },
+  // Parvarish, atir, salomatlik: white, pale sage and one olive. A full photo under a see-through bar, the categories as one large sentence
+  // with pictures between the names, a big picture beside tall tiles, a running band of words.
+  shabnam: { scheme: "light", page: "#ffffff", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, coverAfterBar: true },
   // Bolalar mahsulotlari: a violet band, pastel category squares, white cards in grey panels.
   oynoqi: { scheme: "light", page: "#ffffff", accent: "violet", corner: "round", bar: "field", phoneCols: 2, cols: 5, coverAfterBar: true },
   // Telefon va elektronika: a local electronics shop. Banner, framed deals, dense bordered cards.
   texno: { scheme: "light", page: "#ffffff", accent: "blue", corner: "soft", bar: "field", phoneCols: 2, cols: 5 },
+  // Audio va gadjetlar: one thing at a time. A cool grey page, sections on petrol and aqua, capsule photos, wide letters, each department's size as a large figure.
+  sado: { scheme: "light", page: "#f0f0f0", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, counts: true, gallery: "side", coverAfterBar: true },
   // Xo'jalik mollari: a price-led household shop. Quick links, a deals panel, price tags.
   rozgor: { scheme: "light", page: "#fffaf3", accent: "orange", corner: "soft", bar: "field", phoneCols: 2, cols: 5 },
   // Kitob do'koni: a book page. The tagline as an epigraph, covers on shelf lines, a serif throughout.
   kitob: { scheme: "light", page: "#f7f1e5", accent: "red", corner: "soft", bar: "field", phoneCols: 3, cols: 6, searchHint: "home.bookSearch", coverAfterBar: true },
   // Sport: a full photo with slanted condensed caps, edge-to-edge tiles.
   marafon: { scheme: "light", page: "#ffffff", accent: "graphite", corner: "square", bar: "wordmark", phoneCols: 2, cols: 4 },
+  // Sayohat va lager buyumlari, after Shopify's Taiga: charcoal and amber, condensed capitals, a wave under the photo,
+  // the markdowns between slanted edges. A bar and a footer of its own (dovon-chrome.tsx).
+  dovon: { scheme: "dark", page: "#2b2b2b", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4 },
   // Sovg'alar: a ribbon-red lid, tall occasion cards hanging over its edge.
   tuhfa: { scheme: "light", page: "#fbf4ea", accent: "red", corner: "round", bar: "field", phoneCols: 2, cols: 4, coverAfterBar: true },
   // Mebel: a quiet showroom. A room photo with light caps, photo tiles under label bars.
   uy: { scheme: "light", page: "#f6f3ee", accent: "graphite", corner: "square", bar: "field", phoneCols: 2, cols: 4 },
+  // Idish-tovoq va uy buyumlari: a cookware shop, after the owner's sample (Gathergoods). Warm paper, black pills, a green strip and a brown
+  // footer; a slideshow with a product in its corner, categories on a turning wheel, shelves behind tabs, a tall picture beside two rows.
+  chinni: { scheme: "light", page: "#f7f3eb", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, coverAfterBar: true },
   // Avto ehtiyot qismlar: a parts counter. The search as the tool, a grouped catalogue, list rows.
   garaj: { scheme: "light", page: "#ffffff", accent: "orange", corner: "soft", bar: "field", phoneCols: 1, cols: 3, counts: true, searchHint: "home.partSearchHint", coverAfterBar: true },
   // Kanselyariya: bright category tiles first, marker titles, ink-outlined cards.
@@ -185,4 +204,9 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   // Kiyim, premium: pictures in pairs. White, one thin sans in small sizes; two half-screen photos side by side with a word on each,
   // the cover framed by white, products in rows of four with no gaps between the photos.
   juft: { scheme: "light", page: "#ffffff", accent: null, corner: "square", bar: "over", drop: true, deals: true, wall: true, phoneCols: 2, cols: 4, coverAfterBar: true },
+  // Kiyim: a shop that sells by collection. Cool white paper and spruce, one rounded corner to every picture, words on plaques let into the photos.
+  lavha: { scheme: "light", page: "#ffffff", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, coverAfterBar: true },
+  // Kiyim: a fashion house on white and black in one tall serif, matched to the Shopify theme Blum (2026-12-29): a full-screen
+  // cover with its own frame, category pictures from edge to edge, and a fitting room that pairs the shop's garments (lib/outfit).
+  libos: { scheme: "light", page: "#ffffff", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 3, pageSize: 12, coverAfterBar: true },
 };

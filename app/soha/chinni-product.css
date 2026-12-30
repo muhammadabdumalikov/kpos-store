@@ -1,0 +1,262 @@
+/* Chinni's product page beyond the panel's own parts (looks/chinni-product.tsx), after Gathergoods'. */
+:root[data-theme="chinni"] {
+  & .chinni-demo { display: block; margin-top: 12px; font-size: 14px; line-height: 21px; color: var(--color-muted); }
+
+  /* ── Beside the photos ─────────────────────────────────────────────────── */
+  /* The details stand in the panel's own column, so that "ask" can sit between "share" and the goods below. */
+  & [data-part="details"] { display: contents; & > * { order: 4; } & > .chinni-pair { order: 9; } }
+  & [data-part="price"], & .chinni-lead { order: -1; }
+  & .chinni-lead {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    & .chinni-demo { margin-top: 0; }
+  }
+  & .chinni-perks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    & li { display: flex; gap: 8px; min-width: 0; }
+    & svg { flex: none; width: 24px; height: 24px; }
+    & span { min-width: 0; overflow-wrap: anywhere; }
+  }
+  & .chinni-about-goods {
+    & p { overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; &:not([data-open]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; } }
+    & button { min-height: 44px; border-radius: 4px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  }
+  & .chinni-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    color: #06801f;
+    & > span { flex: none; width: 12px; height: 12px; margin-left: 6px; border-radius: 50%; background: #069c24; outline: 4px solid rgb(6 156 36 / .25); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-left > span { animation: chinni-pulse 2s linear infinite; }
+  }
+  & [data-part="options"] button[data-dye] { margin-right: 4px; }
+
+  & .chinni-videos {
+    min-width: 0;
+    margin-top: 32px;
+    & > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+    & > ul { display: grid; grid-auto-flow: column; grid-auto-columns: 140px; justify-content: start; gap: 8px; margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+    & li { position: relative; overflow: hidden; aspect-ratio: 2 / 3; border-radius: 12px; background: #d9d4ca; scroll-snap-align: start; }
+    & :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+    & li > button { position: absolute; inset: 0; border-radius: 12px; cursor: pointer; &:focus-visible { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #000; } &:hover .chinni-play { background: #000; } }
+  }
+  & .chinni-play {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / .5);
+    color: #fff;
+    transition: background-color .3s;
+    & svg { width: 16px; height: 16px; }
+  }
+
+  & .chinni-terms { margin-top: 24px; & svg { width: 32px; height: 32px; } }
+  & .chinni-pickup {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    & svg { flex: none; width: 32px; height: 32px; }
+    & p { min-width: 0; overflow-wrap: anywhere; }
+    & b { display: block; font-weight: 700; letter-spacing: -.02em; }
+    & span { color: var(--color-muted); }
+  }
+
+  & .chinni-goods-folds { margin-top: 8px; }
+  & .chinni-goods-fold {
+    & summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; &::-webkit-details-marker { display: none; } & > span { min-width: 0; overflow-wrap: anywhere; } & svg { flex: none; width: 24px; height: 24px; } & path:last-child { transform-origin: 12px 12px; transition: scale .3s; } }
+    &[open] > summary path:last-child { scale: 1 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      interpolate-size: allow-keywords;
+      &::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+      &[open]::details-content { height: auto; }
+    }
+  }
+  & .chinni-goods-folds .chinni-goods-fold {
+    border-bottom: 1px solid var(--color-line);
+    & summary { min-height: 66px; border-radius: 4px; font-family: var(--font-head); font-size: var(--t28); line-height: 1.2; letter-spacing: -.02em; color: #000; }
+    & > div { padding-bottom: 24px; font-size: 16px; line-height: 24px; color: var(--color-muted); }
+    & p { white-space: pre-line; overflow-wrap: anywhere; }
+  }
+
+  /* ── Under the product ─────────────────────────────────────────────────── */
+  & :is(.chinni-ways, .chinni-stories, .chinni-parts) { & .chinni-h2 { max-width: 700px; margin-inline: auto; text-align: center; } & .chinni-demo { text-align: center; } }
+  & .chinni-ways {
+    margin: var(--chinni-gap) calc(50% - 50vw) 0;
+    & > .chinni-h2 { max-width: min(480px, 100vw - 2 * var(--chinni-edge)); }
+    & > div { display: flex; margin-top: 32px; overflow-x: auto; scrollbar-width: none; }
+    & > div:not([data-moves]) > ul { margin-inline: auto; padding-left: 24px; }
+    & ul { display: flex; flex: none; }
+    & li { flex: none; width: 128px; margin-right: 24px; text-align: center; }
+    & li > * { display: block; border-radius: 12px; }
+    & .chinni-zoom { display: block; overflow: hidden; border-radius: 50%; aspect-ratio: 1; background: #fff; }
+    & img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
+    & a:hover img { scale: 1.05; }
+    & .chinni-way-name { display: block; margin-top: 12px; font-family: var(--font-head); font-size: var(--t28); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; color: #000; }
+    @media (prefers-reduced-motion: no-preference) {
+      & [data-moves] { overflow: hidden; }
+      & [data-moves] ul { animation: chinni-run var(--run) linear infinite; }
+      & [data-moves]:is(:hover, :focus-within, :active) ul { animation-play-state: paused; }
+    }
+    @media (prefers-reduced-motion: reduce) { & :is([data-copy], [aria-hidden]) { display: none; } & [data-moves] > ul:first-child { padding-left: var(--chinni-edge); } }
+  }
+
+  & .chinni-stories {
+    margin-top: var(--chinni-gap);
+    padding-block: 48px;
+    background: #fff;
+    & .chinni-stories-text { max-width: 560px; margin: 12px auto 0; font-size: 16px; line-height: 24px; text-align: center; text-wrap: balance; color: var(--color-muted); }
+    & ul {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: min(285px, 82%);
+      gap: 16px;
+      margin: 32px calc(-1 * var(--chinni-edge)) 0;
+      padding-inline: var(--chinni-edge);
+      scroll-padding-inline: var(--chinni-edge);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      outline: none;
+      &:focus-visible img { box-shadow: 0 0 0 2px #000; }
+    }
+    & li { min-width: 0; scroll-snap-align: start; text-align: center; }
+    & img { width: 100%; aspect-ratio: 69 / 79; object-fit: cover; border-radius: 12px; }
+    & h3 { margin-top: 16px; font-family: var(--font-head); font-size: var(--t32); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; color: #000; }
+    & li p { padding-top: 8px; font-size: 16px; line-height: 24px; white-space: pre-line; overflow-wrap: anywhere; color: var(--color-muted); }
+    & + .chinni-parts { margin-top: var(--chinni-gap); }
+  }
+
+  & .chinni-parts {
+    margin-top: var(--chinni-gap);
+    & > div { display: grid; gap: 24px; margin-top: 24px; }
+    & .chinni-parts-picture { position: relative; height: fit-content; & > img { width: 100%; aspect-ratio: auto 1; border-radius: 12px; } }
+    & button {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      translate: -50% -50%;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgb(255 255 255 / .4);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      color: #000;
+      transition: scale .3s;
+      &::after { content: ""; position: absolute; inset: -6px; }
+      &[data-on] { scale: 1.2; }
+      &:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+    }
+    & ol { display: grid; gap: 8px; }
+    & li {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 16px;
+      line-height: 24px;
+      transition: translate .2s ease-in-out;
+      &[data-on] { translate: 0 -5px; }
+      & > i { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-spot); font-size: 14px; font-style: normal; font-weight: 700; color: #000; }
+      & > div { min-width: 0; overflow-wrap: anywhere; }
+      & h3 { font-size: 16px; font-weight: 700; line-height: 24px; text-transform: uppercase; color: #000; }
+      & p { margin-top: 4px; color: var(--color-muted); }
+    }
+  }
+
+  & .chinni-banner {
+    margin-top: var(--chinni-gap);
+    & > div {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-height: 679px;
+      padding: 16px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+      color: #fff;
+      &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / .5), rgb(0 0 0 / .12) 45% 65%, rgb(0 0 0 / .2)); }
+      & > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+      & > p { max-width: 300px; margin-top: 16px; font-size: 16px; font-weight: 500; line-height: 24px; overflow-wrap: anywhere; }
+    }
+    & .chinni-h1 { margin-top: 20px; color: #fff; font-family: var(--font-head); font-weight: 400; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    & .chinni-banner-items { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 32px; }
+    & .chinni-goods-fold {
+      padding: 0 16px;
+      border-radius: 12px;
+      background: #fff;
+      color: #000;
+      & summary { min-height: 52px; border-radius: 4px; font-size: 18px; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+      & ul { display: grid; gap: 8px; padding: 14px 0 24px; border-top: 1px solid #000; font-size: 16px; line-height: 24px; }
+      & li { position: relative; padding-left: 20px; overflow-wrap: anywhere; &::before { content: ""; position: absolute; top: 5px; left: 4px; width: 6px; height: 11px; border: solid #000; border-width: 0 2px 2px 0; rotate: 40deg; } }
+    }
+  }
+
+  @media (min-width: 750px) {
+    & .chinni-videos > ul { grid-auto-columns: 220px; }
+    & .chinni-ways {
+      & > div { margin-top: 60px; }
+      & li { width: 228px; margin-right: 50px; }
+      & > div:not([data-moves]) > ul { padding-left: 50px; }
+      & .chinni-way-name { margin-top: 16px; }
+    }
+    & .chinni-stories {
+      padding-block: 80px;
+      & ul { grid-auto-columns: calc((100% - 60px) / 3); gap: 30px; margin-top: 60px; &[data-few] { justify-content: center; } }
+      & li { container-type: inline-size; }
+    }
+    /* A card keeps its height: the picture gives the words their room under the pointer. */
+    @media (hover: hover) {
+      & .chinni-stories {
+        & li > div { display: flex; flex-direction: column; height: calc(133.3cqw + 24px + 1.2 * var(--t32)); }
+        & img { flex: 1; min-height: 0; aspect-ratio: auto; }
+        & h3 { margin-top: 24px; }
+        & h3 + div { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease-in-out, opacity .3s; & > p { min-height: 0; overflow: hidden; padding: 0; &::before { content: ""; display: block; height: 8px; } } }
+        & :is(li:hover, ul:focus-visible li) h3 + div { grid-template-rows: 1fr; opacity: 1; }
+      }
+    }
+  }
+  @media (min-width: 900px) {
+    & .chinni-banner {
+      & > div { min-height: 660px; padding: 30px; }
+      & .chinni-banner-items { flex-direction: row; align-items: flex-end; & > * { flex: 1 1 1px; min-width: 0; } }
+    }
+  }
+  @media (min-width: 768px) {
+    & .chinni-terms { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); & li { justify-content: flex-start; gap: 8px; padding: 16px 24px; } }
+  }
+  @media (min-width: 1024px) {
+    /* Cards on both sides of the picture, every second one set in. */
+    & .chinni-parts {
+      & > div { grid-template-columns: minmax(0, 1fr) minmax(0, 49.1%) minmax(0, 1fr); grid-template-rows: repeat(var(--rows), minmax(0, auto)); gap: 0; margin-top: 24px; }
+      & .chinni-parts-picture { grid-area: 1 / 2 / span var(--rows); align-self: center; }
+      & ol { display: contents; }
+      & li { grid-row: var(--row); align-self: center; width: calc(100% - 14px); max-width: 327px; margin-block: 8px; }
+      & li:nth-child(odd) { grid-column: 1; }
+      & li:nth-child(even) { grid-column: 3; justify-self: end; }
+      @media (min-width: 1280px) { & li:nth-child(4n + 3) { margin-left: 40px; width: calc(100% - 54px); } & li:nth-child(4n + 2) { margin-right: 40px; width: calc(100% - 54px); } }
+    }
+  }
+}

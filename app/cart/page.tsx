@@ -25,6 +25,7 @@ import { ClockIcon } from "../components/icons/DeliveryIcons";
 import { BagIcon, BoxIcon, CheckLineIcon, MinusIcon, PlusIcon, TrashIcon } from "../components/icons/ShopIcons";
 import { storeErrorMessage } from "../../lib/api-errors";
 import { useMenuRedirect } from "../../lib/use-menu-redirect";
+import { getCartNote, saveCartNote } from "../../lib/cart-note";
 import { cartLineKey, getCart, setCart, type CartLine } from "../../lib/cart-store";
 import { formatPrice, toAmount } from "../../lib/format";
 import { LEGACY_PICKUP_ONLY, normalizeFulfillment } from "../../lib/fulfillment";
@@ -62,9 +63,10 @@ import { getPayingOrderId, saveOrderId, setPayingOrderId } from "../../lib/order
 import { scrollPageTo } from "../../lib/page-scroll";
 import { getStoreSlugClient } from "../../lib/store-slug";
 import { canRequestContact, requestTelegramContact } from "../../lib/telegram";
-import { demoPicture, sampleProduct } from "../../lib/theme-preview";
+import { demoPicture } from "../../lib/theme-preview";
 import { trackBeginCheckout, trackPurchase } from "../../lib/tracking";
-import { usePreviewTheme } from "@/context/StoreThemeContext";
+import { pagesOf } from "../components/soha/looks/chrome";
+import { usePreviewTheme, useSohaLook } from "@/context/StoreThemeContext";
 import { useTelegram } from "@/context/TelegramContext";
 import { useTranslations } from "@/hooks/useTranslations";
 
@@ -199,10 +201,14 @@ export default function CartPage() {
   // The owner trying a theme on in the dashboard (lib/theme-preview): the
   // checkout is theirs to see and fill in, the order is not sent.
   const preview = usePreviewTheme();
+  const { CartTop, CartSummaryTop, CartAfter, CartEmpty, cartLive } = pagesOf(useSohaLook());
   const [previewStop, setPreviewStop] = useState(false);
   const [phone, setPhone] = useState("+998 ");
   const [customerName, setCustomerName] = useState("");
   const [note, setNote] = useState("");
+  useEffect(() => {
+    if (cartLive) setNote(getCartNote());
+  }, [cartLive]);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [contactPending, setContactPending] = useState(false);
   const [contactFailed, setContactFailed] = useState(false);
@@ -388,6 +394,7 @@ export default function CartPage() {
     if (name) setCustomerName((prev) => prev || name);
   }, [telegramUser]);
 
+  const [reread, setReread] = useState(0);
   useEffect(() => {
     const lines = getCart();
     if (lines.length === 0) {
@@ -404,7 +411,7 @@ export default function CartPage() {
     // (size 40, size 41) share it.
     const ids = [...new Set(lines.map((l) => l.id))];
     Promise.all(
-      ids.map(async (id) => [id, (preview ? sampleProduct(preview, id) : null) ?? (await fetchStoreProduct(id, slug))] as const)
+      ids.map(async (id) => [id, (preview ? (await import("../../lib/theme-samples")).goodOf(preview, id) : null) ?? (await fetchStoreProduct(id, slug))] as const)
     ).then((pairs) => {
       const byId = new Map<string, StoreProduct | null>(pairs);
       const valid = lines.flatMap((line: CartLine): CartItem[] => {
@@ -457,7 +464,19 @@ export default function CartPage() {
       setLoading(false);
       setTopLoading(false);
     });
-  }, [setTopLoading, preview]);
+  }, [setTopLoading, preview, reread]);
+
+  // A product added while this page is open (cartLive): read the cart again, or the next change here would drop it.
+  useEffect(() => {
+    if (!cartLive || loading) return;
+    const known = new Set(items.map((i) => i.key));
+    const check = () => {
+      if (getCart().some((l) => !known.has(cartLineKey(l)))) setReread((n) => n + 1);
+    };
+    check();
+    window.addEventListener("kpos:cart", check);
+    return () => window.removeEventListener("kpos:cart", check);
+  }, [cartLive, loading, items]);
 
   const allSelected = items.length > 0 && items.every((i) => i.selected);
   const selectedCount = items.reduce((acc, i) => acc + (i.selected ? 1 : 0), 0);
@@ -653,6 +672,7 @@ export default function CartPage() {
       );
       forgetOrderKey();
       if (points.asked) points.refresh();
+      if (cartLive) saveCartNote("");
       checkout.remember();
       // Remember the order id so the customer can track its status later.
       saveOrderId(result.id);
@@ -717,6 +737,7 @@ export default function CartPage() {
     setTopLoading,
     t,
     preview,
+    cartLive,
   ]);
 
   const currency = t("common.currency");
@@ -763,7 +784,10 @@ export default function CartPage() {
       <MobileHeader />
 
       <main className="mx-auto w-full max-w-5xl px-4 pt-4 lg:px-6 lg:pb-16 lg:pt-8">
-        <div className="flex items-baseline justify-between gap-3">
+        {CartTop && hasItems ? (
+          <CartTop subtotal={selectedTotals.total} count={selectedTotals.qty} freeFrom={fulfillment?.freeDeliveryFrom ?? null} />
+        ) : (
+        <div data-part="cart-top" className="flex items-baseline justify-between gap-3">
           <h1
             className={`text-[26px] font-extrabold leading-8 tracking-[-0.02em] text-gray-900 dark:text-white lg:text-[32px] lg:leading-10 ${themedTitle} jurnal:text-[34px] jurnal:lg:text-[44px] jurnal:lg:leading-[48px]`}
           >
@@ -777,6 +801,7 @@ export default function CartPage() {
             </p>
           )}
         </div>
+        )}
 
         {payOrderId ? (
           payOrder?.payment && paymentDue(payStage) ? (
@@ -939,7 +964,7 @@ export default function CartPage() {
           </ul>
         ) : items.length === 0 ? (
           // Right after an order the confirmation above is the whole page.
-          !placedOrder && !payOrderId && (
+          !placedOrder && !payOrderId && (CartEmpty ? <CartEmpty /> : (
             <StatePanel
               className="mt-5"
               icon={<BagIcon className="h-7 w-7" />}
@@ -951,12 +976,12 @@ export default function CartPage() {
                 </Link>
               }
             />
-          )
+          ))
         ) : (
-          <div className="mt-4 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-12">
+          <div data-part="cart" className="mt-4 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-12">
             <div className="flex min-w-0 flex-col gap-8">
               {/* Lines */}
-              <section aria-label={t("cart.title")}>
+              <section data-part="lines" aria-label={t("cart.title")}>
                 {items.length > 1 && (
                   <div className="mb-1 flex min-h-11 items-center justify-between gap-3">
                     <label className="flex cursor-pointer items-center gap-3 text-[14px] font-semibold text-gray-700 dark:text-gray-300">
@@ -978,6 +1003,9 @@ export default function CartPage() {
                   {items.map((item) => (
                     <li
                       key={item.key}
+                      data-part="line"
+                      // The price of one, for a theme that writes it in a column of its own (Shabnam).
+                      data-price={formatPrice(item.price, currency)}
                       className="flex items-start gap-3 border-b border-gray-900/[0.06] py-4 last:border-b-0 dark:border-white/[0.07]"
                     >
                       <div className="flex h-[84px] items-center">
@@ -1089,7 +1117,7 @@ export default function CartPage() {
               )}
 
               {/* Customer info (required for the store to call back) */}
-              <section className="flex flex-col gap-3">
+              <section data-part="customer" className="flex flex-col gap-3">
                 <h2 className={checkoutTitle}>{t("cart.customerInfo")}</h2>
                 <div className="flex flex-col gap-2.5">
                   <div className="flex flex-col gap-1.5">
@@ -1146,7 +1174,10 @@ export default function CartPage() {
                   />
                   <textarea
                     value={note}
-                    onChange={(e) => setNote(e.target.value)}
+                    onChange={(e) => {
+                      setNote(e.target.value);
+                      if (cartLive) saveCartNote(e.target.value);
+                    }}
                     maxLength={500}
                     rows={2}
                     className={`${field()} resize-none py-3`}
@@ -1158,7 +1189,8 @@ export default function CartPage() {
             </div>
 
             {/* What it comes to; on a wide screen it stays in view. */}
-            <aside className="mt-8 flex flex-col gap-4 lg:sticky lg:top-24 lg:mt-0">
+            <aside data-part="summary" className="mt-8 flex flex-col gap-4 lg:sticky lg:top-24 lg:mt-0">
+              {CartSummaryTop && <CartSummaryTop subtotal={selectedTotals.total} model={checkout} />}
               <OrderSummary
                 subtotal={selectedTotals.total}
                 count={selectedTotals.qty}
@@ -1188,6 +1220,8 @@ export default function CartPage() {
             </aside>
           </div>
         )}
+
+        {hasItems && CartAfter && <CartAfter ids={items.map((i) => i.id)} />}
 
         {/* Phone: the order button rides above the tab bar, like the cart bar
             does on the other pages. */}

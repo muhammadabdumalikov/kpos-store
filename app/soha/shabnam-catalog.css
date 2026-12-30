@@ -1,0 +1,644 @@
+/* Shabnam's catalogue after the Eurus demo's collection page: the category's
+   picture, the filters, the blocks under the list. Comes after shabnam.css.
+   Parts: app/components/soha/looks/shabnam-catalog.tsx, shabnam-filters.tsx. */
+
+/* The category's own picture with its name low on it. */
+:root[data-theme="shabnam"] .shabnam-cat-banner {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: 250px;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--color-panel);
+}
+:root[data-theme="shabnam"] .shabnam-cat-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-cat-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(40 41 40 / 0.6), rgb(40 41 40 / 0.08) 72%);
+}
+:root[data-theme="shabnam"] .shabnam-cat-top .shabnam-cat-banner h1 {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--shabnam-edge) 6px;
+  margin-bottom: 22px;
+  color: #fff;
+}
+:root[data-theme="shabnam"] .shabnam-cat-about {
+  max-width: 840px;
+  margin: 24px auto 0;
+  color: var(--color-gray-600);
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-cat-about::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 24px;
+  background: var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-cats[data-row] .shabnam-cat {
+  height: 180px;
+  padding-bottom: 14px;
+}
+:root[data-theme="shabnam"] .shabnam-cats[data-row] .shabnam-pill {
+  height: auto;
+  padding: 0;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Round pictures over the list. */
+:root[data-theme="shabnam"] .shabnam-looks {
+  display: flex;
+  gap: 16px;
+  margin: 20px calc(-1 * var(--shabnam-edge)) 0;
+  padding: 6px var(--shabnam-edge);
+  overflow-x: auto;
+}
+:root[data-theme="shabnam"] .shabnam-looks li {
+  flex: 0 0 96px;
+}
+:root[data-theme="shabnam"] .shabnam-looks li:first-child {
+  margin-left: auto;
+}
+:root[data-theme="shabnam"] .shabnam-looks li:last-child {
+  margin-right: auto;
+}
+:root[data-theme="shabnam"] .shabnam-looks button {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  color: var(--color-ink);
+  font: 400 14px/1.4 var(--font-head);
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-looks-photo {
+  display: block;
+  overflow: hidden;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+  background: var(--color-panel);
+  transition: outline-color 0.3s;
+}
+:root[data-theme="shabnam"] .shabnam-looks-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-looks button[aria-pressed="true"] .shabnam-looks-photo {
+  outline: 2px solid var(--color-ink);
+}
+
+/* The panel, in a column or on a phone's sheet. */
+:root[data-theme="shabnam"] .shabnam-cols > aside {
+  display: none;
+}
+:root[data-theme="shabnam"] .shabnam-sift-group {
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-sift-group > summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 6px;
+  color: var(--color-ink);
+  cursor: pointer;
+  font: 500 16px/1.4 var(--font-head);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-sift-group > summary::-webkit-details-marker {
+  display: none;
+}
+:root[data-theme="shabnam"] .shabnam-sift-group > summary svg {
+  flex: none;
+  transition: transform 0.3s var(--shabnam-ease);
+}
+:root[data-theme="shabnam"] .shabnam-sift-group[open] > summary svg {
+  transform: rotate(180deg);
+}
+:root[data-theme="shabnam"] .shabnam-sift-group[open] {
+  padding-bottom: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-sift-head {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-gray-600);
+  font: 300 14px/1.4 var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-sift-head button {
+  margin-left: auto;
+  padding-block: 8px;
+  border-radius: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root[data-theme="shabnam"] .shabnam-tick {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-gray-600);
+  cursor: pointer;
+  font: 300 15px/1.4 var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-tick[data-none] {
+  cursor: default;
+  opacity: 0.5;
+}
+:root[data-theme="shabnam"] .shabnam-tick input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--color-primary);
+}
+:root[data-theme="shabnam"] .shabnam-tick input:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+:root[data-theme="shabnam"] .shabnam-sift-links a {
+  display: block;
+  padding-block: 9px;
+  border-radius: 4px;
+  color: var(--color-gray-600);
+  font: 300 15px/1.4 var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-sift-links a[aria-current] {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+:root[data-theme="shabnam"] .shabnam-sift-failed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  font-size: 14px;
+}
+:root[data-theme="shabnam"] .shabnam-sift-failed button {
+  min-height: 40px;
+  text-decoration: underline;
+}
+
+/* The price: two handles on one line. */
+:root[data-theme="shabnam"] .shabnam-range-line {
+  position: relative;
+  height: 32px;
+}
+:root[data-theme="shabnam"] .shabnam-range-line::before {
+  content: "";
+  position: absolute;
+  inset: 15px 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-line) calc(var(--from) * 100%),
+    var(--color-primary) calc(var(--from) * 100%) calc(var(--to) * 100%),
+    var(--color-line) calc(var(--to) * 100%)
+  );
+}
+:root[data-theme="shabnam"] .shabnam-range-line input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+:root[data-theme="shabnam"] .shabnam-range-line input:focus {
+  outline: none;
+}
+/* Both handles at the right end: the lower one must stay the one on top. */
+:root[data-theme="shabnam"] .shabnam-range-line input:first-child {
+  z-index: calc(var(--from) * 2 - 0.5);
+}
+:root[data-theme="shabnam"] .shabnam-range-line input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+  cursor: grab;
+  pointer-events: auto;
+}
+:root[data-theme="shabnam"] .shabnam-range-line input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+  cursor: grab;
+  pointer-events: auto;
+}
+:root[data-theme="shabnam"] .shabnam-range-line input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--color-brand-300);
+}
+:root[data-theme="shabnam"] .shabnam-range-line input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--color-brand-300);
+}
+:root[data-theme="shabnam"] .shabnam-range > p {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-gray-600);
+  font: 300 13px/1.4 var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-range-sums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+:root[data-theme="shabnam"] .shabnam-range-sums label {
+  min-width: 0;
+  color: var(--color-gray-600);
+  font: 300 13px/1.4 var(--font-outfit);
+}
+:root[data-theme="shabnam"] .shabnam-range-sums input {
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  padding-inline: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: 16px;
+}
+:root[data-theme="shabnam"] .shabnam-range-sums input:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+}
+
+/* What is picked. */
+:root[data-theme="shabnam"] .shabnam-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+:root[data-theme="shabnam"] .shabnam-picks li {
+  max-width: 100%;
+}
+:root[data-theme="shabnam"] .shabnam-picks button {
+  display: flex;
+  max-width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 16px 12px;
+  border-radius: 40px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font: 400 14px/1.3 var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-picks button svg {
+  flex: none;
+}
+:root[data-theme="shabnam"] .shabnam-picks .shabnam-picks-clear {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A phone's sheet. */
+html:has(.shabnam-sheet[open]) {
+  overflow: hidden;
+}
+:root[data-theme="shabnam"] .shabnam-sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-card);
+  color: var(--color-gray-600);
+  animation: shabnam-sheet 0.3s var(--shabnam-ease);
+}
+:root[data-theme="shabnam"] .shabnam-sheet > div {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+:root[data-theme="shabnam"] .shabnam-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 20px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font: 500 18px/1.4 var(--font-head);
+}
+:root[data-theme="shabnam"] .shabnam-sheet-head button {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44px;
+}
+:root[data-theme="shabnam"] .shabnam-sheet-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-theme="shabnam"] .shabnam-sheet-foot {
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="shabnam"] .shabnam-sheet-foot .shabnam-btn {
+  width: 100%;
+  min-height: 48px;
+}
+
+/* A description among the list view's words. */
+:root[data-theme="shabnam"] .shabnam-below-text {
+  display: none;
+}
+
+/* The large picture with six products. */
+:root[data-theme="shabnam"] .shabnam-feature-text {
+  max-width: 640px;
+  margin: 10px auto 0;
+  color: var(--color-gray-600);
+  font: 300 var(--t-p);
+  letter-spacing: var(--t-tr);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-cat-demo {
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 4px 12px;
+  border: 1px dashed var(--color-gray-300);
+  border-radius: 20px;
+  color: var(--color-gray-500);
+  font: 400 12px/1.5 var(--font-outfit);
+  text-align: center;
+}
+:root[data-theme="shabnam"] .shabnam-feature > ul {
+  display: flex;
+  gap: 16px;
+  margin: 24px calc(-1 * var(--shabnam-edge)) 0;
+  padding-inline: var(--shabnam-edge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--shabnam-edge);
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="shabnam"] .shabnam-feature > ul > li {
+  min-width: 0;
+  flex: 0 0 62%;
+  scroll-snap-align: start;
+}
+:root[data-theme="shabnam"] .shabnam-feature > ul > .shabnam-feature-photo {
+  flex-basis: 82%;
+}
+:root[data-theme="shabnam"] .shabnam-feature-photo,
+:root[data-theme="shabnam"] .shabnam-feature-photo a {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+}
+:root[data-theme="shabnam"] .shabnam-feature-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+:root[data-theme="shabnam"] .shabnam-facts > .shabnam-h2 {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  :root[data-theme="shabnam"] .shabnam-below .shabnam-below-open {
+    max-width: 100%;
+    padding-inline: 14px;
+    line-height: 1.3;
+  }
+}
+
+/* The quick look: choices. */
+:root[data-theme="shabnam"] .shabnam-pick {
+  margin-top: 18px;
+}
+:root[data-theme="shabnam"] .shabnam-pick > p {
+  color: var(--color-gray-600);
+  font: 300 14px/1.5 var(--font-outfit);
+  overflow-wrap: anywhere;
+}
+:root[data-theme="shabnam"] .shabnam-pick > p b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+:root[data-theme="shabnam"] .shabnam-pick[data-asked] > p {
+  color: var(--color-error-600);
+}
+:root[data-theme="shabnam"] .shabnam-pick > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+:root[data-theme="shabnam"] .shabnam-pick button {
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 52px;
+  height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  color: var(--color-ink);
+  font: 400 14px/1 var(--font-head);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root[data-theme="shabnam"] .shabnam-pick button[aria-pressed="true"] {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+:root[data-theme="shabnam"] .shabnam-pick button:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+@media (min-width: 640px) {
+  :root[data-theme="shabnam"] .shabnam-cats[data-row] .shabnam-cat {
+    height: 132px;
+  }
+  :root[data-theme="shabnam"] .shabnam-feature > ul > li {
+    flex-basis: 36%;
+  }
+  :root[data-theme="shabnam"] .shabnam-feature > ul > .shabnam-feature-photo {
+    flex-basis: 60%;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="shabnam"] .shabnam-cat-banner {
+    height: 450px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cat-top .shabnam-cat-banner h1 {
+    margin-bottom: 38px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cat-about {
+    margin-top: 32px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cat-about::after {
+    margin-top: 32px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cats[data-row] {
+    margin-top: 32px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cats[data-row] li {
+    flex-basis: calc((100% - 120px) / 5);
+  }
+  :root[data-theme="shabnam"] .shabnam-looks {
+    gap: 40px;
+    margin-top: 32px;
+  }
+  :root[data-theme="shabnam"] .shabnam-looks li {
+    flex-basis: 140px;
+  }
+  :root[data-theme="shabnam"] .shabnam-looks-photo {
+    width: 130px;
+    height: 130px;
+  }
+
+  :root[data-theme="shabnam"] .shabnam-cols[data-open] {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cols > aside:not([hidden]) {
+    display: block;
+  }
+  :root[data-theme="shabnam"] .shabnam-cols-title {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font: 500 20px/1.4 var(--font-head);
+  }
+  :root[data-theme="shabnam"] .shabnam-cols[data-open] .shabnam-picks {
+    margin: 0 0 24px;
+  }
+  :root[data-theme="shabnam"] .shabnam-cols[data-open] :is(section, [data-part="grid"]) {
+    margin-top: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-cols[data-open] [data-part="grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* The list view: the words stand one under another, whatever each product has of them. */
+  :root[data-theme="shabnam"] main:has(.shabnam-ctl[data-view="list"]) [data-part="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-theme="shabnam"] main:has(.shabnam-ctl[data-view="list"]) [data-part="grid"] .shabnam-item {
+    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 40px;
+  }
+  :root[data-theme="shabnam"] main:has(.shabnam-ctl[data-view="list"]) [data-part="grid"] .shabnam-card {
+    min-height: 0;
+    grid-area: 1 / 1 / -1 / -1;
+    align-self: stretch;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+  :root[data-theme="shabnam"] main:has(.shabnam-ctl[data-view="list"]) [data-part="grid"] .shabnam-below {
+    z-index: 1;
+    flex-wrap: wrap;
+    grid-area: 6 / 2;
+    margin: 14px 0 0;
+  }
+  :root[data-theme="shabnam"] main:has(.shabnam-ctl[data-view="list"]) [data-part="grid"] .shabnam-below-text {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: 720px;
+    flex: 0 0 100%;
+    margin-bottom: 8px;
+    color: var(--color-gray-600);
+    font: 300 var(--t-p);
+    letter-spacing: var(--t-tr);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  :root[data-theme="shabnam"] .shabnam-feature > ul {
+    display: grid;
+    grid-template-columns: 3fr repeat(3, 1fr);
+    gap: 32px 28px;
+    margin: 36px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  :root[data-theme="shabnam"] .shabnam-feature-photo {
+    grid-row: span 2;
+  }
+  :root[data-theme="shabnam"] .shabnam-feature-photo a {
+    position: absolute;
+    inset: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-feature-photo img {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+  :root[data-theme="shabnam"] .shabnam-feature > ul[data-few] .shabnam-feature-photo {
+    min-height: 420px;
+    grid-row: auto;
+  }
+  :root[data-theme="shabnam"] .shabnam-facts li p {
+    max-width: 320px;
+  }
+}
+@media (hover: hover) {
+  :root[data-theme="shabnam"] .shabnam-looks button:hover .shabnam-looks-photo {
+    outline-color: var(--color-gray-400);
+  }
+  :root[data-theme="shabnam"] .shabnam-sift-links a:hover,
+  :root[data-theme="shabnam"] .shabnam-pick button:not(:disabled):hover {
+    color: var(--shabnam-sage);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="shabnam"] .shabnam-sheet {
+    animation: none;
+  }
+}

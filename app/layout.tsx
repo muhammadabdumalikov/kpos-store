@@ -9,7 +9,8 @@ import { BodyScrollMemory } from "./components/BodyScrollMemory";
 import { PreviewBeacon } from "./components/PreviewBeacon";
 import TopLoadingBar from "./components/TopLoadingBar";
 import { Tracking } from "./components/Tracking";
-import { getStoreInfo } from "../lib/store-api";
+import { getStoreInfo, getStoreSections } from "../lib/store-api";
+import { shabnamScheme } from "../lib/shabnam-scheme";
 import { storeAccentCss } from "../lib/store-accent";
 import { getStoreSlugServer } from "../lib/store-slug-server";
 import { FALLBACK_DESCRIPTION, FALLBACK_TITLE, shopWords } from "../lib/page-meta";
@@ -21,17 +22,25 @@ import { getThemePreview } from "../lib/theme-preview-server";
 import { cleanTrackingIds, NO_TRACKING, type TrackingIds } from "../lib/tracking";
 import {
   alegreyaSans,
+  almarai,
+  barlow,
+  barlowSemi,
   comfortaa,
   cormorant,
   didactGothic,
+  dmSans,
   ebGaramond,
   exo2,
+  fustat,
   geologica,
   gilroy,
   golos,
   interRoundCyrillic,
   interRoundLatin,
   interTight,
+  hostGrotesk,
+  instrumentSerif,
+  inter,
   jetbrainsMono,
   libreBodoni,
   literata,
@@ -41,8 +50,10 @@ import {
   nunito,
   nunitoSans,
   onest,
+  oranienbaum,
   oswald,
   playfair,
+  playfairDisplay,
   plexMono,
   plexSans,
   prata,
@@ -54,6 +65,7 @@ import {
   rubik,
   shantell,
   sofia,
+  sofiaSemi,
   sofiaXCondensed,
   unbounded,
   yeseva,
@@ -106,7 +118,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * `preview` (lib/theme-preview) stands in for the saved theme: the owner is
  * looking at their home page in a theme they have not chosen yet.
  */
-async function loadShopLook(preview: string | null): Promise<{ css: string | null; theme: StoreTheme; soha: SohaKey | null }> {
+async function loadShopLook(preview: string | null): Promise<{ css: string | null; theme: StoreTheme; soha: SohaKey | null; scheme: string | null }> {
   // Outside the try: reading the host is what makes the route per-request,
   // and Next signals that by throwing; it must not be swallowed.
   const slug = await getStoreSlugServer();
@@ -119,14 +131,19 @@ async function loadShopLook(preview: string | null): Promise<{ css: string | nul
     const soha = normalizeSohaKey(key);
     // A trade theme brings an accent of its own for a shop that chose none.
     const accent = info.accent ?? (soha ? SOHA_LOOKS[soha].accent : null);
+    // Shabnam's saved colour scheme. A preview asks for this minute's: the
+    // owner may have saved it for Shabnam while the shop is still on another theme.
+    const sections =
+      soha !== "shabnam" ? null : ((preview ? await getStoreSections(slug, preview) : null) ?? (normalizeSohaKey(info.theme) === soha ? info.sections : null));
     return {
       css: (storeAccentCss(accent) ?? "") + shape || null,
       theme: normalizeStoreTheme(key),
       soha,
+      scheme: shabnamScheme(sections),
     };
   } catch {
     // Colour, shape and theme are decoration: the shop opens in the defaults.
-    return { css: null, theme: normalizeStoreTheme(preview), soha: normalizeSohaKey(preview) };
+    return { css: null, theme: normalizeStoreTheme(preview), soha: normalizeSohaKey(preview), scheme: null };
   }
 }
 
@@ -157,13 +174,17 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   usta: `${oswald.variable} ${golos.variable}`,
   guldasta: `${prata.variable} ${mulish.variable}`,
   mayin: `${ysabeau.variable} ${ysabeauOffice.variable}`,
+  shabnam: `${dmSans.variable} ${playfairDisplay.variable} ${nunito.variable} ${onest.variable}`,
   oynoqi: `${comfortaa.variable} ${nunito.variable}`,
   texno: `${plexSans.variable} ${plexMono.variable}`,
+  sado: `${barlow.variable} ${sofia.variable}`,
   rozgor: rubik.variable,
   kitob: literata.variable,
   marafon: `${sofiaXCondensed.variable} ${sofia.variable}`,
+  dovon: `${barlowSemi.variable} ${sofiaSemi.variable} ${inter.variable}`,
   tuhfa: `${yeseva.variable} ${nunitoSans.variable}`,
   uy: raleway.variable,
+  chinni: `${fustat.variable} ${instrumentSerif.variable} ${oranienbaum.variable} ${golos.variable}`,
   garaj: exo2.variable,
   daftar: `${shantell.variable} ${golos.variable}`,
   butik: manrope.variable,
@@ -175,6 +196,8 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   rasta: interTight.variable,
   qator: `${interRoundLatin.variable} ${interRoundCyrillic.variable} ${alegreyaSans.variable}`,
   juft: `${readexPro.variable} ${didactGothic.variable}`,
+  lavha: `${hostGrotesk.variable} ${fustat.variable} ${onest.variable}`,
+  libos: `${instrumentSerif.variable} ${oranienbaum.variable} ${almarai.variable} ${golos.variable}`,
 };
 
 export default async function RootLayout({
@@ -183,7 +206,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const preview = await getThemePreview();
-  const [{ css: shopCss, theme, soha }, tracking] = await Promise.all([
+  const [{ css: shopCss, theme, soha, scheme: colours }, tracking] = await Promise.all([
     loadShopLook(preview),
     // The owner trying themes on is not a shopper: no ad tracker hears of it.
     preview ? NO_TRACKING : loadTracking(),
@@ -201,6 +224,8 @@ export default async function RootLayout({
       data-soha={soha ? "" : undefined}
       data-corner={look?.corner}
       data-bar={look?.bar}
+      // Shabnam's colour scheme (soha/shabnam-ranglar.css); none for its own olive.
+      data-scheme={colours ?? undefined}
       // A theme preview (lib/theme-preview): the key, for code with no
       // React context (the cart's storage, the back button).
       data-preview={preview ?? undefined}

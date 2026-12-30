@@ -1,0 +1,2986 @@
+/* Dovon: outdoor and travel goods. At the owner's request it follows the look
+   of Shopify's Taiga demo, measured on the live page (2026-12-29) and written
+   here from scratch: charcoal page, amber for what is pressed, condensed
+   capitals, a wave under the photo, slanted edges round the markdowns.
+   Barlow Semi Condensed has no Cyrillic; Sofia Sans Semi Condensed, close in
+   width and weight, sets Russian titles. Inter sets the rest. */
+:root[data-theme="dovon"] {
+  --font-head: 'kpos-apos', var(--font-barlow-semi), var(--font-sofia-semi), 'Arial Narrow', sans-serif;
+  --font-outfit: 'kpos-apos', var(--font-inter), 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --color-white: #ffffff;
+  --color-gray-25: #fcfcfc;
+  --color-gray-50: #f7f7f7;
+  --color-gray-100: #efefef;
+  --color-gray-200: #e2e2e2;
+  --color-gray-300: #d0d0d0;
+  --color-gray-400: #bdbdbd; /* 6.6:1 on gray-800 */
+  --color-gray-500: #a8a8a8; /* 5.2:1 on gray-800 */
+  --color-gray-600: #6e6e6e;
+  --color-gray-700: #555555;
+  --color-gray-800: #343434;
+  --color-gray-900: #2b2b2b;
+  --color-gray-950: #161616;
+  --color-gray-dark: #3a3a3a;
+  --color-page: #2b2b2b;
+  --color-card: #343434;
+  --color-panel: #3a3a3a;
+  --color-line: #555555;
+  --color-ink: #ffffff;
+  --color-muted: #bdbdbd;
+  --color-band: #000000;
+  --color-on-band: #f0f0f0;
+  --color-spot: #f7b829;
+  --color-on-spot: #2b2b2b;
+  --r-card: 12px;
+  --r-tile: 12px;
+  --r-ctl: 200px;
+  --color-primary: #f7b829; /* the dark letters on it: 7.9:1 */
+  --color-primary-hover: #f7b829;
+  --color-on-primary: #2b2b2b;
+  --nav-height: 0px;
+  --dovon-side: 20px;
+  --dovon-gap: 12px;
+  color-scheme: dark;
+}
+/* An amber scale for a shop that chose no accent of its own (SOHA_LOOKS
+   `accent: null`). :where() leaves it no weight, so a chosen accent wins. */
+:where(:root[data-theme="dovon"]) {
+  --color-brand-25: #fffbf0;
+  --color-brand-50: #fff5da;
+  --color-brand-100: #ffeab3;
+  --color-brand-200: #fedb83;
+  --color-brand-300: #fbc956;
+  --color-brand-400: #f7b829;
+  --color-brand-500: #8f6400;
+  --color-brand-600: #775300;
+  --color-brand-700: #5f4200;
+  --color-brand-800: #483200;
+  --color-brand-900: #352500;
+  --color-brand-950: #1f1600;
+}
+:root[data-theme="dovon"] body {
+  /* The full-width blocks must not push a sideways scroll where the scrollbar takes room. */
+  overflow-x: clip;
+  letter-spacing: var(--t-space);
+}
+:root[data-theme="dovon"] main {
+  padding-inline: var(--dovon-side);
+  padding-bottom: 0;
+}
+
+/* ── Type ────────────────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] h1 {
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:root[data-theme="dovon"] .dovon-title {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: var(--color-ink);
+}
+:root[data-theme="dovon"] .dovon-title--l {
+  font-size: 32.5px;
+}
+:root[data-theme="dovon"] .dovon-kicker {
+  font-size: var(--t-body);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+:root[data-theme="dovon"] .dovon-label {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  font-size: var(--t-small);
+  font-weight: 400;
+  line-height: 14px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+:root[data-theme="dovon"] .dovon-label-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  margin-block: -15px;
+}
+:root[data-theme="dovon"] .dovon-label-link svg {
+  transition: transform 0.2s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-label-link:hover svg {
+  transform: translateX(4px);
+}
+:root[data-theme="dovon"] .dovon-quiet {
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-link {
+  min-width: 44px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--t-body);
+  color: var(--color-spot);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: 1.6;
+}
+
+/* ── Buttons: a pill, and a double ring round it under the pointer ───────── */
+:root[data-theme="dovon"] .dovon-btn {
+  display: inline-flex;
+  min-width: 0;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 200px;
+  background: var(--color-primary);
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--color-on-primary);
+  transition: box-shadow 0.16s ease-in-out;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-btn--line {
+  border-color: var(--color-spot);
+  background: transparent;
+  color: var(--color-spot);
+}
+:root[data-theme="dovon"] :is(.add-pill, .add-stepper) {
+  border-radius: 200px;
+  font-family: var(--font-head);
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+@media (hover: hover) {
+  :root[data-theme="dovon"] :is(.dovon-btn:not(.dovon-btn--line), .add-pill:not([aria-disabled])):hover {
+    z-index: 1;
+    box-shadow: 0 0 0 3px var(--color-primary), 0 0 0 6px var(--color-on-primary), 0 2px 4px 6px rgb(0 0 0 / 0.25);
+  }
+  :root[data-theme="dovon"] .dovon-btn--line:hover {
+    box-shadow: 0 0 0 3px var(--color-spot);
+  }
+}
+
+/* ── The strip and the bar ───────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-note {
+  padding: 8px 16px;
+  background: var(--color-spot);
+  font-size: var(--t-small);
+  line-height: 1.6;
+  text-align: center;
+  color: #000;
+}
+:root[data-theme="dovon"] .dovon-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--color-page);
+  color: #fff;
+  transition: transform 0.2s linear, background-color 0.2s linear;
+}
+:root[data-theme="dovon"]:has(.dovon-hero, .dovon-head) .dovon-bar {
+  margin-bottom: -56px;
+}
+:root[data-theme="dovon"]:has(.dovon-hero, .dovon-head) .dovon-bar[data-state="top"] {
+  background: transparent;
+}
+:root[data-theme="dovon"] .dovon-bar[data-state="away"]:not(:has(:focus-visible)) {
+  transform: translateY(-120%);
+}
+:root[data-theme="dovon"] .dovon-bar-in {
+  display: grid;
+  height: 56px;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 8px;
+}
+:root[data-theme="dovon"] .dovon-bar-side {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+:root[data-theme="dovon"] .dovon-bar-tools {
+  justify-content: flex-end;
+}
+:root[data-theme="dovon"] .dovon-bar-in > .dovon-logo {
+  max-width: 100%;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-icon:not(.dovon-wide) {
+  display: flex;
+}
+:root[data-theme="dovon"] .dovon-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 200px;
+  color: inherit;
+}
+:root[data-theme="dovon"] .dovon-count {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 200px;
+  background: var(--color-primary);
+  font-size: 11px;
+  line-height: 19px;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--color-on-primary);
+}
+:root[data-theme="dovon"] .dovon-logo {
+  display: block;
+  min-width: 0;
+  padding: 6px;
+  color: #fff;
+}
+:root[data-theme="dovon"] .dovon-wordmark {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+:root[data-theme="dovon"] .dovon-logo-img {
+  max-width: min(46vw, 220px);
+  height: 32px;
+}
+:root[data-theme="dovon"] :is([data-ink-logo] .dovon-logo-img, [data-ink-logo] ~ .dovon-drawer .dovon-logo-img) {
+  filter: brightness(0) invert(1);
+}
+:root[data-theme="dovon"] :is(.dovon-nav, .dovon-wide) {
+  display: none;
+}
+:root[data-theme="dovon"] .dovon-languages {
+  position: relative;
+}
+:root[data-theme="dovon"] .dovon-language {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 12px;
+  border-radius: 200px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-language-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  min-width: 170px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+:root[data-theme="dovon"] [data-up] .dovon-language-list {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+:root[data-theme="dovon"] .dovon-language-list button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  font-size: 15.3px;
+  text-align: left;
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-language-list button:hover {
+  background: #242424;
+}
+:root[data-theme="dovon"] :is(.dovon-language-list, .dovon-menu-languages) [aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--color-spot);
+}
+
+/* The menu from the left, the search from the right, the page blurred behind. */
+:root[data-theme="dovon"] .dovon-drawer {
+  width: min(400px, calc(100% - 32px));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-page);
+  color: #fff;
+  outline: none;
+  overscroll-behavior: contain;
+}
+:root[data-theme="dovon"] .dovon-drawer[data-side="right"] {
+  width: min(540px, calc(100% - 32px));
+  margin: 0 0 0 auto;
+}
+:root[data-theme="dovon"] .dovon-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+:root[data-theme="dovon"] .dovon-drawer::backdrop {
+  background: rgb(0 0 0 / 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dovon"] .dovon-drawer[open] {
+    animation: dovon-from-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :root[data-theme="dovon"] .dovon-drawer[data-side="right"][open] {
+    animation-name: dovon-from-right;
+  }
+  :root[data-theme="dovon"] .dovon-drawer::backdrop {
+    animation: dovon-fade 0.3s ease-out;
+  }
+}
+@keyframes dovon-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes dovon-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes dovon-fade {
+  from {
+    opacity: 0;
+  }
+}
+:root[data-theme="dovon"] .dovon-drawer-head {
+  display: flex;
+  min-height: 84px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 12px 30px;
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-drawer-head .dovon-logo {
+  padding: 0;
+}
+:root[data-theme="dovon"] .dovon-drawer-title {
+  font-family: var(--font-head);
+  font-size: 18.7px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 1;
+}
+:root[data-theme="dovon"] .dovon-drawer-body {
+  flex: 1;
+  min-height: 0;
+  padding: 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-theme="dovon"] .dovon-menu > a {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+:root[data-theme="dovon"] .dovon-menu svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-menu > a:hover svg {
+  transform: translateX(4px);
+}
+:root[data-theme="dovon"] .dovon-menu > hr {
+  margin-block: 24px;
+  border-color: var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-menu-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px;
+}
+:root[data-theme="dovon"] .dovon-menu-languages button {
+  min-height: 44px;
+  font-size: 15.3px;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-search input[type="search"] {
+  height: 60px;
+  padding-inline: 16px 56px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  color: #111;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+:root[data-theme="dovon"] .dovon-search input[type="search"]:focus {
+  box-shadow: 0 0 0 3px var(--color-spot);
+}
+:root[data-theme="dovon"] .dovon-search input::placeholder {
+  color: #666;
+}
+:root[data-theme="dovon"] .dovon-search button[type="submit"] {
+  right: 10px;
+  left: auto;
+  width: 44px;
+  height: 44px;
+  color: #111;
+}
+:root[data-theme="dovon"] .dovon-search button[type="button"] {
+  right: 54px;
+  color: #555;
+}
+:root[data-theme="dovon"] .dovon-search:has(button[type="button"]) input[type="search"] {
+  padding-right: 96px;
+}
+:root[data-theme="dovon"] .dovon-search-ways {
+  margin-top: 24px;
+}
+:root[data-theme="dovon"] .dovon-search-ways > p {
+  margin-bottom: 8px;
+  font-size: var(--t-tiny);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  line-height: 1;
+}
+:root[data-theme="dovon"] .dovon-search-ways > a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-search-ways > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── The photo, the line on it and the wave at its foot ──────────────────── */
+:root[data-theme="dovon"] .dovon-hero {
+  position: relative;
+  display: flex;
+  min-height: 420px;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-inline: calc(50% - 50vw);
+  padding: 88px var(--dovon-side) 72px;
+  background: radial-gradient(circle at 60% 40%, #737c3e, #3a402f 60%, #2b2b2b);
+  isolation: isolate;
+}
+:root[data-theme="dovon"] .dovon-hero[data-covered] {
+  min-height: 540px;
+}
+:root[data-theme="dovon"] .dovon-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+/* Shops' photos are of every brightness; the words keep their contrast on all of them. */
+:root[data-theme="dovon"] .dovon-hero[data-covered]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.12) 35%, rgb(0 0 0 / 0.5) 75%);
+}
+:root[data-theme="dovon"] .dovon-hero-words {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-line {
+  font-family: var(--font-head);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+:root[data-theme="dovon"] .dovon-line[data-size="m"] {
+  font-size: 32px;
+}
+:root[data-theme="dovon"] .dovon-line[data-size="s"] {
+  font-size: 25px;
+  line-height: 1.08;
+}
+:root[data-theme="dovon"] .dovon-hero-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+:root[data-theme="dovon"] .dovon-wave {
+  position: absolute;
+  inset: auto 0 -1px;
+  display: block;
+  width: 100%;
+  height: 8.3333vw;
+  min-height: 32px;
+  pointer-events: none;
+}
+:root[data-theme="dovon"] .dovon-wave-next {
+  fill: var(--color-page);
+}
+
+/* The same on the catalogue: the shop's photo behind the page's title. */
+:root[data-theme="dovon"] .dovon-head {
+  position: relative;
+  height: 300px;
+  padding: 72px var(--dovon-side) 0;
+  isolation: isolate;
+}
+:root[data-theme="dovon"] .dovon-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.3));
+}
+:root[data-theme="dovon"] .dovon-crumbs {
+  display: flex;
+  max-width: 1504px;
+  align-items: center;
+  gap: 10px;
+  margin-inline: auto;
+  font-size: var(--t-tiny);
+  color: #dcdcdc;
+  line-height: 1.6;
+  font-weight: 500;
+}
+:root[data-theme="dovon"] .dovon-crumbs a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 500;
+  color: #fff;
+}
+:root[data-theme="dovon"]:has(.dovon-head) main {
+  position: relative;
+  z-index: 1;
+  margin-top: -190px;
+}
+:root[data-theme="dovon"]:has(.dovon-head) main h1 {
+  position: static;
+  display: block;
+  width: auto;
+  height: 182px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: none;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+/* ── A row to swipe ──────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-track-box {
+  position: relative;
+}
+:root[data-theme="dovon"] .dovon-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: var(--dovon-gap);
+  margin-inline: calc(-1 * var(--dovon-side));
+  /* Room for the buttons' rings, which the scroller would cut. */
+  padding: 8px var(--dovon-side);
+  margin-block: -8px;
+  overflow-x: auto;
+  scroll-padding-inline: var(--dovon-side);
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="dovon"] .dovon-track > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+:root[data-theme="dovon"] .dovon-arrow {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--dovon-side));
+  z-index: 2;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: -22px;
+  border-radius: 200px 0 0 200px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+:root[data-theme="dovon"] .dovon-arrow--back {
+  right: auto;
+  left: calc(-1 * var(--dovon-side));
+  border-radius: 0 200px 200px 0;
+}
+
+/* ── Departments ─────────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-departments {
+  padding-top: 40px;
+}
+:root[data-theme="dovon"] .dovon-department {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  background: radial-gradient(#737c3e, #3a402f 100%);
+}
+:root[data-theme="dovon"] .dovon-department-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: rgb(255 255 255 / 0.4);
+  transition: transform 0.4s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-department::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, #3a402fd9 72%, #3a402f);
+}
+:root[data-theme="dovon"] .dovon-department-name {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ── How orders are handed over ──────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 40px;
+}
+:root[data-theme="dovon"] .dovon-terms-line {
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+}
+:root[data-theme="dovon"] .dovon-terms-ways {
+  display: grid;
+  gap: 14px;
+}
+
+/* ── The card ────────────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-row {
+  padding-top: 48px;
+}
+:root[data-theme="dovon"] .dovon-home .dovon-row > .soha-grid {
+  margin: 0;
+}
+:root[data-theme="dovon"] .dovon-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 12px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  container-type: inline-size;
+}
+:root[data-theme="dovon"] .dovon-card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: 12px;
+}
+:root[data-theme="dovon"] .dovon-photo {
+  border-radius: 12px 12px 8px 8px;
+  background: transparent;
+}
+:root[data-theme="dovon"] .dovon-photo > span:not(.dovon-tag) {
+  color: rgb(255 255 255 / 0.3);
+}
+:root[data-theme="dovon"] .dovon-photo > img {
+  mix-blend-mode: normal;
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+/* The gallery's second photo comes in over the first under a mouse. */
+:root[data-theme="dovon"] .dovon-pic {
+  position: relative;
+  flex-shrink: 0;
+}
+:root[data-theme="dovon"] .dovon-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+:root[data-theme="dovon"] .dovon-name {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+:root[data-theme="dovon"] .dovon-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 8px;
+  font-size: 13.6px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="dovon"] .dovon-price[data-sale] > span,
+:root[data-theme="dovon"] .dovon-look-sum [data-sale] {
+  color: #ff8a6b;
+}
+:root[data-theme="dovon"] .dovon-price > s {
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-facts {
+  margin-top: 16px;
+  font-size: var(--t-tiny);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-facts + .dovon-facts {
+  margin-top: 0;
+}
+:root[data-theme="dovon"] .dovon-card[data-sold] .dovon-words {
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  padding: 6px 12px;
+  border-radius: 200px;
+  background: #161616;
+  font-size: 11px;
+  line-height: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+:root[data-theme="dovon"] .dovon-tag--sale {
+  background: #c72d00;
+}
+:root[data-theme="dovon"] .dovon-tag--new {
+  background: #006fda;
+}
+:root[data-theme="dovon"] .dovon-tag--popular {
+  background: linear-gradient(135deg, #d95300, #be0d0d);
+}
+
+/* The add button: round where there is no mouse. */
+:root[data-theme="dovon"] .dovon-control {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+:root[data-theme="dovon"] .dovon-control .add-pill {
+  width: 45px;
+  height: 45px;
+  gap: 0;
+  padding: 0;
+  font-size: 0;
+}
+:root[data-theme="dovon"] .dovon-control .add-pill:not([aria-disabled]) svg {
+  display: none;
+}
+/* A bag with a plus, drawn here. */
+:root[data-theme="dovon"] .dovon-control .add-pill:not([aria-disabled])::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20H6.2a1.6 1.6 0 0 1-1.6-1.8L5.8 8h12.4l.4 3.4M8.8 8V7a3.2 3.2 0 0 1 6.4 0v1'/%3E%3Ccircle cx='17.4' cy='17.2' r='4.3'/%3E%3Cpath d='M17.4 15.3v3.8M15.5 17.2h3.8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-theme="dovon"] .dovon-card[data-add]:not([data-stepper]) :is(.dovon-facts, .dovon-price) {
+  padding-right: 52px;
+}
+:root[data-theme="dovon"] .dovon-card[data-stepper] .dovon-control {
+  position: static;
+  padding: 0 20px 20px;
+}
+:root[data-theme="dovon"] .dovon-card[data-stepper] .dovon-words {
+  padding-bottom: 14px;
+}
+/* Two cards beside each other on a phone. */
+@container (max-width: 230px) {
+  :root[data-theme="dovon"] .dovon-words {
+    padding: 14px 12px;
+  }
+  :root[data-theme="dovon"] .dovon-name {
+    font-size: 16px;
+  }
+  :root[data-theme="dovon"] .dovon-price {
+    font-size: 13.5px;
+  }
+  :root[data-theme="dovon"] .dovon-facts {
+    margin-top: 6px;
+  }
+  :root[data-theme="dovon"] .dovon-tag {
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+}
+:root[data-theme="dovon"] .soha-grid .dovon-card[data-add]:not([data-stepper]) .dovon-words {
+  padding-bottom: 62px;
+}
+:root[data-theme="dovon"] .soha-grid .dovon-card[data-add]:not([data-stepper]) :is(.dovon-facts, .dovon-price) {
+  padding-right: 0;
+}
+:root[data-theme="dovon"] .soha-grid .dovon-control {
+  right: 12px;
+  bottom: 12px;
+}
+:root[data-theme="dovon"] .soha-grid .dovon-card[data-stepper] .dovon-control {
+  padding: 0 12px 12px;
+}
+:root[data-theme="dovon"] .soha-grid {
+  gap: var(--dovon-gap);
+}
+
+@media (hover: hover) {
+  :root[data-theme="dovon"] :is(.dovon-card:hover .dovon-photo > img, .dovon-department:hover .dovon-department-photo, .dovon-look-photo:hover img) {
+    transform: scale(1.1);
+  }
+  /* With a mouse: a labelled pill that rises when the card is under it. */
+  :root[data-theme="dovon"] .dovon-card:not([data-shape="row"]):not([data-stepper]) .dovon-control .add-pill {
+    width: auto;
+    padding: 0 26px;
+    font-size: 15.3px;
+  }
+  :root[data-theme="dovon"] .dovon-card:not([data-shape="row"]):not([data-stepper]) .dovon-control .add-pill:not([aria-disabled])::before {
+    display: none;
+  }
+  :root[data-theme="dovon"] .dovon-card:not([data-shape="row"])[data-add]:not([data-stepper]) .dovon-control {
+    opacity: 0;
+    transform: translateY(50%);
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+  }
+  :root[data-theme="dovon"] .dovon-card:not([data-shape="row"])[data-add]:not([data-stepper]):is(:hover, :focus-within) .dovon-control {
+    opacity: 1;
+    transform: none;
+  }
+  :root[data-theme="dovon"] .dovon-card:not([data-shape="row"])[data-add]:not([data-stepper]) :is(.dovon-facts, .dovon-price) {
+    padding-right: 0;
+  }
+  :root[data-theme="dovon"] .soha-grid .dovon-card:not([data-shape="row"])[data-add]:not([data-stepper]) .dovon-words {
+    padding-bottom: 24px;
+  }
+}
+
+/* The row: a line of a set, a small photo at its head. */
+:root[data-theme="dovon"] .dovon-card[data-shape="row"] .dovon-card-link {
+  flex-direction: row;
+  align-items: center;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"] .dovon-photo {
+  width: 80px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 12px 8px 8px 12px;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"] .dovon-words {
+  min-width: 0;
+  padding: 12px 16px;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"][data-add]:not([data-stepper]) .dovon-words {
+  padding-right: 68px;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"][data-add]:not([data-stepper]) .dovon-price {
+  padding-right: 0;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"] :is(.dovon-price, .dovon-facts) {
+  margin-top: 3px;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"] .dovon-tag {
+  display: none;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"]:not([data-stepper]) .dovon-control {
+  top: 0;
+  right: 14px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+:root[data-theme="dovon"] .dovon-card[data-shape="row"][data-stepper] .dovon-control {
+  padding: 0 14px 14px;
+}
+
+/* ── One product on a panel ──────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-feature {
+  display: grid;
+  margin: 24px calc(-1 * var(--dovon-side)) 0;
+  background: linear-gradient(0deg, #444, #343434 100%);
+}
+:root[data-theme="dovon"] .dovon-feature-words {
+  align-self: center;
+  padding: 32px 20px;
+}
+:root[data-theme="dovon"] .dovon-kicker + .dovon-title {
+  margin-top: 6px;
+}
+:root[data-theme="dovon"] .dovon-feature-ways {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+:root[data-theme="dovon"] .dovon-feature-photo {
+  position: relative;
+  display: block;
+  order: -1;
+  aspect-ratio: 1;
+  padding: 12px;
+}
+:root[data-theme="dovon"] .dovon-feature-photo > img {
+  border-radius: 12px;
+}
+/* Shops' photos are of every brightness: the words stand on a chip of their own. */
+:root[data-theme="dovon"] .dovon-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 200px;
+  background: #2b2b2bd9;
+  font-family: var(--font-head);
+  font-size: var(--t-tiny);
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #fff;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-mark-words {
+  display: none;
+  padding: 0 14px 0 10px;
+}
+:root[data-theme="dovon"] .dovon-mark--a {
+  top: 18%;
+  right: 12%;
+}
+:root[data-theme="dovon"] .dovon-mark--b {
+  bottom: 20%;
+  left: 14%;
+}
+:root[data-theme="dovon"] .dovon-dot {
+  position: relative;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2b2b2b;
+  border-radius: 50%;
+  background: var(--color-spot);
+  color: #2b2b2b;
+}
+:root[data-theme="dovon"] .dovon-dot::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--color-spot);
+  border-radius: 50%;
+  animation: dovon-pulse 2s ease-in-out 0.2s infinite both;
+}
+@keyframes dovon-pulse {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  75%,
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* ── The running line ────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-running {
+  display: flex;
+  margin-inline: calc(50% - 50vw);
+  padding-block: 32px;
+  overflow: hidden;
+}
+:root[data-theme="dovon"] .dovon-running-set {
+  display: flex;
+  flex-shrink: 0;
+  gap: 40px;
+  padding-right: 40px;
+  animation: dovon-run 48s linear infinite;
+}
+:root[data-theme="dovon"] .dovon-running-set > span {
+  display: flex;
+  gap: 40px;
+}
+:root[data-theme="dovon"] .dovon-running-word {
+  background: linear-gradient(54deg, #ffb100, #656e30 76%, #40492d 100%);
+  background-clip: text;
+  font-family: var(--font-head);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+}
+@keyframes dovon-run {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ── A set ───────────────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-look {
+  display: grid;
+  gap: 24px;
+  padding-block: 24px 40px;
+}
+:root[data-theme="dovon"] .dovon-look-photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: radial-gradient(#737c3e, #3a402f 100%);
+}
+:root[data-theme="dovon"] .dovon-look-photo img {
+  transition: transform 0.4s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-look-side {
+  min-width: 0;
+}
+:root[data-theme="dovon"] .dovon-look-panel {
+  position: relative;
+  margin-top: 24px;
+  padding: 24px 16px 8px;
+  border-radius: 12px;
+  background: var(--color-panel);
+}
+:root[data-theme="dovon"] .dovon-look-save {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  padding: 7.6px 14px;
+  border-radius: 200px;
+  background: #c72d00;
+  font-size: 13.75px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  transform: translateY(-50%);
+}
+:root[data-theme="dovon"] .dovon-look-panel:has(> .dovon-look-save) {
+  margin-top: 36px;
+}
+:root[data-theme="dovon"] .dovon-look-rows {
+  display: grid;
+  gap: 12px;
+  counter-reset: dovon;
+}
+:root[data-theme="dovon"] .dovon-look-rows > li {
+  position: relative;
+  counter-increment: dovon;
+}
+:root[data-theme="dovon"] .dovon-look-rows > li::before {
+  content: counter(dovon);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  width: 80px;
+  height: 80px;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0 / 0.8);
+  pointer-events: none;
+  transition: scale 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-look-rows > li:hover::before {
+  scale: 0.65;
+  opacity: 0;
+}
+:root[data-theme="dovon"] .dovon-look-sum {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 20px 0 12px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+:root[data-theme="dovon"] .dovon-look-sum s {
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-look-all {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--t-tiny);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-look-all:hover {
+  color: var(--color-ink);
+}
+
+/* ── Markdowns: amber between two slanted edges ──────────────────────────── */
+:root[data-theme="dovon"] .dovon-offer {
+  --slant: 5vw;
+  --edge: 1.3vw;
+  position: relative;
+  margin: calc(var(--slant) + var(--edge) + 24px) calc(50% - 50vw) calc(var(--slant) + var(--edge));
+  padding: 32px max(var(--dovon-side), calc(50vw - 50%)) 40px;
+  isolation: isolate;
+}
+:root[data-theme="dovon"] .dovon-offer::before,
+:root[data-theme="dovon"] .dovon-offer::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * (var(--slant) + var(--edge))) 0;
+  z-index: -2;
+  background: linear-gradient(90deg, #ffe431, #f92020);
+  clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 calc(100% - var(--slant)));
+}
+:root[data-theme="dovon"] .dovon-offer::after {
+  z-index: -1;
+  background: var(--color-spot);
+  clip-path: polygon(0 var(--edge), 100% calc(var(--slant) + var(--edge)), 100% calc(100% - var(--edge)), 0 calc(100% - var(--slant) - var(--edge)));
+}
+:root[data-theme="dovon"] .dovon-offer-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-offer .dovon-title {
+  color: #000;
+}
+:root[data-theme="dovon"] .dovon-offer-figure {
+  flex-shrink: 0;
+  background: linear-gradient(250deg, #d80a0a, #e04a00 100%);
+  background-clip: text;
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: transparent;
+}
+:root[data-theme="dovon"] .dovon-offer .dovon-card {
+  --color-card: #fff;
+  --color-ink: #111;
+  --color-muted: #666;
+  --color-primary: #c72d00;
+  --color-on-primary: #fff;
+}
+:root[data-theme="dovon"] .dovon-offer .dovon-card .dovon-photo > span:not(.dovon-tag) {
+  color: rgb(0 0 0 / 0.25);
+}
+:root[data-theme="dovon"] .dovon-offer .dovon-price[data-sale] > span {
+  color: #c72d00;
+}
+:root[data-theme="dovon"] .dovon-offer .dovon-arrow {
+  background: #c72d00;
+  color: #fff;
+}
+
+/* ── A department with its photo across the page ─────────────────────────── */
+:root[data-theme="dovon"] .dovon-chapter {
+  padding-top: 40px;
+}
+:root[data-theme="dovon"] .dovon-chapter-photo {
+  overflow: hidden;
+  aspect-ratio: 350 / 304;
+  margin: 12px calc(-1 * var(--dovon-side)) 20px;
+  background: radial-gradient(#737c3e, #3a402f 100%);
+}
+:root[data-theme="dovon"] .dovon-chapter > .dovon-link {
+  margin-bottom: 8px;
+}
+
+/* ── The shop's banners ──────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .javon-banners {
+  display: flex;
+  gap: var(--dovon-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="dovon"] .javon-banner {
+  display: block;
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+}
+:root[data-theme="dovon"] .javon-banners[data-one] .javon-banner {
+  flex-basis: 100%;
+}
+:root[data-theme="dovon"] .javon-banner img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+:root[data-theme="dovon"] .javon-banner strong {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:root[data-theme="dovon"] .javon-banner > span {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .javon-banner u {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-spot);
+  text-underline-offset: 4px;
+}
+
+:root[data-theme="dovon"] .dovon-chapter-grid {
+  display: grid;
+  gap: var(--dovon-gap);
+}
+:root[data-theme="dovon"] .dovon-chapter-grid > li {
+  min-width: 0;
+}
+
+/* ── The footer: a wave into black ───────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-footer {
+  margin-top: 48px;
+  background: #000;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+:root[data-theme="dovon"] .dovon-footer > .dovon-wave {
+  position: relative;
+  inset: auto;
+  background: var(--color-page);
+}
+:root[data-theme="dovon"] .dovon-footer .dovon-wave-next {
+  fill: #000;
+}
+:root[data-theme="dovon"] .dovon-footer-in {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 32px var(--dovon-side) calc(24px + env(safe-area-inset-bottom));
+}
+:root[data-theme="dovon"] .dovon-foot-cols {
+  display: grid;
+  gap: 32px 24px;
+}
+:root[data-theme="dovon"] .dovon-foot-cols > * {
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  :root[data-theme="dovon"] .dovon-foot-cols {
+    gap: 0;
+  }
+  :root[data-theme="dovon"] .dovon-foot-cols > * {
+    padding-block: 18px;
+    border-top: 1px solid #444;
+  }
+  :root[data-theme="dovon"] .dovon-footer .dovon-foot-end {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0;
+  }
+  :root[data-theme="dovon"] .dovon-footer .dovon-foot-credit {
+    align-items: center;
+  }
+  :root[data-theme="dovon"] .dovon-footer .dovon-foot-social {
+    margin-left: 0;
+  }
+}
+:root[data-theme="dovon"] .dovon-foot-cols h2 {
+  margin-bottom: 8px;
+  font-size: var(--t-body);
+  font-weight: 700;
+}
+:root[data-theme="dovon"] .dovon-foot-cols p {
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-foot-cols p + p {
+  margin-top: 10px;
+}
+:root[data-theme="dovon"] .dovon-foot-cols p > span {
+  color: #b8b8b8;
+}
+:root[data-theme="dovon"] .dovon-foot-link {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-foot-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:root[data-theme="dovon"] .dovon-foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #555;
+}
+:root[data-theme="dovon"] .dovon-foot-social {
+  display: flex;
+  margin-left: -10px;
+}
+:root[data-theme="dovon"] .dovon-foot-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-foot-credit > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+:root[data-theme="dovon"] .dovon-foot-credit .dovon-language {
+  min-width: 146px;
+  justify-content: space-between;
+  padding-inline: 18px;
+  border: 1px solid #f0f0f0;
+  font-size: 15.3px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+:root[data-theme="dovon"] .dovon-up {
+  display: flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto calc(-24px - env(safe-area-inset-bottom));
+  border-radius: 200px 200px 0 0;
+  background: var(--color-spot);
+  color: #2b2b2b;
+}
+
+/* ── Entrances (set by useRise, below the first screen only) ─────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dovon"] [data-rise="wait"]:not(.dovon-offer) {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  :root[data-theme="dovon"] [data-rise="in"]:not(.dovon-offer) {
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  }
+  :root[data-theme="dovon"] [data-rise="wait"] .dovon-turn > li {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-60deg);
+  }
+  :root[data-theme="dovon"] [data-rise="in"] .dovon-turn > li {
+    transition: opacity 0.6s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0.2s;
+  }
+  :root[data-theme="dovon"] [data-rise="in"] .dovon-turn > li:nth-child(2) {
+    transition-delay: 0.35s;
+  }
+  :root[data-theme="dovon"] [data-rise="in"] .dovon-turn > li:nth-child(3) {
+    transition-delay: 0.5s;
+  }
+  :root[data-theme="dovon"] [data-rise="in"] .dovon-turn > li:nth-child(n + 4) {
+    transition-delay: 0.65s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dovon"] :is(.dovon-running-set, .dovon-dot::before),
+  :root[data-theme="dovon"] .dovon-dot::before {
+    animation: none;
+  }
+  :root[data-theme="dovon"] .dovon-dot::before {
+    opacity: 0;
+  }
+  :root[data-theme="dovon"] :is(.dovon-photo > img, .dovon-department-photo, .dovon-look-photo img, .dovon-control, .dovon-bar) {
+    transition: none !important;
+  }
+}
+
+/* ── The cart in its panel ───────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-drawer[data-kind="cart"] {
+  width: min(520px, calc(100% - 24px));
+}
+:root[data-theme="dovon"] .dovon-drawer[data-kind="cart"] .dovon-drawer-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+:root[data-theme="dovon"] .dovon-cart-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 20px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-theme="dovon"] .dovon-cart-scroll > .dovon-short {
+  margin: 0 -20px;
+  border-radius: 0;
+}
+:root[data-theme="dovon"] .dovon-short {
+  padding: 14px 20px;
+  border-radius: 24px;
+  background: var(--color-panel);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-line-in {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-line-photo {
+  display: flex;
+  width: 72px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-panel);
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-line-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="dovon"] .dovon-line-words {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-line-words > a {
+  max-width: 100%;
+  font-size: var(--t-body);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-quiet {
+  font-size: var(--t-tiny);
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-line-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--t-body);
+  white-space: nowrap;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-qty {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 200px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-qty > button {
+  display: flex;
+  width: 36px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 200px;
+}
+:root[data-theme="dovon"] .dovon-qty > button:disabled {
+  opacity: 0.35;
+}
+:root[data-theme="dovon"] .dovon-qty > span {
+  min-width: 24px;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-cart-foot {
+  flex-shrink: 0;
+  padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-cart-foot > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-cart-foot > .dovon-btn {
+  width: 100%;
+  height: 52px;
+  font-size: 18px;
+}
+:root[data-theme="dovon"] .dovon-cart-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 30px;
+  font-size: var(--t-body);
+  text-align: center;
+  line-height: 1.6;
+}
+/* Other goods, a line each: in the panel, under the cart, over the catalogue. */
+:root[data-theme="dovon"] .dovon-more {
+  padding-top: 32px;
+}
+:root[data-theme="dovon"] .dovon-more-title {
+  margin-bottom: 16px;
+  font-size: var(--t-body);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+:root[data-theme="dovon"] .dovon-rows {
+  display: grid;
+  gap: 8px;
+}
+:root[data-theme="dovon"] .dovon-rows > li {
+  min-width: 0;
+}
+
+/* ── The catalogue's tools ───────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-popular {
+  padding-block: 8px 28px;
+}
+:root[data-theme="dovon"] .dovon-popular > h2 {
+  margin-bottom: 16px;
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-tools {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: var(--t-tiny);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-tools > p {
+  text-align: center;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-tools > :last-child {
+  justify-self: end;
+}
+:root[data-theme="dovon"] :is(.dovon-tool, .dovon-tools [aria-haspopup="menu"]) {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  padding: 0;
+  border-radius: 200px;
+  background: none;
+  font-family: var(--font-head);
+  font-size: 15.3px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--color-spot);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-tools [aria-haspopup="menu"] > svg:first-child {
+  display: none;
+}
+:root[data-theme="dovon"] .dovon-tools [aria-haspopup="menu"] > svg:last-child,
+:root[data-theme="dovon"] .dovon-tool-dot {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 200px;
+  background: #fff;
+  color: #2b2b2b;
+  transition: transform 0.2s ease-in-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dovon"] .dovon-tools :is(.dovon-tool:hover .dovon-tool-dot, [aria-haspopup="menu"]:hover > svg:last-child) {
+    transform: scale(1.15);
+  }
+}
+:root[data-theme="dovon"] .dovon-pick-box {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 4px;
+}
+:root[data-theme="dovon"] [aria-checked="true"] > .dovon-pick-box {
+  border-color: var(--color-spot);
+  background: var(--color-spot);
+  color: var(--color-on-spot);
+}
+
+/* ── The way back over a product ─────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-trail {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--color-panel);
+  font-size: var(--t-tiny);
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-trail > a {
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 12px;
+  text-overflow: ellipsis;
+  text-underline-offset: 4px;
+}
+:root[data-theme="dovon"] .dovon-trail > a:hover {
+  text-decoration: underline;
+}
+:root[data-theme="dovon"] .dovon-trail > a:first-child {
+  flex-shrink: 0;
+}
+:root[data-theme="dovon"] .dovon-trail > :last-child {
+  min-width: 48px;
+  flex-shrink: 60;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-muted);
+}
+
+/* ── Other pages ─────────────────────────────────────────────────────────── */
+/* The cart's thumbnail: the photo as it is, no light tile. */
+:root[data-theme="dovon"] .cart-thumb {
+  background: var(--color-panel);
+}
+:root[data-theme="dovon"] .cart-thumb img {
+  mix-blend-mode: normal;
+}
+/* The product: two panels, the photo on one and the words on the other. */
+:root[data-theme="dovon"] :is(div:has(> div > .product-slide), .product-slide) {
+  background: var(--color-panel);
+}
+:root[data-theme="dovon"] .product-slide > img {
+  mix-blend-mode: normal;
+}
+:root[data-theme="dovon"] button:has(> img.mix-blend-multiply) {
+  background: var(--color-panel);
+}
+:root[data-theme="dovon"] button > img.mix-blend-multiply {
+  mix-blend-mode: normal;
+}
+:root[data-theme="dovon"] button[aria-current="true"]:has(> img) {
+  --tw-ring-color: var(--color-spot);
+}
+
+:root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] button[aria-pressed] {
+  min-width: 72px;
+  height: 52px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-card);
+  font-weight: 400;
+  color: #fff;
+}
+:root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] button[aria-pressed]:hover {
+  background: #2b2b2b;
+}
+:root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] button[aria-pressed="true"] {
+  border-color: #fff;
+}
+/* A related row is titled as the home page's rows are. */
+:root[data-theme="dovon"] #related-title {
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+/* The label on the photo says it already. */
+:root[data-theme="dovon"] .dovon-card[data-sold] .dovon-control {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  :root[data-theme="dovon"] .dovon-track {
+    grid-auto-columns: calc((100% - 2 * var(--dovon-gap)) / 3);
+  }
+  :root[data-theme="dovon"] .dovon-chapter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  :root[data-theme="dovon"] .dovon-look {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  :root[data-theme="dovon"] .dovon-foot-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  :root[data-theme="dovon"] .dovon-mark-words {
+    display: inline;
+  }
+  :root[data-theme="dovon"] .dovon-feature {
+    margin-inline: 0;
+    border-radius: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  :root[data-theme="dovon"] .dovon-feature-photo {
+    order: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  :root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  :root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] > div:last-child {
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--color-panel);
+  }
+  :root[data-theme="dovon"] div:has(> div > .product-slide) {
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* The product page's way back stands on a strip, where the sample has its crumbs. */
+  :root[data-theme="dovon"] main .hidden.pt-5:has(+ [class*="lg:grid-cols-[minmax(0,1.2fr)"]) {
+    margin-bottom: 24px;
+    padding: 2px 16px;
+    border-radius: 16px;
+    background: var(--color-panel);
+  }
+  :root[data-theme="dovon"] {
+    --dovon-side: 48px;
+    --dovon-gap: 24px;
+  }
+  :root[data-theme="dovon"] main {
+    max-width: 1600px;
+  }
+
+  :root[data-theme="dovon"] .dovon-note {
+    padding-block: 7px;
+  }
+  :root[data-theme="dovon"]:has(.dovon-hero, .dovon-head) .dovon-bar {
+    margin-bottom: -100px;
+  }
+  :root[data-theme="dovon"] .dovon-bar-in {
+    display: grid;
+    height: 100px;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0;
+    padding-inline: 48px;
+  }
+  :root[data-theme="dovon"] .dovon-bar-side {
+    gap: 6px;
+  }
+  :root[data-theme="dovon"] .dovon-bar-in > .dovon-logo {
+    max-width: 260px;
+    justify-self: start;
+    text-align: left;
+  }
+  :root[data-theme="dovon"] .dovon-icon.dovon-narrow {
+    display: none;
+  }
+  :root[data-theme="dovon"] .dovon-icon {
+    width: 48px;
+    height: 48px;
+  }
+  :root[data-theme="dovon"] .dovon-wordmark {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  :root[data-theme="dovon"] .dovon-wide {
+    display: flex;
+  }
+  :root[data-theme="dovon"] .dovon-nav {
+    display: flex;
+    min-width: 0;
+    gap: 2px;
+  }
+  :root[data-theme="dovon"] .dovon-nav > * {
+    display: flex;
+    max-width: 200px;
+    height: 44px;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    line-height: 1.6;
+  }
+  /* The line under a link grows from its middle. */
+  :root[data-theme="dovon"] .dovon-bar :is(.dovon-nav > *, .dovon-icon, .dovon-language) {
+    position: relative;
+  }
+  :root[data-theme="dovon"] .dovon-bar :is(.dovon-nav > *, .dovon-icon, .dovon-language)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 4px;
+    width: 0;
+    height: 1px;
+    margin-inline: auto;
+    background: currentColor;
+    transition: width 0.2s ease-in-out;
+  }
+  :root[data-theme="dovon"] .dovon-bar :is(.dovon-nav > *, .dovon-icon, .dovon-language):hover::after {
+    width: calc(100% - 24px);
+  }
+
+  :root[data-theme="dovon"] .dovon-btn {
+    padding: 0 32px;
+  }
+  :root[data-theme="dovon"] .dovon-hero {
+    min-height: 480px;
+    justify-content: center;
+    padding: 120px max(var(--dovon-side), calc(50vw - 50%)) 110px;
+  }
+  :root[data-theme="dovon"] .dovon-hero[data-covered] {
+    min-height: clamp(600px, 100svh - 40px, 860px);
+  }
+  :root[data-theme="dovon"] .dovon-hero[data-covered]::before {
+    background: linear-gradient(rgb(0 0 0 / 0.42), transparent 30%), linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.1) 70%);
+  }
+  :root[data-theme="dovon"] .dovon-hero-words {
+    max-width: 952px;
+    text-align: left;
+  }
+  :root[data-theme="dovon"] .dovon-hero-ways {
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  :root[data-theme="dovon"] .dovon-head {
+    height: 458px;
+    padding: 126px 48px 0;
+  }
+  :root[data-theme="dovon"]:has(.dovon-head) main {
+    margin-top: -300px;
+  }
+  :root[data-theme="dovon"]:has(.dovon-head) main h1 {
+    height: 290px;
+  }
+
+  :root[data-theme="dovon"] .dovon-track {
+    grid-auto-columns: calc((100% - 3 * var(--dovon-gap)) / 4);
+    margin-inline: -8px;
+    padding-inline: 8px;
+    scroll-padding-inline: 8px;
+  }
+  :root[data-theme="dovon"] .dovon-arrow {
+    right: -22px;
+    border-radius: 200px;
+  }
+  :root[data-theme="dovon"] .dovon-arrow--back {
+    right: auto;
+    left: -22px;
+  }
+
+  :root[data-theme="dovon"] .dovon-terms {
+    padding-block: 56px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  :root[data-theme="dovon"] .dovon-terms-line {
+    max-width: 665px;
+  }
+  :root[data-theme="dovon"] .dovon-terms-ways {
+    width: 342px;
+    flex-shrink: 0;
+  }
+
+  :root[data-theme="dovon"] .dovon-row {
+    padding-top: 64px;
+  }
+  :root[data-theme="dovon"] .dovon-tag {
+    top: 24px;
+    left: 24px;
+  }
+  :root[data-theme="dovon"] .dovon-control {
+    right: 23px;
+    bottom: 23px;
+  }
+
+  :root[data-theme="dovon"] .dovon-feature {
+    align-items: center;
+  }
+  :root[data-theme="dovon"] .dovon-feature-words {
+    max-width: 390px;
+    justify-self: center;
+    padding: 24px;
+  }
+  :root[data-theme="dovon"] .dovon-feature-photo {
+    padding: 40px 40px 40px 0;
+  }
+  :root[data-theme="dovon"] .dovon-running {
+    padding-block: 72px;
+  }
+  :root[data-theme="dovon"] .dovon-running-set,
+  :root[data-theme="dovon"] .dovon-running-set > span {
+    gap: 80px;
+  }
+  :root[data-theme="dovon"] .dovon-running-set {
+    padding-right: 80px;
+  }
+  :root[data-theme="dovon"] .dovon-look {
+    padding-block: 40px 80px;
+  }
+  :root[data-theme="dovon"] .dovon-look-side {
+    width: 100%;
+    max-width: 464px;
+    justify-self: center;
+  }
+  :root[data-theme="dovon"] .dovon-look-panel {
+    padding: 32px 24px 12px;
+  }
+
+  :root[data-theme="dovon"] .dovon-offer {
+    --slant: min(5vw, 80px);
+    --edge: 18px;
+    padding-block: 56px 72px;
+  }
+  :root[data-theme="dovon"] .dovon-offer-head {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    text-align: left;
+  }
+  :root[data-theme="dovon"] .dovon-chapter {
+    padding-top: 72px;
+  }
+  :root[data-theme="dovon"] .dovon-chapter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-theme="dovon"] .dovon-chapter > .dovon-title {
+    max-width: 14em;
+  }
+  :root[data-theme="dovon"] .dovon-chapter-photo {
+    aspect-ratio: 1329 / 624;
+    margin: 16px 0 24px;
+    border-radius: 12px;
+  }
+
+  :root[data-theme="dovon"] .javon-banner {
+    flex-basis: calc(50% - var(--dovon-gap) / 2);
+  }
+  :root[data-theme="dovon"] .dovon-footer {
+    margin-top: 80px;
+  }
+  :root[data-theme="dovon"] .dovon-footer-in {
+    padding-top: 64px;
+  }
+  :root[data-theme="dovon"] .dovon-foot-cols {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-theme="dovon"] .dovon-foot-link {
+    min-height: 37px;
+  }
+  :root[data-theme="dovon"] .dovon-foot-end {
+    margin-top: 80px;
+    padding-top: 64px;
+    align-items: center;
+  }
+
+  :root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] > div:last-child {
+    padding: 36px;
+  }
+  :root[data-theme="dovon"] [class*="lg:grid-cols-[minmax(0,1.2fr)"] h1 {
+    font-size: 50px;
+    line-height: 1;
+  }
+  :root[data-theme="dovon"] button:has(> img.mix-blend-multiply) {
+    width: 111px;
+    height: 111px;
+  }
+}
+
+/* ── The product's words, the cart's head ────────────────────────────────── */
+:root[data-theme="dovon"] [data-part="gallery"] > .absolute,
+:root[data-theme="dovon"] [data-part="to-cart"],
+:root[data-theme="dovon"] [data-part="dots"],
+:root[data-theme="dovon"] [data-part="flags"] > a {
+  display: none;
+}
+:root[data-theme="dovon"] [data-part="gallery"] {
+  margin-inline: 0;
+}
+:root[data-theme="dovon"] [data-part="gallery"] > .relative {
+  border-radius: 16px;
+}
+:root[data-theme="dovon"] [data-part="photo"] {
+  aspect-ratio: 1 !important;
+  border-radius: 16px;
+  background: var(--color-panel);
+}
+:root[data-theme="dovon"] .product-slide > img {
+  object-fit: cover;
+}
+:root[data-theme="dovon"] [data-part="arrows"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+:root[data-theme="dovon"] [data-part="arrows"] > button {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 200px;
+  background: var(--color-spot);
+  color: var(--color-on-spot);
+  pointer-events: auto;
+  transition: opacity 0.2s;
+}
+:root[data-theme="dovon"] [data-part="arrows"] > button:disabled {
+  opacity: 0;
+}
+:root[data-theme="dovon"] [data-part="price"] > span {
+  font-size: 22.5px;
+  font-weight: 400;
+  letter-spacing: var(--t-space);
+  color: #fff;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] [data-part="price"] > span:first-child {
+  font-weight: 400;
+}
+/* The label stands on the photo's corner. */
+:root[data-theme="dovon"] [data-part="product"] {
+  position: relative;
+}
+:root[data-theme="dovon"] [data-part="panel"] {
+  position: static;
+}
+:root[data-theme="dovon"] [data-part="flags"] {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+}
+:root[data-theme="dovon"] [data-part="panel"] h1 {
+  margin-top: 0;
+}
+:root[data-theme="dovon"] .dovon-more .dovon-name {
+  font-family: var(--font-outfit);
+  font-weight: 400;
+  letter-spacing: var(--t-space);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+:root[data-theme="dovon"] [data-part="flags"] > span {
+  height: auto;
+  padding: 6px 12px;
+  background: #0b6bd3;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+:root[data-theme="dovon"] [data-part="buy"] {
+  max-width: none;
+  flex-wrap: wrap;
+}
+:root[data-theme="dovon"] [data-part="buy"] > div:first-child {
+  flex: 1 0 100%;
+}
+:root[data-theme="dovon"] [data-part="quantity"] {
+  border: 1px solid var(--color-line);
+  background: transparent;
+}
+:root[data-theme="dovon"] .buy-box .add-pill {
+  font-size: 18px;
+}
+:root[data-theme="dovon"] .dovon-instock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-instock > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: #54c17a;
+}
+:root[data-theme="dovon"] [data-part="stock"] ~ [data-part="buy"] .dovon-instock {
+  display: none;
+}
+:root[data-theme="dovon"] .dovon-about {
+  margin-top: 24px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-about > p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-folds {
+  margin-top: 24px;
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-folds > * {
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] :is(.dovon-folds summary, .dovon-fold-flat) {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-outfit);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: var(--t-space);
+  list-style: none;
+  cursor: pointer;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-fold-flat {
+  cursor: default;
+}
+:root[data-theme="dovon"] .dovon-folds summary::-webkit-details-marker {
+  display: none;
+}
+:root[data-theme="dovon"] .dovon-folds summary > svg {
+  transition: transform 0.2s;
+}
+:root[data-theme="dovon"] .dovon-folds [open] > summary > svg {
+  transform: rotate(180deg);
+}
+:root[data-theme="dovon"] .dovon-folds details > p {
+  padding-bottom: 20px;
+  line-height: 1.6;
+  font-size: var(--t-body);
+}
+:root[data-theme="dovon"] .dovon-cart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px 20px;
+  border-bottom: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-cart-top > h1 {
+  height: auto;
+  font-family: var(--font-head);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:root[data-theme="dovon"] .dovon-cart-top > a {
+  padding-block: 12px;
+  font-size: var(--t-small);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--color-spot);
+  line-height: 1.6;
+}
+
+/* ── The product, catalogue and cart by their named parts ────────────────── */
+/* (data-part: set by the shared pages.) */
+:root[data-theme="dovon"] [data-part="panel"] h1 {
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] [data-part="thumbs"] {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+:root[data-theme="dovon"] [data-part="thumbs"] button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16px;
+}
+:root[data-theme="dovon"] [data-part="line"] {
+  border-color: var(--color-line);
+}
+:root[data-theme="dovon"] [data-part="line"] .cart-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+}
+:root[data-theme="dovon"] [data-part="line"] h3 {
+  font-weight: 400;
+}
+@media (max-width: 639px) {
+  /* One product to a row on a phone, as the sample lists them. */
+  :root[data-theme="dovon"] [data-part="grid"] > .soha-grid,
+  :root[data-theme="dovon"] [data-part="grid"].soha-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  :root[data-theme="dovon"] [data-part="grid"] .dovon-card[data-add]:not([data-stepper]) .dovon-words {
+    padding-right: 76px;
+    padding-bottom: 20px;
+  }
+  :root[data-theme="dovon"] [data-part="grid"] .dovon-control {
+    right: 20px;
+    bottom: 18px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="dovon"] [data-part="panel"] h1 {
+    font-size: 50px;
+    line-height: 1;
+  }
+  :root[data-theme="dovon"] [data-part="thumbs"] {
+    gap: 24px;
+  }
+  :root[data-theme="dovon"] [data-part="line"] .cart-thumb {
+    width: 120px;
+    height: 120px;
+  }
+  /* The cart stands in a narrower column, as the sample's. */
+  :root[data-theme="dovon"] main:has(> [data-part="cart"]) {
+    max-width: 1096px;
+  }
+  :root[data-theme="dovon"] [data-part="cart"] {
+    column-gap: 40px;
+  }
+  :root[data-theme="dovon"] .dovon-popular .dovon-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  :root[data-theme="dovon"] main > .dovon-more .dovon-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme="dovon"] .dovon-tools {
+    min-height: 60px;
+    margin-bottom: 16px;
+  }
+  :root[data-theme="dovon"] .dovon-trail {
+    gap: 12px;
+    margin-block: 24px;
+    padding-inline: 24px;
+  }
+}
+
+/* Two ways fit side by side on a phone; a set's names stay whole on the narrowest one. */
+@media (max-width: 639px) {
+  :root[data-theme="dovon"] .dovon-hero-ways .dovon-btn {
+    padding: 0 20px;
+  }
+}
+@media (max-width: 359px) {
+  :root[data-theme="dovon"] .buy-box .add-pill {
+    padding: 0 8px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  :root[data-theme="dovon"] .dovon-card[data-shape="row"] .dovon-words {
+    padding-left: 8px;
+  }
+  :root[data-theme="dovon"] .dovon-card[data-shape="row"] .dovon-name {
+    font-size: 14px;
+  }
+}
+
+/* ── Pictures among the goods, and under a product ───────────────────────── */
+:root[data-theme="dovon"] .dovon-btn,
+:root[data-theme="dovon"] .add-pill {
+  transition: box-shadow 0.16s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-scene {
+  position: relative;
+  display: flex;
+  min-height: 236px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--color-card);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: #fff;
+}
+:root[data-theme="dovon"] .dovon-scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: dovon-show 0.4s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-scene[data-whole] > img {
+  padding: 16px;
+  object-fit: contain;
+}
+:root[data-theme="dovon"] .dovon-scene::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.55));
+}
+:root[data-theme="dovon"] .dovon-scene > span {
+  z-index: 1;
+}
+@keyframes dovon-show {
+  from {
+    opacity: 0;
+  }
+}
+/* One in the first row, one in the third, on every width. */
+:root[data-theme="dovon"] [data-part="grid"]:has(> .dovon-scene) {
+  grid-auto-flow: dense;
+}
+:root[data-theme="dovon"] [data-part="grid"]:has(> .dovon-scene) > * {
+  order: 5;
+}
+:root[data-theme="dovon"] [data-part="grid"]:has(> .dovon-scene) > :nth-child(-n + 8) {
+  order: 3;
+}
+:root[data-theme="dovon"] [data-part="grid"]:has(> .dovon-scene) > :nth-child(-n + 2) {
+  order: 1;
+}
+:root[data-theme="dovon"] [data-part="grid"] > .dovon-scene.dovon-scene--a {
+  order: 2;
+}
+:root[data-theme="dovon"] [data-part="grid"] > .dovon-scene.dovon-scene--b {
+  order: 4;
+}
+
+:root[data-theme="dovon"] .dovon-foot {
+  padding-top: 40px;
+}
+:root[data-theme="dovon"] .dovon-story {
+  display: grid;
+  gap: 24px;
+  padding-block: 24px 8px;
+}
+:root[data-theme="dovon"] .dovon-story-photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--color-card);
+}
+:root[data-theme="dovon"] .dovon-story-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="dovon"] .dovon-story p {
+  margin-top: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-size: var(--t-body);
+}
+:root[data-theme="dovon"] .dovon-story .dovon-btn {
+  margin-top: 24px;
+}
+
+:root[data-theme="dovon"] .dovon-three {
+  padding-block: 8px 40px;
+}
+:root[data-theme="dovon"] .dovon-three .dovon-track > li {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: var(--color-card);
+}
+:root[data-theme="dovon"] .dovon-three img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="dovon"] .dovon-band {
+  position: relative;
+  aspect-ratio: 39 / 40;
+  margin-inline: calc(50% - 50vw);
+}
+:root[data-theme="dovon"] .dovon-band > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-theme="dovon"] .dovon-band::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
+}
+:root[data-theme="dovon"] .dovon-band > p {
+  position: absolute;
+  bottom: 20px;
+  left: max(var(--dovon-side), calc(50vw - 50%));
+  z-index: 1;
+  max-width: min(460px, 100% - 2 * var(--dovon-side));
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+  overflow-wrap: break-word;
+}
+:root[data-theme="dovon"] .dovon-related {
+  padding-top: 64px;
+}
+:root[data-theme="dovon"] .dovon-related > .dovon-link {
+  margin-bottom: 8px;
+}
+:root[data-theme="dovon"] .dovon-pairs {
+  padding-top: 32px;
+}
+:root[data-theme="dovon"] .dovon-pairs > h2 {
+  margin-bottom: 16px;
+  font-family: var(--font-outfit);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: var(--t-space);
+  text-transform: none;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-pairs .dovon-card {
+  background: #323232;
+}
+
+/* The label as on the cards. */
+:root[data-theme="dovon"] [data-part="flags"] > span {
+  background: #006fda;
+}
+:root[data-theme="dovon"] [data-part="flags"] > span.bg-gray-900 {
+  background: linear-gradient(135deg, #ff5b00, #be0d0d);
+}
+
+/* A colour picked on its photo. */
+:root[data-theme="dovon"] [data-part="options"] button[data-photo] {
+  overflow: hidden;
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 6px;
+  border-radius: 12px;
+}
+:root[data-theme="dovon"] [data-part="options"] button[data-photo] > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The photos: five small ones in view, the rest a swipe away. */
+:root[data-theme="dovon"] [data-part="thumbs"] {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * var(--thumb-gap)) / 5);
+  gap: var(--thumb-gap);
+  margin: 22px -2px 0;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:root[data-theme="dovon"] {
+  --thumb-gap: 12px;
+  --t-body: 16px;
+  --t-small: 13.6px;
+  --t-tiny: 12px;
+  --t-space: -0.48px;
+}
+:root[data-theme="dovon"] [data-part="arrows"] {
+  padding-inline: 6px;
+}
+:root[data-theme="dovon"] [data-part="arrows"] > button {
+  width: 48px;
+  height: 48px;
+  transition: box-shadow 0.16s ease-in-out;
+}
+@media (hover: hover) {
+  :root[data-theme="dovon"] :is([data-part="arrows"] > button, .dovon-arrow):hover {
+    box-shadow: 0 0 0 3px var(--color-primary), 0 0 0 6px var(--color-on-primary), 0 2px 4px 6px rgb(0 0 0 / 0.25);
+  }
+  :root[data-theme="dovon"] :is(.dovon-scene:hover > img, .dovon-story-photo:hover > img) {
+    transform: scale(1.1);
+  }
+}
+:root[data-theme="dovon"] :is(.dovon-scene, .dovon-story-photo) > img {
+  transition: transform 0.4s ease-in-out;
+}
+
+@media (min-width: 640px) {
+  :root[data-theme="dovon"] .dovon-scene {
+    grid-column: span 2;
+  }
+  :root[data-theme="dovon"] .dovon-story {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  :root[data-theme="dovon"] .dovon-story > div {
+    max-width: 510px;
+    justify-self: center;
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="dovon"] {
+    --thumb-gap: 24px;
+  }
+  :root[data-theme="dovon"] .dovon-foot {
+    padding-top: 80px;
+  }
+  :root[data-theme="dovon"] .dovon-story {
+    padding-block: 56px 0;
+  }
+  :root[data-theme="dovon"] .dovon-scene {
+    padding: 24px;
+  }
+  :root[data-theme="dovon"] .dovon-three {
+    padding-block: 0 80px;
+  }
+  :root[data-theme="dovon"] .dovon-three .dovon-track {
+    grid-auto-columns: calc((100% - 2 * var(--dovon-gap)) / 3);
+  }
+  :root[data-theme="dovon"] .dovon-band {
+    aspect-ratio: 16 / 9;
+    max-height: 100svh;
+  }
+  :root[data-theme="dovon"] .dovon-band > p {
+    bottom: 48px;
+  }
+  :root[data-theme="dovon"] .dovon-related {
+    padding-top: 80px;
+  }
+  :root[data-theme="dovon"] [data-part="panel"] h1 {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 767px) {
+  /* On a phone the way back, the photo and the panel are one sheet from edge to edge. */
+  :root[data-theme="dovon"] .dovon-trail {
+    min-height: 40px;
+    margin: 0 calc(-1 * var(--dovon-side));
+    padding-inline: var(--dovon-side);
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+  :root[data-theme="dovon"] [data-part="crumbs"] + [data-part="product"] {
+    margin-inline: calc(-1 * var(--dovon-side));
+    background: var(--color-panel);
+  }
+  :root[data-theme="dovon"] [data-part="gallery"] :is(.relative, [data-part="photo"]) {
+    border-radius: 0;
+  }
+  :root[data-theme="dovon"] [data-part="thumbs"] {
+    --thumb-gap: 0px;
+    margin: 0;
+    padding: 0;
+    border-block: 1px solid var(--color-line);
+  }
+  :root[data-theme="dovon"] [data-part="thumbs"] button {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  :root[data-theme="dovon"] [data-part="thumbs"] button[aria-current] {
+    box-shadow: inset 0 0 0 2px var(--color-spot);
+  }
+  :root[data-theme="dovon"] [data-part="arrows"] {
+    padding-inline: 0;
+  }
+  :root[data-theme="dovon"] [data-part="arrows"] > button {
+    width: 44px;
+    height: 44px;
+    border-radius: 200px 0 0 200px;
+  }
+  :root[data-theme="dovon"] [data-part="arrows"] > button:first-child {
+    border-radius: 0 200px 200px 0;
+  }
+  :root[data-theme="dovon"] [data-part="panel"] {
+    padding: 48px var(--dovon-side) 24px;
+  }
+  :root[data-theme="dovon"] [data-part="panel"] h1 {
+    font-size: 40px;
+    line-height: 1;
+  }
+  :root[data-theme="dovon"] [data-part="price"] > span {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dovon"] :is(.dovon-scene, .dovon-story-photo) > img {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ── The shop's clip over a department's photo ───────────────────────────── */
+:root[data-theme="dovon"] .dovon-chapter-photo[data-video] {
+  position: relative;
+  aspect-ratio: 39 / 28;
+}
+@media (min-width: 1024px) {
+  :root[data-theme="dovon"] .dovon-chapter-photo[data-video] {
+    aspect-ratio: 1344 / 600;
+  }
+}
+
+/* ── The catalogue's cards as they are reached (set by useTurn) ──────────── */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dovon"] .dovon-card[data-turn="wait"] {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-60deg);
+  }
+  :root[data-theme="dovon"] .dovon-card[data-turn="in"] {
+    transition: opacity 0.6s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ── Last measures against the sample ────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-foot .dovon-feature {
+  background: none;
+}
+:root[data-theme="dovon"] .dovon-instock > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 12px;
+  background: #2dc36a;
+}
+@media (min-width: 1024px) {
+  :root[data-theme="dovon"] .dovon-trail {
+    margin-top: 0;
+  }
+  :root[data-theme="dovon"] .dovon-after .dovon-running {
+    padding-block: 64px;
+  }
+  :root[data-theme="dovon"] .dovon-after :is(.dovon-running-set, .dovon-running-set > span) {
+    gap: 40px;
+  }
+  :root[data-theme="dovon"] .dovon-after .dovon-running-set {
+    padding-right: 40px;
+  }
+  :root[data-theme="dovon"] .dovon-pairs .dovon-card-link {
+    min-height: 89px;
+  }
+  :root[data-theme="dovon"] .dovon-popular .dovon-card-link {
+    min-height: 106px;
+  }
+}
+
+/* ── Type, as measured on the live page at 1440 and 390 (2026-12-30) ─────── */
+/* Goods named in a line of other goods: body words, a small price. */
+:root[data-theme="dovon"] .dovon-more .dovon-price {
+  font-size: var(--t-small);
+}
+/* The catalogue's panels carry a larger line over the title. */
+:root[data-theme="dovon"] .dovon-foot .dovon-kicker {
+  font-size: 22px;
+}
+:root[data-theme="dovon"] .dovon-look-sum > span:last-child > span {
+  font-weight: 700;
+}
+:root[data-theme="dovon"] .dovon-foot-credit .dovon-language {
+  line-height: 1.6;
+}
+/* An option's name and its values, the quantity, the way to the seller. */
+:root[data-theme="dovon"] [data-part="options"] p {
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] [data-part="options"] button[aria-pressed] {
+  font-size: var(--t-body);
+}
+:root[data-theme="dovon"] :is([data-part="quantity"] input, .buy-box input) {
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+@media (max-width: 767px) {
+  :root[data-theme="dovon"] :is(.dovon-hero-ways, .dovon-terms-ways) .dovon-btn {
+    height: 45px;
+    font-size: 15.3px;
+  }
+}
+
+/* The cart page, the empty cart and the page that is not there: shared parts,
+   set in the sample's sizes (body words regular, sums included). */
+:root[data-theme="dovon"] [data-part="cart-top"] h1,
+:root[data-theme="dovon"] main .flex.flex-col > h1.mt-4,
+:root[data-theme="dovon"] main > .flex.items-center > h1.text-xl {
+  font-size: 32px;
+  line-height: 1;
+}
+:root[data-theme="dovon"] [data-part="cart-top"] ~ .flex.flex-col > p.mt-4 {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] [data-part="cart-top"] ~ .flex.flex-col > p.mt-1,
+:root[data-theme="dovon"] main .flex.flex-col > h1.mt-4 + p,
+:root[data-theme="dovon"] main > section.flex.flex-col > :is(h2.text-lg, p.text-sm) {
+  max-width: 34em;
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] main > section.flex.flex-col > h2.text-lg {
+  font-weight: 700;
+}
+:root[data-theme="dovon"] main .flex.flex-col > .mt-5 > a.inline-flex,
+:root[data-theme="dovon"] main > section.flex.flex-col > a.inline-flex,
+:root[data-theme="dovon"] [data-part="summary"] button.inline-flex {
+  height: 52px;
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+:root[data-theme="dovon"] [data-part="ask"] {
+  font-family: var(--font-head);
+  font-size: 15.3px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+:root[data-theme="dovon"] [data-part="line"] h3 {
+  font-size: var(--t-body);
+  line-height: 1.2;
+}
+:root[data-theme="dovon"] [data-part="line"] h3 ~ p {
+  font-size: var(--t-small);
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] [data-part="line"] .mt-2 > span.tabular-nums,
+:root[data-theme="dovon"] [data-part="line"] .mt-2 > span.tabular-nums > span {
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: var(--t-space);
+}
+:root[data-theme="dovon"] [data-part="line"] input {
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] [data-part="cart"] h2 {
+  font-size: var(--t-body);
+  letter-spacing: var(--t-space);
+}
+:root[data-theme="dovon"] [data-part="summary"] .items-baseline > span,
+:root[data-theme="dovon"] [data-part="summary"] .items-baseline > span > span {
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: var(--t-space);
+}
+:root[data-theme="dovon"] main .dovon-short {
+  font-size: var(--t-body);
+}
+@media (max-width: 1023px) {
+  /* A name of two lines stays clear of the round button. */
+  :root[data-theme="dovon"] .dovon-track .dovon-card:not([data-stepper]):not(:has(.dovon-facts)) .dovon-control {
+    bottom: 11px;
+  }
+  :root[data-theme="dovon"] .dovon-track .dovon-card:not([data-stepper]):not(:has(.dovon-facts)):has(.dovon-control) .dovon-name {
+    padding-right: 48px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* The sample stacks the page here and sets 50; two columns hold 40. */
+  :root[data-theme="dovon"] [data-part="panel"] h1 {
+    font-size: 40px;
+    line-height: 1;
+  }
+}
+@media (min-width: 768px) {
+  :root[data-theme="dovon"] {
+    --t-body: 18px;
+    --t-small: 15.3px;
+    --t-tiny: 13.5px;
+    --t-space: -0.54px;
+  }
+  :root[data-theme="dovon"] .dovon-title {
+    font-size: 32px;
+  }
+  :root[data-theme="dovon"] .dovon-title--l {
+    font-size: 64px;
+  }
+  :root[data-theme="dovon"] .dovon-line {
+    font-size: 80px;
+  }
+  :root[data-theme="dovon"] .dovon-line[data-size="m"] {
+    font-size: 60px;
+  }
+  :root[data-theme="dovon"] .dovon-line[data-size="s"] {
+    font-size: 40px;
+  }
+  :root[data-theme="dovon"]:has(.dovon-head) main h1 {
+    font-size: 40px;
+  }
+  :root[data-theme="dovon"] .dovon-terms-line {
+    font-size: 27px;
+  }
+  :root[data-theme="dovon"] .dovon-name {
+    font-size: 17px;
+  }
+  :root[data-theme="dovon"] .dovon-price {
+    font-size: 13.5px;
+  }
+  :root[data-theme="dovon"] .dovon-running-word {
+    font-size: 120px;
+  }
+  :root[data-theme="dovon"] .dovon-offer-figure {
+    font-size: 120px;
+  }
+  :root[data-theme="dovon"] .dovon-cart-top > h1 {
+    font-size: 40px;
+  }
+  :root[data-theme="dovon"] .dovon-band > p {
+    font-size: 22.5px;
+    letter-spacing: -0.03em;
+  }
+  :root[data-theme="dovon"] .dovon-after .dovon-running-word {
+    font-size: 60px;
+  }
+  :root[data-theme="dovon"] .dovon-label {
+    font-size: 13.5px;
+  }
+  :root[data-theme="dovon"] .dovon-department-name {
+    font-size: 20px;
+  }
+  :root[data-theme="dovon"] .dovon-foot .dovon-kicker {
+    font-size: 22.1px;
+  }
+  :root[data-theme="dovon"] .dovon-drawer-title {
+    font-size: 22.1px;
+  }
+  :root[data-theme="dovon"] .dovon-look-rows > li::before {
+    font-size: 27px;
+  }
+  :root[data-theme="dovon"] [data-part="cart-top"] h1,
+  :root[data-theme="dovon"] main .flex.flex-col > h1.mt-4,
+  :root[data-theme="dovon"] main > .flex.items-center > h1.text-xl {
+    font-size: 40px;
+  }
+  :root[data-theme="dovon"] [data-part="cart-top"] ~ .flex.flex-col > p.mt-4 {
+    font-size: 22.5px;
+  }
+}

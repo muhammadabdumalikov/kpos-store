@@ -56,12 +56,18 @@ export interface StoreProduct {
   popular?: boolean;
   /** Kilocalories in one portion, approximate; dishes only. Older backends omit it. */
   kcal?: number | null;
+  /** The maker's name, for the catalogue's filters; older backends omit it. */
+  brand?: string | null;
+  /** The shop's own words to filter by ("Quruq teri"); older backends omit them. */
+  tags?: string[] | null;
   /**
    * Stock per size (OLCHAM-QOLDIQ.md): each size is a product id of its own to
    * put in the cart, with its stock and price. `quantity` is then all of them
    * together and `priceOut` the lowest. Null or absent on an ordinary product.
    */
   variants?: StoreVariant[] | null;
+  /** The product's own page content, read through lib/product-page; older backends omit it. */
+  page?: unknown;
 }
 
 /** One size/colour of a product with stock per size. */
@@ -157,6 +163,10 @@ export interface StoreCategory {
   id: string;
   name: string;
   image: string | null;
+  /** A wide picture for the category's own page; without it `image` stands there. Older backends omit it. */
+  banner?: string | null;
+  /** The category's words, plain text; older backends omit them. */
+  description?: string | null;
 }
 
 export async function getStoreCategories(
@@ -242,6 +252,12 @@ export interface StoreInfo {
   /** Shown in place of the cover on phones; null or absent = the cover there too. */
   coverPhone?: string | null;
   coverPhoneSize?: { width: number; height: number } | null;
+  /** A short silent clip (mp4) some themes play over the cover or a wide picture;
+   *  the picture stays under it (app/components/soha/ShopVideo). Older backends omit it. */
+  coverVideo?: string | null;
+  /** Never from the backend: the theme's sample pictures, put here by this app in the
+   *  owner's preview only (lib/theme-samples); read them through lib/sample-place. */
+  samples?: { empty: boolean; places: Record<string, string>; sections?: Record<string, object> } | null;
   /** One line under the name, up to 140 characters. */
   tagline?: string | null;
   /** `instagram` and `telegram` are bare usernames, no "@" and no URL. */
@@ -268,6 +284,14 @@ export interface StoreInfo {
   points?: { maxPercent: number } | null;
   /** The shop has a promo code that works now. Absent on an older backend. */
   promo?: boolean;
+  /** What the owner put in the theme's sections, by section; read one with `sectionOf`
+   *  (lib/theme-sections). Null for a theme that has none; older backends omit it. */
+  sections?: Record<string, object> | null;
+  /** So'm for one US dollar, the Central Bank's, where the owner shows prices in dollars too.
+   *  Null or absent: no rate, so no dollars. Never a guess. */
+  usdRate?: number | null;
+  /** The day that rate is for, YYYY-MM-DD. */
+  usdRateDate?: string | null;
 }
 
 export interface StoreTracking {
@@ -288,14 +312,35 @@ export async function getStoreInfo(slug?: string | null): Promise<StoreInfo> {
   return res.json();
 }
 
+/**
+ * The sections as saved this minute for `theme`, which may not be the shop's
+ * current one: for the owner's preview only, so it is never cached. Null when
+ * it cannot be told (an older backend).
+ */
+export async function getStoreSections(slug: string | null | undefined, theme: string): Promise<Record<string, object> | null> {
+  const params = withStore(new URLSearchParams({ theme }), slug);
+  try {
+    const res = await fetch(`${STORE_API_URL}/store/sections?${params.toString()}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const data: unknown = await res.json();
+    return data && typeof data === "object" && !Array.isArray(data) ? (data as Record<string, object>) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** A banner at the top of the home page (Settings → Online store → Banners). */
 export interface StoreBanner {
   id: string;
   image: string;
+  /** In place of it up to 768px; older backends omit it. */
+  imagePhone?: string | null;
   title: string | null;
   subtitle: string | null;
   buttonLabel: string | null;
   link: { type: "none" | "product" | "category" | "url"; value: string | null };
+  /** The last day it shows (YYYY-MM-DD, inclusive, Tashkent); null = no end. Older backends omit it. */
+  endsOn?: string | null;
 }
 
 /**

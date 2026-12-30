@@ -1,0 +1,86 @@
+/* Libos's sign-up banner (looks/libos-signup.tsx): Blum's sizes and steps
+   (459, 769, 1025 and 1681 px), measured on its live page 2026-12-30. The side
+   shade and the paler field are ours: the words must be read over any photo. */
+.libos-signup {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  padding: 35px var(--libos-edge) 63px;
+  background: #1c1c1c;
+  color: #fff;
+}
+.libos-signup-photo { position: absolute; inset: 0; overflow: clip; }
+.libos-signup-photo img { width: 100%; height: 100%; object-fit: cover; }
+.libos-signup-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#10101000, #1010104d), linear-gradient(#10101052, #10101052);
+}
+.libos-signup-in { position: relative; width: 100%; }
+.libos-signup-in > p { max-width: 650px; margin-top: 7px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+.libos-signup form { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+.libos-signup input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #1010101f;
+  border-radius: 0;
+  background: #fff;
+  color: #101010;
+  font-size: 16px; /* less, and an iPhone zooms the page in */
+  line-height: 21px;
+  outline: none;
+}
+.libos-signup input::placeholder { color: #5c5c5c; opacity: 1; }
+.libos-signup input:focus-visible { box-shadow: 0 0 0 2px #101010, 0 0 0 4px #fff; }
+.libos-signup input[aria-invalid] { border-color: var(--color-error-600); }
+.libos-signup .libos-btn { min-height: 44px; }
+.libos-signup .libos-btn[aria-disabled] { cursor: progress; }
+.libos-signup-in > .libos-signup-said { margin-top: 12px; font-weight: 700; }
+.libos-signup-said:empty { display: none; }
+/* In the free space at the foot, so that the banner keeps the sample's height. */
+.libos-signup > small { position: absolute; inset: auto var(--libos-edge) 14px; font-size: 12px; line-height: 18px; }
+@media (min-width: 459px) {
+  .libos-signup { min-height: 50vh; }
+  .libos-signup .libos-h2 { font-size: 42.5px; }
+  .libos-signup form { flex-direction: row; }
+  .libos-signup .libos-btn { flex-shrink: 0; min-height: 56px; }
+}
+@media (min-width: 769px) {
+  .libos-signup-photo::after { background: linear-gradient(#10101000, #1010104d), linear-gradient(90deg, #10101052, #10101033 50%, #10101000 85%); }
+  .libos-signup { padding-block: 52.5px 84px; }
+  .libos-signup-in { width: 66.667%; }
+  .libos-signup-in > p { margin-top: 10.5px; }
+  .libos-signup form { width: 62.5%; min-width: 400px; }
+  .libos-signup input { height: 56px; background: #ffffffd1; font-size: 14px; }
+  .libos-signup input:focus { background: #fff; }
+  .libos-signup > small { bottom: 26px; }
+}
+@media (min-width: 1025px) {
+  .libos-signup { padding-block: 70px 98px; }
+  .libos-signup-in > p { margin-top: 14px; }
+}
+@media (min-width: 1681px) {
+  .libos-signup { padding-block: 87.5px 122.5px; }
+  .libos-signup-in > p { margin-top: 17.5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .libos-signup :is(h2, p, form) { transition: opacity .6s, transform .6s; }
+  .libos-signup > div > p { transition-delay: .15s; }
+  .libos-signup form { transition-delay: .3s; }
+  .libos-signup[data-reveal]:not([data-seen]) :is(h2, p, form) { opacity: 0; transform: translateY(24px); }
+  /* The photo drifts behind the words as the page moves. */
+  @supports (animation-timeline: view()) {
+    .libos-signup { view-timeline: --libos-signup; }
+    .libos-signup-photo img { animation: libos-drift linear both; animation-timeline: --libos-signup; }
+  }
+}
+@keyframes libos-drift {
+  from { transform: translateY(-15%) scale(1.3); }
+  to { transform: translateY(15%) scale(1.3); }
+}
+@media (min-width: 1681px) {
+  .libos-signup .libos-h2 { font-size: 50.04px; }
+}

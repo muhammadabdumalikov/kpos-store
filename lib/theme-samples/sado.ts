@@ -1,0 +1,46 @@
+import type { ThemeSample } from "../theme-samples";
+
+// The last six goods are photographed for the home page's slides, feature and
+// mosaic (STAGED in looks/sado.tsx); everything before them is a packshot.
+export const sado: ThemeSample = {
+  cover: "cover.webp",
+  coverVideo: "clip.mp4",
+  categories: [
+    { name: "Quloqchinlar", photo: "bolim-quloqchin.webp" },
+    { name: "Simsiz quloqchinlar", photo: "bolim-simsiz.webp" },
+    { name: "Maxsus toʻplam", photo: "bolim-toplam.webp" },
+    { name: "Kolonkalar", photo: "bolim-kolonka.webp" },
+    { name: "Aksessuarlar", photo: "bolim-aksessuar.webp" },
+  ],
+  products: [
+    { name: "Simsiz quloqchin, koʻk charm", price: 3_790_000, in: 0, photos: ["kok-1.webp", "kok-2.webp"] },
+    { name: "Sport quloqchini, yashil shisha", price: 4_390_000, in: 1, photos: ["yashil-1.webp", "yashil-2.webp", "yashil-4.webp"] },
+    { name: "Oʻyin quloqchini, oq", price: 5_690_000, in: 0, photos: ["oq-1.webp", "oq-2.webp"], isNew: true },
+    { name: "Simsiz quloqchin, toshbaqa rang", price: 3_150_000, in: 1, photos: ["toshbaqa-1.webp", "toshbaqa-2.webp", "toshbaqa-3.webp"] },
+    { name: "Katta quloqchin, qora charm", price: 3_790_000, in: 0, photos: ["qora-1.webp", "kat-qora-2.webp"] },
+    { name: "Katta quloqchin, jigarrang charm", price: 3_790_000, in: 0, photos: ["jigar-1.webp", "jigar-2.webp"] },
+    { name: "Quloqchin yostiqchasi, qora", price: 490_000, in: 4, photos: ["yostiq-qora.webp"] },
+    { name: "Quloqchin yostiqchasi, jigarrang", price: 490_000, in: 4, photos: ["yostiq-jigar.webp"] },
+    { name: "Simsiz quloqchin, jigarrang mato", price: 3_790_000, in: 0, photos: ["mh-1.webp", "mh-2.webp", "mh-3.webp", "mh-4.webp", "mh-5.webp", "mh-6.webp", "mh-7.webp", "mh-8.webp", "mh-9.webp", "mh-10.webp"], about: "Bu namuna matni: shu yerda mahsulotingizni oʻzingiz taʼriflaysiz.\nMateriali: charm va metall\nUlanishi: simsiz" },
+    { name: "Shovqin toʻsuvchi quloqchin", price: 6_290_000, in: 0, photos: ["jigar-b.webp", "jigar-2.webp"] },
+    { name: "Klub quloqchini", price: 3_790_000, in: 2, photos: ["psg-1.webp", "psg-2.webp"] },
+    { name: "Uy kolonkasi", price: 10_190_000, in: 3, photos: ["bolim-kolonka.webp"] },
+    { name: "Simsiz quvvatlagich", price: 890_000, in: 4, photos: ["bolim-aksessuar.webp"] },
+    { name: "Simsiz quloqchin, kumush", price: 3_790_000, in: 0, photos: ["kat-kumush-1.webp", "kat-kumush-2.webp"], isNew: true },
+    { name: "Simsiz quloqchin, toʻq kulrang", price: 3_790_000, in: 0, photos: ["kat-kulrang-1.webp", "kat-kulrang-2.webp"] },
+    { name: "Simsiz quloqchin, qora", price: 3_790_000, in: 0, photos: ["kat-qoramh-1.webp", "kat-qoramh-2.webp"] },
+    { name: "Simsiz quloqchin, oq", price: 3_790_000, in: 0, photos: ["kat-oq-1.webp", "kat-oq-2.webp"] },
+    { name: "Simsiz quloqchin, toʻq qizil", price: 3_790_000, in: 0, photos: ["kat-qizil-1.webp", "kat-qizil-2.webp"] },
+    { name: "Shovqin toʻsuvchi quloqchin, qora", price: 6_290_000, in: 0, photos: ["kat-mw65q-1.webp", "kat-mw65q-2.webp"] },
+    { name: "Shovqin toʻsuvchi quloqchin, kumush", price: 6_290_000, in: 0, photos: ["kat-mw65s-1.webp"] },
+    { name: "Shovqin toʻsuvchi quloqchin, maxsus", price: 6_290_000, in: 2, photos: ["kat-mw65a-1.webp", "kat-mw65a-2.webp"] },
+    { name: "Yangi avlod quloqchini", price: 6_290_000, in: 2, photos: ["kat-keng.webp", "kat-mw65s-1.webp"], popular: true },
+    { name: "Qora sport quloqchini", price: 4_390_000, in: 1, photos: ["hero-2.webp"] },
+    { name: "Yoʻl uchun koʻk quloqchin", price: 6_290_000, in: 0, photos: ["hero-3.webp", "kok-1.webp"] },
+    { name: "Yangi avlod tovushi", price: 4_390_000, in: 1, photos: ["telefon-bilan.webp"] },
+    { name: "Sport quloqchini", price: 4_390_000, in: 1, photos: ["mozaika-2.webp"] },
+    { name: "Aksessuarlar toʻplami", price: 890_000, in: 4, photos: ["mozaika-3.webp"] },
+    { name: "Charm quloqchin va taglik", price: 3_990_000, in: 0, photos: ["mozaika-4.webp"] },
+  ],
+  places: { catalog: "catalog.webp", clip: "clip-poster.webp", "poster-1": "poster-1.webp", "poster-2": "poster-2.webp", "poster-3": "poster-3.webp" },
+};

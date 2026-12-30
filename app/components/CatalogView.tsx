@@ -2,7 +2,7 @@
 
 import Link from "@/app/components/ShopLink";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useTransition } from "react";
+import { Fragment, useEffect, useRef, useTransition } from "react";
 import { usePreviewHref, useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useCatalogPages } from "@/hooks/useCatalogPages";
 import { useCategoryNames } from "@/hooks/useCategoryNames";
@@ -15,6 +15,8 @@ import { StatePanel, pillSecondary } from "./StatePanel";
 import { BoxIcon, CloudOffIcon, SearchIcon } from "./icons/ShopIcons";
 import { sohaGrid } from "./soha/classes";
 import { JuftTools } from "./soha/looks/juft-catalog";
+import type { StoreInfo } from "@/lib/store-api";
+import { pagesOf, type CategoryAbout } from "./soha/looks/chrome";
 import { themedGrid, themedTitle } from "./themes/classes";
 
 export type { CatalogProduct };
@@ -41,7 +43,13 @@ export function CatalogView({
   query,
   sale = false,
   failed,
+  info,
+  about,
+  numbered,
 }: {
+  /** For a theme with parts of its own here. */
+  info?: StoreInfo | null;
+  about?: CategoryAbout | null;
   categories: { id: string; name: string }[];
   /** The first page, as the server rendered it. */
   products: CatalogProduct[];
@@ -56,6 +64,8 @@ export function CatalogView({
   /** Only marked-down products: a chip of its own while they are listed. */
   sale?: boolean;
   failed: boolean;
+  /** The page on screen and how many there are, for a look with numbered pages. */
+  numbered?: { page: number; pages: number } | null;
 }) {
   const { t } = useTranslations();
   const categories = useCategoryNames(givenCategories);
@@ -63,8 +73,9 @@ export function CatalogView({
   const keep = usePreviewHref();
   const soha = useSohaLook();
   const [pending, startTransition] = useTransition();
+  const { CatalogTop, CatalogTools, CatalogBody, CatalogPager, CatalogFoot } = pagesOf(soha);
 
-  const go: Go = (next) => {
+  const hrefOf = (next: Parameters<Go>[0], page = 1) => {
     const c = next.category ?? category;
     const s = next.sort ?? sort;
     const q = next.q ?? query;
@@ -74,9 +85,11 @@ export function CatalogView({
     if (s && s !== DEFAULT_SORT) p.set("sort", s);
     if (q) p.set("q", q);
     if (d) p.set("sale", "1");
+    if (page > 1) p.set("page", String(page));
     const qs = p.toString();
-    startTransition(() => router.push(keep(qs ? `/catalog?${qs}` : "/catalog"), { scroll: false }));
+    return qs ? `/catalog?${qs}` : "/catalog";
   };
+  const go: Go = (next) => startTransition(() => router.push(keep(hrefOf(next)), { scroll: false }));
 
   const categoryName = category ? categories.find((c) => c.id === category)?.name : undefined;
   const heading = query
@@ -111,45 +124,98 @@ export function CatalogView({
     );
   }
 
+  const results = (
+    <CatalogResults
+      // A new query (chip, sort, search, Back to another one) is a new list.
+      key={`${requestCategory}|${sort}|${query}|${sale}|${numbered?.page ?? 1}`}
+      page={numbered?.page}
+      initialProducts={initialProducts}
+      initialTotal={initialTotal}
+      category={category}
+      requestCategory={requestCategory}
+      sort={sort}
+      query={query}
+      sale={sale}
+      pending={pending}
+      go={go}
+    />
+  );
+
   return (
     // `catalog-…`: a theme may lay these out itself (Qator).
     <div className="catalog-page pt-2 lg:pt-8">
       {soha?.rows && <Crumbs category={category ? (categoryName ?? null) : null} />}
       {/* Phone: the active chip (or the search field) already says what is
           listed, so the title is for assistive tech only. */}
+      {CatalogTop ? (
+        <CatalogTop
+          heading={heading}
+          categories={categories}
+          category={categories.find((c) => c.id === category) ?? null}
+          query={query}
+          total={initialTotal}
+          products={initialProducts}
+          go={go}
+          about={about}
+          info={info}
+        />
+      ) : (
       <h1
         className={`catalog-title sr-only line-clamp-2 min-w-0 break-words font-extrabold tracking-[-0.02em] text-gray-900 dark:text-white lg:not-sr-only lg:text-[32px] lg:leading-10 ${themedTitle} jurnal:lg:text-[44px] jurnal:lg:leading-[48px]`}
       >
         {heading}
       </h1>
-
-      {soha?.drop ? (
-        <JuftTools heading={heading} categories={categories} category={category} sale={sale} query={query} sort={sort} total={initialTotal} go={go} />
-      ) : (
-        chips.length > 0 && (
-          <div className="catalog-tabs lg:mt-3">
-            <CategoryChips
-              categories={chips}
-              current={sale ? SALE_CHIP : category}
-              onSelect={(id) => id !== SALE_CHIP && go({ category: id, sale: false })}
-            />
-          </div>
-        )
       )}
 
-      <CatalogResults
-        // A new query (chip, sort, search, Back to another one) is a new list.
-        key={`${requestCategory}|${sort}|${query}|${sale}`}
-        initialProducts={initialProducts}
-        initialTotal={initialTotal}
-        category={category}
-        requestCategory={requestCategory}
-        sort={sort}
-        query={query}
-        sale={sale}
-        pending={pending}
-        go={go}
-      />
+      {/* Outside the results, so a panel in it stays open while they change. */}
+      {CatalogTools && (
+        <CatalogTools
+          categories={categories}
+          category={category}
+          sort={sort}
+          query={query}
+          total={initialTotal}
+          pending={pending}
+          go={go}
+        />
+      )}
+
+      {soha?.drop && (
+        <JuftTools heading={heading} categories={categories} category={category} sale={sale} query={query} sort={sort} total={initialTotal} go={go} />
+      )}
+
+      {!soha?.drop && !CatalogTools && !CatalogBody && chips.length > 0 && (
+        <div className="catalog-tabs lg:mt-3">
+          <CategoryChips
+            categories={chips}
+            current={sale ? SALE_CHIP : category}
+            onSelect={(id) => id !== SALE_CHIP && go({ category: id, sale: false })}
+          />
+        </div>
+      )}
+
+      {CatalogBody ? (
+        <CatalogBody
+          key={`${requestCategory}|${query}|${sale}`}
+          categories={categories}
+          category={category}
+          requestCategory={requestCategory}
+          sort={sort}
+          query={query}
+          total={initialTotal}
+          products={initialProducts}
+          pending={pending}
+          info={info}
+        >
+          {results}
+        </CatalogBody>
+      ) : (
+        results
+      )}
+
+      {CatalogPager && numbered && numbered.pages > 1 && <CatalogPager {...numbered} hrefOf={(n) => hrefOf({}, n)} />}
+
+      {CatalogFoot && <CatalogFoot category={category} products={initialProducts} info={info} />}
     </div>
   );
 }
@@ -186,6 +252,7 @@ function CatalogResults({
   sort,
   query,
   sale,
+  page,
   pending,
   go,
 }: {
@@ -196,12 +263,14 @@ function CatalogResults({
   sort: SortValue;
   query: string;
   sale: boolean;
+  page?: number;
   pending: boolean;
   go: Go;
 }) {
   const { t } = useTranslations();
   const theme = useStoreTheme();
   const soha = useSohaLook();
+  const { CatalogTools, CatalogBody, CatalogTile, CatalogMore, gridOptions } = pagesOf(soha);
   const { products, total, done, status, loadMore } = useCatalogPages({
     initialProducts,
     initialTotal,
@@ -209,6 +278,7 @@ function CatalogResults({
     sort,
     query,
     sale,
+    page,
   });
 
   let empty: React.ReactNode = null;
@@ -251,8 +321,8 @@ function CatalogResults({
 
   return (
     <>
-      {products.length > 0 && !soha?.drop && (
-        <div className="catalog-tools mt-2 flex items-center justify-between gap-3">
+      {products.length > 0 && !soha?.drop && !CatalogTools && !CatalogBody && (
+        <div data-part="tools" className="catalog-tools mt-2 flex items-center justify-between gap-3">
           <p className="catalog-count text-[14px] font-medium tabular-nums text-gray-500 dark:text-gray-400" aria-live="polite">
             {t("catalog.count").replace("{count}", String(total))}
           </p>
@@ -270,6 +340,7 @@ function CatalogResults({
         {empty ?? (
           <>
             <div
+              data-part="grid"
               className={
                 soha
                   ? `${sohaGrid(soha)}`
@@ -278,9 +349,9 @@ function CatalogResults({
                   : `${themedGrid(theme)} ${theme === "afisha" ? "border-t" : ""}`
               }
             >
-              {products.map((p) => (
+              {products.map((p, i) => (
+                <Fragment key={p.id}>
                 <ProductCard
-                  key={p.id}
                   id={p.id}
                   name={p.name}
                   price={p.price}
@@ -296,8 +367,10 @@ function CatalogResults({
                   oldPrice={p.oldPrice}
                   isNew={p.isNew}
                   popular={p.popular}
-                  optionValues={soha?.drop ? p.values : undefined}
+                  optionValues={soha?.drop || gridOptions ? p.values : undefined}
                 />
+                {i === 3 && CatalogTile && !query && products.length >= 7 && <CatalogTile category={category} products={products} />}
+                </Fragment>
               ))}
               {status === "loading" &&
                 Array.from(
@@ -318,7 +391,10 @@ function CatalogResults({
                 </button>
               </div>
             )}
-            {!done && status === "idle" && <LoadMoreSentinel onVisible={loadMore} />}
+            {!done && status === "idle" && !CatalogMore && <LoadMoreSentinel onVisible={loadMore} />}
+            {!done && status !== "error" && CatalogMore && (
+              <CatalogMore shown={products.length} total={total} loading={status === "loading"} onMore={loadMore} />
+            )}
           </>
         )}
       </section>

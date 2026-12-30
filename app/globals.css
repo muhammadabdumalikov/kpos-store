@@ -7,13 +7,32 @@
 @import "./soha/usta.css";
 @import "./soha/guldasta.css";
 @import "./soha/mayin.css";
+@import "./soha/shabnam.css";
+@import "./soha/shabnam-cart.css";
+@import "./soha/shabnam-katalog.css";
+@import "./soha/shabnam-search.css";
+@import "./soha/shabnam-catalog.css";
+@import "./soha/shabnam-product-page.css";
+@import "./soha/shabnam-showcase.css";
+@import "./soha/shabnam-sets.css";
+@import "./soha/shabnam-type.css";
+@import "./soha/shabnam-ranglar.css";
 @import "./soha/oynoqi.css";
 @import "./soha/texno.css";
+@import "./soha/sado.css";
 @import "./soha/rozgor.css";
 @import "./soha/kitob.css";
 @import "./soha/marafon.css";
+@import "./soha/dovon.css";
+@import "./soha/dovon-product.css";
+@import "./soha/dovon-filtr.css";
+@import "./soha/dovon-sections.css";
 @import "./soha/tuhfa.css";
 @import "./soha/uy.css";
+@import "./soha/chinni.css";
+@import "./soha/chinni-catalog.css";
+@import "./soha/chinni-product.css";
+@import "./soha/chinni-shop.css";
 @import "./soha/garaj.css";
 @import "./soha/daftar.css";
 @import "./soha/butik.css";
@@ -25,6 +44,8 @@
 @import "./soha/rasta.css";
 @import "./soha/qator.css";
 @import "./soha/juft.css";
+@import "./soha/lavha.css";
+@import "./soha/libos.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,0 +1,671 @@
+/* Dovon's home sections with the owner's content (looks/dovon-sections.tsx),
+   measured on the Taiga demo at 1440, 1280 and 390 (2026-12-30). After dovon.css. */
+:root[data-theme="dovon"] .dovon-say {
+  margin-top: 12px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+:root[data-theme="dovon"] .dovon-say > p + p {
+  margin-top: 0.8em;
+}
+:root[data-theme="dovon"] .dovon-sample {
+  margin-top: 16px;
+  font-size: var(--t-tiny);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+/* ── Dots on a picture: placed by its own edges, so it is never cropped ──── */
+:root[data-theme="dovon"] .dovon-dotted {
+  position: relative;
+}
+:root[data-theme="dovon"] .dovon-dotted > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Holds its place until it loads; then its own proportions count. */
+  aspect-ratio: auto 1 / 1;
+  border-radius: 12px;
+}
+:root[data-theme="dovon"] .dovon-point {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  place-items: center;
+  border-radius: 50%;
+}
+:root[data-theme="dovon"] .dovon-point .dovon-dot {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+:root[data-theme="dovon"] .dovon-point-label {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  padding: 3px 10px;
+  border-radius: 200px;
+  background: #2b2b2bb3;
+  font-family: var(--font-head);
+  font-size: var(--t-tiny);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #fff;
+  transform: translateY(-50%);
+}
+:root[data-theme="dovon"] .dovon-point[data-side="left"] .dovon-point-label {
+  right: calc(100% + 6px);
+  left: auto;
+}
+/* A dot by the edge of a phone's picture: its ring must not widen the page. */
+:root[data-theme="dovon"] main:has(.dovon-point) {
+  overflow-x: clip;
+}
+@media (hover: hover) {
+  :root[data-theme="dovon"] :is(button, a).dovon-point:hover .dovon-dot {
+    box-shadow: 0 0 0 3px var(--color-spot);
+  }
+}
+
+/* ── A product's features and their window ───────────────────────────────── */
+:root[data-theme="dovon"] .dovon-feature--own {
+  position: relative;
+}
+:root[data-theme="dovon"] .dovon-feature--own .dovon-feature-photo {
+  aspect-ratio: auto;
+  padding: 24px 0 0;
+}
+:root[data-theme="dovon"] .dovon-points {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  overscroll-behavior: contain;
+}
+:root[data-theme="dovon"] .dovon-points[open] {
+  display: grid;
+  place-items: center;
+}
+:root[data-theme="dovon"]:has(.dovon-points[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+:root[data-theme="dovon"] .dovon-points::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+:root[data-theme="dovon"] .dovon-points-panel {
+  position: relative;
+  width: calc(100vw - 40px);
+  height: 80dvh;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  color: #111;
+}
+:root[data-theme="dovon"] .dovon-points-panel > ul {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+:root[data-theme="dovon"] .dovon-points-panel li {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+:root[data-theme="dovon"] .dovon-points-panel li > img {
+  width: 100%;
+  flex-shrink: 0;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+:root[data-theme="dovon"] .dovon-points-words {
+  padding: 20px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  outline-offset: -4px;
+}
+:root[data-theme="dovon"] .dovon-points-panel li[data-plain] .dovon-points-words {
+  padding-right: 80px;
+}
+:root[data-theme="dovon"] .dovon-points-words .dovon-title {
+  color: #111;
+}
+:root[data-theme="dovon"] .dovon-points-words > p {
+  margin-top: 12px;
+}
+:root[data-theme="dovon"] .dovon-points-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+}
+:root[data-theme="dovon"] .dovon-points-arrow {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  place-items: center;
+  border-radius: 200px 0 0 200px;
+  background: var(--color-spot);
+  color: #2b2b2b;
+}
+:root[data-theme="dovon"] .dovon-points-arrow[data-side="back"] {
+  right: auto;
+  left: 0;
+  border-radius: 0 200px 200px 0;
+}
+
+/* ── Customers' words ────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-voices {
+  padding-top: 24px;
+}
+:root[data-theme="dovon"] .dovon-voices .dovon-track {
+  grid-auto-columns: 100%;
+}
+:root[data-theme="dovon"] .dovon-voice {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--color-panel);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+:root[data-theme="dovon"] .dovon-stars svg {
+  width: 18px;
+  height: 22px;
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 1.2;
+}
+:root[data-theme="dovon"] .dovon-stars svg[data-on] {
+  fill: #ffd020;
+  stroke: none;
+}
+:root[data-theme="dovon"] .dovon-voice-title {
+  margin-bottom: 16px;
+  font-family: var(--font-head);
+  font-size: 18.7px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:root[data-theme="dovon"] .dovon-voice blockquote {
+  margin-bottom: 24px;
+  letter-spacing: -0.03em;
+}
+:root[data-theme="dovon"] .dovon-voice blockquote p + p {
+  margin-top: 0.6em;
+}
+:root[data-theme="dovon"] .dovon-voice figcaption {
+  display: grid;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme="dovon"] .dovon-who {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+:root[data-theme="dovon"] .dovon-who > p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-who > p > span {
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-face {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-page);
+  object-fit: cover;
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-spot);
+}
+:root[data-theme="dovon"] .dovon-reviewed {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 8px;
+}
+:root[data-theme="dovon"] .dovon-reviewed-one {
+  position: relative;
+  display: grid;
+  min-height: 64px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--color-page);
+}
+:root[data-theme="dovon"] .dovon-reviewed-one > :is(img, .dovon-noimg) {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+:root[data-theme="dovon"] .dovon-noimg {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-reviewed-one small {
+  display: block;
+  font-size: 10.4px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+/* More goods behind the first: their edges show over it. */
+:root[data-theme="dovon"] .dovon-reviewed[data-more]::before {
+  content: "";
+  position: absolute;
+  inset: -6px 9px auto;
+  height: 30px;
+  border-radius: 12px;
+  background: #313131;
+}
+:root[data-theme="dovon"] .dovon-reviewed[data-more] .dovon-reviewed-one {
+  padding-right: 56px;
+}
+:root[data-theme="dovon"] .dovon-reviewed > button {
+  position: absolute;
+  top: 10px;
+  right: 2px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: var(--t-tiny);
+  font-weight: 700;
+}
+:root[data-theme="dovon"] .dovon-reviewed > button > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* ── The owner's set ─────────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-set .dovon-look-rows > li::before {
+  z-index: 2;
+}
+:root[data-theme="dovon"] .dovon-set-row {
+  display: grid;
+  min-height: 80px;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+  border-radius: 12px;
+  background: var(--color-card);
+  transition: box-shadow 0.16s ease-in-out;
+}
+:root[data-theme="dovon"] .dovon-look-rows > li[data-lit] .dovon-set-row {
+  box-shadow: 0 0 0 2px var(--color-spot);
+}
+:root[data-theme="dovon"] .dovon-set-row > :is(img, .dovon-noimg) {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+:root[data-theme="dovon"] .dovon-set-row b {
+  font-family: var(--font-head);
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+:root[data-theme="dovon"] .dovon-set-price {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+:root[data-theme="dovon"] .dovon-set .dovon-look-panel {
+  margin-top: 36px;
+  padding: 32px 24px 24px;
+}
+:root[data-theme="dovon"] :is(.dovon-set-pick, .dovon-set .dovon-sample) {
+  margin-top: 12px;
+  font-size: var(--t-tiny);
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ── The end of a sale ───────────────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-offer-less {
+  display: block;
+  color: #b32600;
+}
+:root[data-theme="dovon"] .dovon-offer .dovon-sample {
+  margin: -8px 0 20px;
+  text-align: center;
+  color: #2b2b2b;
+}
+:root[data-theme="dovon"] .dovon-clock {
+  width: 100%;
+  max-width: 350px;
+  visibility: hidden;
+}
+:root[data-theme="dovon"] .dovon-clock[data-ready] {
+  visibility: visible;
+}
+:root[data-theme="dovon"] .dovon-clock > div {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-clock b {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: #e04a00;
+}
+:root[data-theme="dovon"] .dovon-clock > div > :first-child b {
+  color: #e85d00;
+}
+:root[data-theme="dovon"] .dovon-clock > div > :last-child b {
+  color: #d3170a;
+}
+:root[data-theme="dovon"] .dovon-clock small {
+  display: block;
+  font-size: var(--t-tiny);
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b1a00;
+}
+
+/* ── A department's words and its clip ───────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-chapter-head .dovon-kicker {
+  margin-bottom: 6px;
+  font-size: 18.7px;
+}
+:root[data-theme="dovon"] .dovon-chapter-head .dovon-say {
+  max-width: 672px;
+}
+:root[data-theme="dovon"] .dovon-chapter-head .dovon-link {
+  margin-block: -4px -8px;
+}
+:root[data-theme="dovon"] .dovon-chapter-head .dovon-sample {
+  margin-top: 8px;
+}
+
+/* ── People who tried the goods ──────────────────────────────────────────── */
+:root[data-theme="dovon"] .dovon-experts {
+  padding-top: 56px;
+  text-align: center;
+}
+:root[data-theme="dovon"] .dovon-experts > .dovon-say {
+  max-width: 941px;
+  margin-inline: auto;
+}
+:root[data-theme="dovon"] .dovon-experts > ul {
+  display: grid;
+  max-width: 1160px;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 20px;
+  margin: 40px auto 0;
+}
+:root[data-theme="dovon"] .dovon-experts li {
+  min-width: 0;
+}
+:root[data-theme="dovon"] .dovon-experts .dovon-face {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--color-panel);
+  font-size: 64px;
+}
+:root[data-theme="dovon"] .dovon-experts h3 {
+  margin-top: 16px;
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dovon"] .dovon-experts li > p {
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+:root[data-theme="dovon"] .dovon-experts li > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+:root[data-theme="dovon"] .dovon-experts li > div > * {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+:root[data-theme="dovon"] .dovon-experts li > div > a:hover {
+  color: var(--color-spot);
+}
+
+@media (min-width: 640px) {
+  :root[data-theme="dovon"] .dovon-point-label {
+    display: block;
+  }
+  :root[data-theme="dovon"] .dovon-set {
+    align-items: center;
+  }
+}
+@media (min-width: 768px) {
+  :root[data-theme="dovon"] .dovon-voices .dovon-track {
+    grid-auto-columns: calc((100% - var(--dovon-gap)) / 2);
+  }
+  :root[data-theme="dovon"] .dovon-voices[data-few] .dovon-track {
+    grid-auto-columns: min(100%, 660px);
+    justify-content: center;
+  }
+  :root[data-theme="dovon"] .dovon-voice {
+    padding: 40px;
+  }
+  :root[data-theme="dovon"] .dovon-voice-title {
+    font-size: 22.1px;
+  }
+  :root[data-theme="dovon"] .dovon-reviewed-one b {
+    font-size: 15.3px;
+  }
+  :root[data-theme="dovon"] .dovon-reviewed-one small {
+    font-size: 11.7px;
+  }
+  :root[data-theme="dovon"] .dovon-feature--own .dovon-feature-photo {
+    padding: 40px 24px 40px 0;
+  }
+  :root[data-theme="dovon"] .dovon-points-panel {
+    width: min(500px, calc(100vw - 96px));
+    height: min(80dvh, 760px);
+  }
+  :root[data-theme="dovon"] .dovon-points-close {
+    top: 24px;
+    right: 24px;
+  }
+  :root[data-theme="dovon"] .dovon-points-arrow {
+    right: 57px;
+    width: 45px;
+    height: 45px;
+    border-radius: 200px;
+  }
+  :root[data-theme="dovon"] .dovon-points-arrow[data-side="back"] {
+    left: 57px;
+    border-radius: 200px;
+  }
+  :root[data-theme="dovon"] .dovon-set-row b {
+    font-size: 17px;
+  }
+  :root[data-theme="dovon"] .dovon-set-price {
+    font-size: 13.5px;
+  }
+  :root[data-theme="dovon"] .dovon-offer-head[data-clock] {
+    align-items: center;
+  }
+  :root[data-theme="dovon"] .dovon-offer-head[data-clock] > .dovon-title {
+    min-width: 0;
+    max-width: 792px;
+  }
+  :root[data-theme="dovon"] .dovon-offer .dovon-sample {
+    margin: -20px 0 24px;
+    text-align: left;
+  }
+  :root[data-theme="dovon"] .dovon-clock {
+    width: min(528px, 50%);
+    max-width: none;
+    flex-shrink: 0;
+  }
+  :root[data-theme="dovon"] .dovon-clock b {
+    font-size: 120px;
+  }
+  :root[data-theme="dovon"] .dovon-chapter-head .dovon-kicker {
+    font-size: 26px;
+  }
+  /* The sample's clip is 600 high from here on, whatever the width. */
+  :root[data-theme="dovon"] .dovon-chapter-photo[data-video] {
+    aspect-ratio: auto;
+    height: 600px;
+  }
+  :root[data-theme="dovon"] .dovon-experts {
+    padding-top: 80px;
+  }
+  :root[data-theme="dovon"] .dovon-experts > ul {
+    grid-template-columns: repeat(auto-fit, minmax(0, 250px));
+    gap: 40px;
+    justify-content: center;
+    margin-top: 64px;
+  }
+  :root[data-theme="dovon"] .dovon-experts h3 {
+    font-size: 20px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root[data-theme="dovon"] .dovon-clock b {
+    font-size: 72px;
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="dovon"] .dovon-feature--own {
+    grid-template-columns: minmax(0, 1fr) calc(50% + 28px);
+  }
+  :root[data-theme="dovon"] .dovon-clock:not(:has([data-four])) {
+    width: min(528px, 43%);
+  }
+  :root[data-theme="dovon"] .dovon-experts .dovon-face {
+    max-width: calc(20vw - 38px);
+    margin-inline: auto;
+  }
+  :root[data-theme="dovon"] .dovon-voice figcaption {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 334px);
+  }
+  :root[data-theme="dovon"] .dovon-feature--own .dovon-feature-photo {
+    padding: 40px 40px 40px 0;
+  }
+  :root[data-theme="dovon"] .dovon-points-panel {
+    width: min(1196px, calc(100vw - 96px));
+  }
+  :root[data-theme="dovon"] .dovon-points-panel li:not([data-plain]) {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    overflow: hidden;
+  }
+  :root[data-theme="dovon"] .dovon-points-panel li > img {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  :root[data-theme="dovon"] .dovon-points-words {
+    padding: 32px;
+    overflow-y: auto;
+  }
+  :root[data-theme="dovon"] .dovon-points-words .dovon-title {
+    padding-right: 56px;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-theme="dovon"] .dovon-experts > .dovon-title--l {
+    font-size: 39px;
+  }
+}
+/* Four units on a narrow phone: the wide spacing would run them together. */
+@media (max-width: 389px) {
+  :root[data-theme="dovon"] .dovon-clock:has([data-four]) small {
+    letter-spacing: 0.04em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dovon"] .dovon-points[open] .dovon-points-panel {
+    animation: dovon-points-in 0.3s ease-out;
+  }
+  @keyframes dovon-points-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
