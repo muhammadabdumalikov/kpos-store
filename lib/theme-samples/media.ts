@@ -5,4 +5,4 @@
  * banners and clips, as the theme does for a shop that has none. So to take a theme's
  * pictures out, delete its key and its folder: nothing else refers to the files.
  */
-export const WITH_MEDIA: ReadonlySet<string> = new Set<string>();
+export const WITH_MEDIA: ReadonlySet<string> = new Set(["chinni", "dovon", "lavha", "libos", "sado", "shabnam"]);
