@@ -16,7 +16,8 @@ import { BoxIcon, ChevronRightIcon, CloudOffIcon } from "./icons/ShopIcons";
 import { SohaHome } from "./soha/SohaHome";
 import { ThemedHome } from "./themes/ThemedHome";
 
-export type HomeCategory = { id: string; name: string; image: string | null };
+/** `description`: the category's own words, only where the shop wrote them. */
+export type HomeCategory = { id: string; name: string; image: string | null; description?: string };
 export type HomeProduct = {
   id: string;
   name: string;

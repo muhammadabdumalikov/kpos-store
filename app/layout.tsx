@@ -21,17 +21,21 @@ import { getThemePreview } from "../lib/theme-preview-server";
 import { cleanTrackingIds, NO_TRACKING, type TrackingIds } from "../lib/tracking";
 import {
   alegreyaSans,
+  almarai,
   comfortaa,
   cormorant,
   didactGothic,
   ebGaramond,
   exo2,
+  fustat,
   geologica,
   gilroy,
   golos,
   interRoundCyrillic,
   interRoundLatin,
   interTight,
+  hostGrotesk,
+  instrumentSerif,
   jetbrainsMono,
   libreBodoni,
   literata,
@@ -41,6 +45,7 @@ import {
   nunito,
   nunitoSans,
   onest,
+  oranienbaum,
   oswald,
   playfair,
   plexMono,
@@ -164,6 +169,7 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   marafon: `${sofiaXCondensed.variable} ${sofia.variable}`,
   tuhfa: `${yeseva.variable} ${nunitoSans.variable}`,
   uy: raleway.variable,
+  chinni: `${fustat.variable} ${instrumentSerif.variable} ${oranienbaum.variable} ${golos.variable}`,
   garaj: exo2.variable,
   daftar: `${shantell.variable} ${golos.variable}`,
   butik: manrope.variable,
@@ -175,6 +181,8 @@ const SOHA_FONTS: Record<SohaKey, string> = {
   rasta: interTight.variable,
   qator: `${interRoundLatin.variable} ${interRoundCyrillic.variable} ${alegreyaSans.variable}`,
   juft: `${readexPro.variable} ${didactGothic.variable}`,
+  lavha: `${hostGrotesk.variable} ${fustat.variable} ${onest.variable}`,
+  libos: `${instrumentSerif.variable} ${oranienbaum.variable} ${almarai.variable} ${golos.variable}`,
 };
 
 export default async function RootLayout({

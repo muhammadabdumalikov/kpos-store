@@ -12,7 +12,9 @@
     "uzbek": "Uzbek",
     "currency": "UZS",
     "unitKg": "kg",
-    "retry": "Try again"
+    "retry": "Try again",
+    "pageMissing": "Page not found",
+    "pageMissingHint": "The link may have a mistake, or the page was removed"
   },
   "nav": {
     "home": "Home",
@@ -32,6 +34,15 @@
     "cartAria": "Cart"
   },
   "home": {
+    "quickView": "Quick view",
+    "quickMore": "View details",
+    "lookTitle": "Shop this look",
+    "countDays": "days",
+    "countHours": "hours",
+    "countMinutes": "minutes",
+    "countSeconds": "seconds",
+    "countUntil": "Until {date}",
+    "countDemo": "Demo date",
     "popular": "Products",
     "bannerPrev": "Previous banner",
     "bannerNext": "Next banner",
@@ -58,6 +69,14 @@
     "errorTitle": "Could not open the shop",
     "errorBody": "There was a connection problem. Please try again in a moment.",
     "newArrivals": "New arrivals",
+    "outfit": "Build your outfit",
+    "outfitPrev": "Previous",
+    "outfitNext": "Next",
+    "outfitEyebrow": "Mix & match",
+    "outfitUpper": "Tops",
+    "outfitLower": "Bottoms",
+    "outfitFeet": "Shoes",
+    "added": "Added to cart: {count}",
     "viewProduct": "View",
     "call": "Call",
     "contactsAria": "Contact the shop",
@@ -77,6 +96,7 @@
     "wholeCatalog": "Full catalog"
   },
   "product": {
+    "buyNow": "Buy it now",
     "fromAmount": "from {n}",
     "fromCurrency": "{c}",
     "oldPrice": "Old price",
@@ -272,6 +292,8 @@
     "keptBody": "Ask the store about a refund."
   },
   "catalog": {
+    "filter": "Filter",
+    "apply": "Apply",
     "title": "Catalog",
     "productsAria": "Product list",
     "selectCategory": "Select category",
@@ -293,8 +315,11 @@
     "loadingMore": "Loading more products",
     "moreError": "Could not load more products",
     "view": "View",
-    "filter": "Filter",
-    "show": "Show products: {count}"
+    "show": "Show products: {count}",
+    "pages": "Pages",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "pageN": "Page {n}"
   },
   "auth": {
     "enterPhone": "Enter your phone number",
@@ -409,5 +434,33 @@
     "contacts": "Contact",
     "shoppers": "For shoppers",
     "shop": "Shop"
+  },
+  "shopVideo": {
+    "pause": "Pause the video",
+    "play": "Play the video"
+  },
+  "chinni": {
+    "pair": "Pair it with",
+    "viewGrid": "Grid view",
+    "viewList": "List view",
+    "recent": "Recently viewed"
+  },
+  "lavha": {
+    "filter": "Filter",
+    "seen": "Recently viewed"
+  },
+  "signup": {
+    "title": "Get {percent}% off your first order",
+    "titleNews": "Be the first to hear our news",
+    "text": "Leave your email and we will send you offers, new arrivals and news from the shop.",
+    "email": "Your email address",
+    "button": "Subscribe",
+    "bad": "Check the email address, for example: name@example.com",
+    "failed": "Could not subscribe. Please try again a little later.",
+    "done": "You are subscribed.",
+    "code": "Your promo code: {code}",
+    "sample": "This is a sample: sign-up is not connected yet, the email was not sent or saved.",
+    "note": "Sample: this discount is not real, shoppers do not see it",
+    "noteOff": "Sign-up is not connected yet: shoppers do not see this"
   }
 }

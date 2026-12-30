@@ -39,7 +39,7 @@ export type CatalogProduct = {
   /** The shop's own flags for the card's corner label. */
   isNew?: boolean;
   popular?: boolean;
-  /** The first choice's values that can be bought now, for a theme whose cards name them (Juft). */
+  /** The first choice's values that can be bought now, for a theme whose cards name them (Juft, `gridOptions`). */
   values?: string[];
 };
 
@@ -85,8 +85,10 @@ export function catalogQueryKey(q: {
   sort: string;
   query: string;
   sale?: boolean;
+  /** The numbered page on screen; 1 where the list grows by scrolling. */
+  page?: number;
 }): string {
-  return JSON.stringify([q.slug ?? "", q.category, q.sort, q.query, q.sale === true]);
+  return JSON.stringify([q.slug ?? "", q.category, q.sort, q.query, q.sale === true, q.page ?? 1]);
 }
 
 // Module scope survives App Router navigations (the page component does not),

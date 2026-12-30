@@ -1,0 +1,53 @@
+/* Libos's cart at the side (app/components/soha/looks/libos-cart.tsx), after
+   Blum's drawer. The sheet's own ground and shade: libos.css. */
+.libos-sheet[data-side="right"] {
+  inset: 0 0 0 auto;
+  width: min(100%, 480px);
+  height: 100dvh;
+}
+.libos-side-in { display: flex; flex-direction: column; height: 100%; outline: none; }
+.libos-side-in > * { padding-inline: 20px; }
+.libos-side-head { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 12px; min-height: 61px; padding-block: 8px; border-bottom: 1px solid var(--color-line); }
+.libos-side-head h2 { font-family: var(--font-head); font-size: var(--libos-t5); font-weight: 400; line-height: 1.25; }
+.libos-side-head .libos-icon { margin-right: -11px; }
+.libos-side-in > .libos-free { flex-shrink: 0; margin-inline: 20px; padding: 28px 0 32px; border-bottom: 1px solid var(--color-line); }
+.libos-side-lines { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.libos-side-lines > li { display: flex; align-items: flex-start; gap: 16px; padding-block: 24px; }
+.libos-side-lines > li + li { border-top: 1px solid var(--color-line); }
+.libos-side-photo { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 54px; height: 68px; overflow: hidden; background: var(--color-panel); color: var(--color-gray-400); }
+.libos-side-photo img { width: 100%; height: 100%; object-fit: cover; }
+.libos-side-words { flex: 1; min-width: 0; font-size: 14px; line-height: 21px; }
+.libos-side-words p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
+.libos-side-words b { white-space: nowrap; }
+/* Unticked on the cart page: not in the sum. */
+.libos-side-lines > li[data-off] :is(.libos-side-photo, b) { opacity: .45; }
+.libos-side-words small { display: block; margin-top: 6px; font-size: 11.9px; line-height: 21px; color: var(--color-muted); overflow-wrap: anywhere; }
+.libos-side-name { flex: 1 1 130px; min-width: 0; font-family: var(--font-head); font-size: var(--libos-t6); line-height: 1.25; overflow-wrap: anywhere; }
+.libos-side-name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.libos-side-tools { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.libos-side-qty { display: flex; align-items: center; height: 44px; border: 1px solid var(--color-line); border-radius: 50px; }
+.libos-side-qty button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; transition: opacity .3s; }
+.libos-side-qty button:hover { opacity: .6; }
+.libos-side-qty button[aria-disabled] { opacity: .3; cursor: not-allowed; }
+.libos-side-qty span { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.libos-side-wait { height: 149px; }
+.libos-side-wait::before { content: ""; width: 80px; height: 100px; background: var(--color-panel); }
+.libos-side-foot { flex-shrink: 0; padding-block: 18px max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); }
+.libos-side-foot p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px; font-family: var(--font-head); font-size: var(--libos-t5); line-height: 1.25; }
+.libos-side-foot strong { font-weight: 400; }
+.libos-side-foot > div { display: flex; gap: 12px; }
+.libos-side-foot .libos-btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
+.libos-side-none { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.libos-side-none p { font-family: var(--font-head); font-size: var(--libos-tp); line-height: 1.25; }
+@media (min-width: 769px) {
+  .libos-side-in > * { padding-inline: 24px; }
+  .libos-side-in > .libos-free { margin-inline: 24px; padding-inline: 0; }
+  .libos-side-head { min-height: 76px; }
+  .libos-side-photo { width: 80px; height: 100px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .libos-sheet[data-side="right"]:not([open]) { transform: translateX(100%); }
+  @starting-style {
+    .libos-sheet[data-side="right"][open] { transform: translateX(100%); }
+  }
+}

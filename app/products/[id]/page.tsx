@@ -9,6 +9,7 @@ import { toProductView } from "../../../lib/product-view";
 import {
   getStoreCategories,
   getStoreInfo,
+  getStoreSections,
   getStoreProduct,
   getStoreProducts,
   type StoreProduct,
@@ -17,8 +18,9 @@ import { getStoreSlugServer } from "../../../lib/store-slug-server";
 import { isMenu } from "../../../lib/menu";
 import { jsonLd, productJsonLd, productWords } from "../../../lib/page-meta";
 import { getSiteOrigin } from "../../../lib/site-url";
-import { sampleProduct, sampleProducts, withDemoPictures } from "../../../lib/theme-preview";
+import { withDemoPictures } from "../../../lib/theme-preview";
 import { getThemePreview } from "../../../lib/theme-preview-server";
+import { categoriesOf, dressInfo, goodOf, goodsOf } from "../../../lib/theme-samples";
 
 /** Cards under the product: two rows on desktop, five on a phone. */
 const RELATED = 10;
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   const slug = await getStoreSlugServer();
   const preview = await getThemePreview();
-  const sample = preview ? sampleProduct(preview, id) : null;
+  const sample = preview ? goodOf(preview, id) : null;
   const [productRes, infoRes] = await Promise.allSettled([sample ?? getStoreProduct(id, slug), getStoreInfo(slug)]);
   const product = productRes.status === "fulfilled" ? productRes.value : null;
   const shop = infoRes.status === "fulfilled" ? infoRes.value.name : null;
@@ -94,7 +96,7 @@ export default async function ProductPage({ params }: Params) {
   // the home page's sample cards, which open here too.
   const preview = await getThemePreview();
   const dress = (list: StoreProduct[]) => (preview ? withDemoPictures(list, preview) : list);
-  const sample = preview ? sampleProduct(preview, id) : null;
+  const sample = preview ? goodOf(preview, id) : null;
 
   const [found, infoRes, categoriesRes] = await Promise.all([
     sample ?? getStoreProduct(id, slug),
@@ -112,14 +114,15 @@ export default async function ProductPage({ params }: Params) {
   if (!found) notFound();
   const [product] = dress([found]);
 
-  const info = infoRes.ok ? infoRes.v : null;
+  const savedInfo = infoRes.ok ? infoRes.v : null;
+  const info = savedInfo && preview ? dressInfo(savedInfo, preview, sample !== null, false, await getStoreSections(slug, preview)) : savedInfo;
   const categoryName =
     product.categoryId && categoriesRes.ok
-      ? categoriesRes.v.find((c) => c.id === product.categoryId)?.name ?? null
+      ? (sample && preview ? categoriesOf(preview) : categoriesRes.v).find((c) => c.id === product.categoryId)?.name ?? null
       : null;
   const related: RelatedProducts | null =
     sample && preview
-      ? { kind: "shop", products: sampleProducts(preview).filter((p) => p.id !== id).map(toCatalogProduct) }
+      ? { kind: "shop", products: goodsOf(preview).filter((p) => p.id !== id).slice(0, RELATED).map(toCatalogProduct) }
       : await loadRelated(product, slug, dress);
   const origin = await getSiteOrigin();
 

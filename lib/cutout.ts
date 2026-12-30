@@ -47,6 +47,8 @@ const SHADOW = 150;
 const SHADOW_CHROMA = 12;
 const SHADOW_STEP = 3.6; // at 520 px; steeper where the shadow is dark, beside the sole
 const SHADOW_REACH = 0.8; // how much of the product's height, from the ground up, a shadow may cover
+const SOLID_REACH = 0.08; // ... and of a `solid` cut: a pale garment's own folds look like a shadow
+const HEM = 0.2; // more of a `solid` cut's lower edge than this gone in one line: its hem was taken for a shadow
 const SHADED = 4; // a pixel this far from the background is something, not bare ground
 const BORDER_SHARE = 0.82; // the share of the border that must be the background
 const CRUMB = 0.05; // a piece smaller than this share of the largest one is not product
@@ -75,13 +77,15 @@ const idle = () =>
 
 /**
  * The product of `src` alone on transparency, or null when it cannot be cut
- * out. Cached per photo.
+ * out. Cached per photo. `solid`: the strip on the ground is cut like the rest,
+ * for a garment laid over another one (Libos), where a see-through hem would show.
  */
-export function cutout(src: string): Promise<Cutout | null> {
-  let job = cache.get(src);
+export function cutout(src: string, solid = false): Promise<Cutout | null> {
+  const key = solid ? `solid ${src}` : src;
+  let job = cache.get(key);
   if (!job) {
-    job = cut(src).catch(() => null);
-    cache.set(src, job);
+    job = cut(src, solid).catch(() => null);
+    cache.set(key, job);
   }
   return job;
 }
@@ -155,7 +159,7 @@ type Shape = {
 };
 
 /** The product's shape in a photo as a soft mask (0–1), or null when it cannot be told from the background. */
-function shape(px: Uint8ClampedArray, w: number, h: number): Shape | null {
+function shape(px: Uint8ClampedArray, w: number, h: number, solid: boolean): Shape | null {
   const n = w * h;
   // The measures above are for a photo of 520 px.
   const zoom = Math.max(w, h) / 520;
@@ -222,10 +226,22 @@ function shape(px: Uint8ClampedArray, w: number, h: number): Shape | null {
     if (y > bottom) bottom = y;
   }
   if (bottom > top) {
-    const reach = Math.round(bottom - (bottom - top) * SHADOW_REACH);
+    const reach = Math.round(bottom - (bottom - top) * (solid ? SOLID_REACH : SHADOW_REACH));
     const seeds: number[] = [];
     for (let i = reach * w; i < n; i++) if (ground[i]) seeds.push(i);
+    const before = solid ? ground.slice() : null;
     flood(seeds, (from, j) => j >= reach * w && diff(j) <= SHADOW && cast(j) <= SHADOW_CHROMA && Math.abs(lum(j) - lum(from)) <= (SHADOW_STEP + diff(j) * 0.05) / zoom);
+    if (before) {
+      // Cut straight across where the strip begins: that was no shadow but the
+      // hem of a pale garment. It stays whole.
+      let [wide, across] = [0, 0];
+      for (let x = 0; x < w; x++) {
+        if (ground[(reach - 1) * w + x]) continue;
+        wide++;
+        if (ground[reach * w + x]) across++;
+      }
+      if (across > wide * HEM) ground.set(before);
+    }
   }
 
   let mask: Uint8Array = Uint8Array.from(ground, (v) => (v ? 0 : 1));
@@ -305,12 +321,12 @@ function draw(img: HTMLImageElement, side: number) {
   return { canvas, ctx, w: canvas.width, h: canvas.height, frame: ctx.getImageData(0, 0, canvas.width, canvas.height) };
 }
 
-async function cut(src: string): Promise<Cutout | null> {
+async function cut(src: string, solid: boolean): Promise<Cutout | null> {
   const img = await loadImage(readable(src));
   await idle();
   const small = draw(img, SHAPE);
   if (!small) return null;
-  const found = shape(small.frame.data, small.w, small.h);
+  const found = shape(small.frame.data, small.w, small.h, solid);
   if (!found) return null;
   const { mask, bg } = found;
 
@@ -334,7 +350,7 @@ async function cut(src: string): Promise<Cutout | null> {
   const kx = small.w / full.w;
   const ky = small.h / full.h;
   const px = full.frame.data;
-  const blend = bg !== null && Math.min(...bg) > PALE && Math.max(...bg) - Math.min(...bg) < NEUTRAL;
+  const blend = !solid && bg !== null && Math.min(...bg) > PALE && Math.max(...bg) - Math.min(...bg) < NEUTRAL;
   const strip = blend ? contact(mask, small.w, small.h, top, bottom) : null;
   // The picture's edges, in the photo's own pixels.
   let [t, b, l, r] = [Math.floor(top / ky), Math.ceil((bottom + 1) / ky), Math.floor(left / kx), Math.ceil((right + 1) / kx)];

@@ -1,16 +1,20 @@
 import {
   Alegreya_Sans,
+  Almarai,
   Comfortaa,
   Cormorant_Garamond,
   Didact_Gothic,
   EB_Garamond,
   Exo_2,
+  Fustat,
   Geist,
   Geologica,
   Golos_Text,
+  Host_Grotesk,
   IBM_Plex_Mono,
   IBM_Plex_Sans,
   Inter_Tight,
+  Instrument_Serif,
   JetBrains_Mono,
   Libre_Bodoni,
   Literata,
@@ -20,6 +24,7 @@ import {
   Nunito,
   Nunito_Sans,
   Onest,
+  Oranienbaum,
   Oswald,
   Playfair,
   Prata,
@@ -429,4 +434,53 @@ export const didactGothic = Didact_Gothic({
   display: 'swap',
   preload: false,
   variable: '--font-didact',
+});
+
+/** Lavha and Chinni: body. It has no Cyrillic: Onest (Lavha) and Golos (Chinni) take those letters. */
+export const fustat = Fustat({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-fustat',
+});
+
+/** Lavha: titles and the menu. No Cyrillic either: Onest. */
+export const hostGrotesk = Host_Grotesk({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-host',
+});
+
+/** Libos and Chinni: a narrow, tall serif for names, titles and buttons, the last word of a title in its italic.
+ *  It has no Cyrillic, so Oranienbaum takes those letters; without `adjustFontFallback: false` the
+ *  generated fallback face would take them first. */
+export const instrumentSerif = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-instrument-serif',
+});
+
+export const oranienbaum = Oranienbaum({
+  subsets: ['cyrillic', 'cyrillic-ext'],
+  weight: '400',
+  display: 'swap',
+  preload: false,
+  variable: '--font-oranienbaum',
+});
+
+/** Libos: the body. No Cyrillic either: Golos takes it. */
+export const almarai = Almarai({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-almarai',
 });

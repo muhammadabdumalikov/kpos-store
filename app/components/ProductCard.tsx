@@ -4,7 +4,8 @@ import Link from "@/app/components/ShopLink";
 import { useState } from "react";
 import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
-import { isWeighed, usePrice, type QuantityType } from "@/hooks/usePrice";
+import { useShownPrice } from "@/hooks/useLibosCurrency";
+import { isWeighed, type QuantityType } from "@/hooks/usePrice";
 import { useCartQty } from "@/lib/cart-store";
 import { formatAmount } from "@/lib/format";
 import { discountLabel, discountPercent } from "@/lib/product-badges";
@@ -119,7 +120,7 @@ export function ProductCard({
   sharedLead = null,
 }: ProductCardProps) {
   const { t } = useTranslations();
-  const { parts, partsFrom, format } = usePrice();
+  const { parts, partsFrom, spoken: format } = useShownPrice();
   const theme = useStoreTheme();
   const soha = useSohaLook();
   const [broken, setBroken] = useState(false);

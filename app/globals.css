@@ -14,6 +14,10 @@
 @import "./soha/marafon.css";
 @import "./soha/tuhfa.css";
 @import "./soha/uy.css";
+@import "./soha/chinni.css";
+@import "./soha/chinni-catalog.css";
+@import "./soha/chinni-product.css";
+@import "./soha/chinni-shop.css";
 @import "./soha/garaj.css";
 @import "./soha/daftar.css";
 @import "./soha/butik.css";
@@ -25,6 +29,8 @@
 @import "./soha/rasta.css";
 @import "./soha/qator.css";
 @import "./soha/juft.css";
+@import "./soha/lavha.css";
+@import "./soha/libos.css";
 
 @custom-variant dark (&:is(.dark *));
 

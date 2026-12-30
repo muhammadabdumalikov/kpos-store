@@ -42,6 +42,7 @@ export const SOHA_KEYS = [
   "marafon",
   "tuhfa",
   "uy",
+  "chinni",
   "garaj",
   "daftar",
   "butik",
@@ -53,6 +54,8 @@ export const SOHA_KEYS = [
   "rasta",
   "qator",
   "juft",
+  "lavha",
+  "libos",
 ] as const;
 export type SohaKey = (typeof SOHA_KEYS)[number];
 
@@ -110,6 +113,8 @@ export type SohaLook = {
   /** Cards in one row of a product grid on a phone and on a wide screen. */
   phoneCols: 1 | 2 | 3;
   cols: 3 | 4 | 5 | 6;
+  /** The catalogue comes this many at a time, on numbered pages (?page=2), not by scrolling. */
+  pageSize?: number;
   /** The home page lists each category's size (Garaj's catalogue). */
   counts?: boolean;
   /** The search field's own prompt (a message key); the plain "Qidirish..." otherwise. */
@@ -157,6 +162,9 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   tuhfa: { scheme: "light", page: "#fbf4ea", accent: "red", corner: "round", bar: "field", phoneCols: 2, cols: 4, coverAfterBar: true },
   // Mebel: a quiet showroom. A room photo with light caps, photo tiles under label bars.
   uy: { scheme: "light", page: "#f6f3ee", accent: "graphite", corner: "square", bar: "field", phoneCols: 2, cols: 4 },
+  // Idish-tovoq va uy buyumlari: a cookware shop, after the owner's sample (Gathergoods). Warm paper, black pills, a green strip and a brown
+  // footer; a slideshow with a product in its corner, categories on a turning wheel, shelves behind tabs, a tall picture beside two rows.
+  chinni: { scheme: "light", page: "#f7f3eb", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, coverAfterBar: true },
   // Avto ehtiyot qismlar: a parts counter. The search as the tool, a grouped catalogue, list rows.
   garaj: { scheme: "light", page: "#ffffff", accent: "orange", corner: "soft", bar: "field", phoneCols: 1, cols: 3, counts: true, searchHint: "home.partSearchHint", coverAfterBar: true },
   // Kanselyariya: bright category tiles first, marker titles, ink-outlined cards.
@@ -185,4 +193,9 @@ export const SOHA_LOOKS: Record<SohaKey, SohaLook> = {
   // Kiyim, premium: pictures in pairs. White, one thin sans in small sizes; two half-screen photos side by side with a word on each,
   // the cover framed by white, products in rows of four with no gaps between the photos.
   juft: { scheme: "light", page: "#ffffff", accent: null, corner: "square", bar: "over", drop: true, deals: true, wall: true, phoneCols: 2, cols: 4, coverAfterBar: true },
+  // Kiyim: a shop that sells by collection. Cool white paper and spruce, one rounded corner to every picture, words on plaques let into the photos.
+  lavha: { scheme: "light", page: "#ffffff", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 4, coverAfterBar: true },
+  // Kiyim: a fashion house on white and black in one tall serif, matched to the Shopify theme Blum (2026-12-29): a full-screen
+  // cover with its own frame, category pictures from edge to edge, and a fitting room that pairs the shop's garments (lib/outfit).
+  libos: { scheme: "light", page: "#ffffff", accent: null, corner: "round", bar: "over", phoneCols: 2, cols: 3, pageSize: 12 },
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStoreTheme } from "@/context/StoreThemeContext";
 import { useTranslations } from "@/hooks/useTranslations";
 import { refreshPriceSnapshot, setLineQty, useCartQty, useProductCartQty } from "@/lib/cart-store";
@@ -88,6 +88,7 @@ export function AddControl({
   aside,
   options,
   beforeAdd,
+  box = false,
 }: {
   id: string;
   name: string;
@@ -113,6 +114,9 @@ export function AddControl({
   /** Asked before a new line is added; returning false cancels the add (the
    *  product page uses it to ask for a missing choice). */
   beforeAdd?: () => boolean;
+  /** A theme's product page: a quantity box beside the button, which adds that
+   *  many to the line each time (SohaPages.buyBox). Pill shape only. */
+  box?: boolean;
 }) {
   const { t } = useTranslations();
   const theme = useStoreTheme();
@@ -154,6 +158,10 @@ export function AddControl({
         {t("product.soldOut")}
       </span>
     );
+  }
+
+  if (box && shape === "pill") {
+    return <BuyBox id={id} name={name} price={price} max={max} qty={qty} unit={unit} options={options} beforeAdd={beforeAdd} />;
   }
 
   if (!inCart) {
@@ -265,6 +273,79 @@ export function AddControl({
       >
         <PlusIcon className={s.icon} strokeWidth={2.4} />
       </button>
+    </div>
+  );
+}
+
+/** The quantity box and the add button side by side. The number is what this tap
+ *  adds, on top of what the line already holds, and never more than is left. */
+function BuyBox({
+  id,
+  name,
+  price,
+  max,
+  qty,
+  unit,
+  options,
+  beforeAdd,
+}: {
+  id: string;
+  name: string;
+  price: number;
+  max: number;
+  /** What the line already holds. */
+  qty: number;
+  unit: string | null;
+  options?: OptionChoice[];
+  beforeAdd?: () => boolean;
+}) {
+  const { t } = useTranslations();
+  const [wanted, setWanted] = useState(1);
+  const left = Math.max(0, max - qty);
+  const count = Math.min(wanted, Math.max(1, left));
+  const full = left < 1;
+  const step = "flex h-[52px] w-11 shrink-0 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/60 disabled:opacity-30";
+
+  return (
+    <div className="buy-box flex w-full items-stretch gap-3">
+      <div data-part="quantity" role="group" aria-label={`${t("cart.quantity")}: ${name}`} className="flex h-[52px] shrink-0 items-center rounded-full bg-gray-900/[0.05] dark:bg-white/[0.07]">
+        <button type="button" aria-label={t("cart.decrease")} disabled={count <= 1} onClick={() => setWanted(count - 1)} className={step}>
+          <MinusIcon className="h-4 w-4" />
+        </button>
+        <input
+          type="tel"
+          inputMode="numeric"
+          value={String(count)}
+          onChange={(e) => {
+            const n = Number.parseInt(e.target.value.replace(/\D/g, ""), 10);
+            if (Number.isFinite(n)) setWanted(Math.max(1, n));
+          }}
+          aria-label={unit ? `${t("cart.quantity")}, ${unit}` : t("cart.quantity")}
+          className="h-full w-9 bg-transparent p-0 text-center text-[16px] tabular-nums outline-none"
+        />
+        <button type="button" aria-label={t("cart.increase")} disabled={count >= left} onClick={() => setWanted(count + 1)} className={step}>
+          <PlusIcon className="h-4 w-4" />
+        </button>
+      </div>
+      <button
+        type="button"
+        aria-disabled={full || undefined}
+        aria-label={`${full ? t("product.maxReached") : t("product.addToCart")}: ${name}`}
+        onClick={() => {
+          if (full || (beforeAdd && !beforeAdd())) return;
+          setLineQty(id, qty + count, price, options);
+          trackAddToCart({ id, name, price }, count);
+          setWanted(1);
+        }}
+        className={`add-pill flex h-[52px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-[16px] font-bold transition-[background-color,transform] duration-100 focus-visible:outline-none ${
+          full ? "cursor-not-allowed opacity-40" : "motion-safe:active:scale-[0.97]"
+        } ${TONES.primary}`}
+      >
+        {t("product.addToCart")}
+      </button>
+      <span className="sr-only" role="status">
+        {qty > 0 && t("product.inCart").replace("{count}", unit ? `${qty} ${unit}` : String(qty))}
+      </span>
     </div>
   );
 }

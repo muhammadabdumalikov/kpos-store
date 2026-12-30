@@ -1,0 +1,351 @@
+/* Chinni: what helps to choose without leaving the page. The quick view, the
+   countdown on the markdowns, the words of a category and the numbers on the
+   "shop this look" picture, after Gathergoods.
+   Parts: app/components/soha/looks/chinni-{quick,until,spots}.tsx. */
+:root[data-theme="chinni"] {
+  /* ── The words of a category or a section ──────────────────────────────── */
+  & .chinni-about-text {
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-muted);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  & .chinni-show-card .chinni-about-text {
+    display: -webkit-box;
+    max-width: 340px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    text-align: center;
+  }
+  /* All of them lie on one place, the longest sets its height. */
+  & .chinni-wheel-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    max-width: 400px;
+    margin: -12px auto 24px;
+    padding-inline: var(--chinni-edge);
+    & > p { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+    & > p[data-on] { visibility: visible; opacity: 1; transition: opacity .4s; }
+  }
+
+  /* ── The countdown ─────────────────────────────────────────────────────── */
+  & .chinni-until {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: var(--chinni-yellow);
+    color: #000;
+    rotate: -3deg;
+    & > div { display: flex; justify-content: center; visibility: hidden; }
+    &[data-ready] > div { visibility: visible; }
+    & div > span { display: grid; justify-items: center; min-width: 44px; }
+    & div > span + span { position: relative; margin-left: 14px; &::before { content: ":"; position: absolute; top: 0; left: -10px; font-size: 16px; font-weight: 700; line-height: 24px; } }
+    & b { font-size: 19px; font-weight: 700; line-height: 24px; font-feature-settings: "tnum"; }
+    & small { font-size: 14px; line-height: 16px; }
+    & > p:not(.sr-only) { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgb(0 0 0 / .2); font-size: 14px; line-height: 18px; text-align: center; }
+  }
+
+  /* ── The numbers on the picture ────────────────────────────────────────── */
+  & .chinni-spots-photo {
+    position: relative;
+    overflow: clip;
+    /* On a phone the frame takes the picture's own shape, within reason, so no number is cut off. */
+    aspect-ratio: clamp(.8, var(--shape, 1), 2);
+    border-radius: 12px;
+    background: #fff;
+    container-type: size;
+    /* As large as the picture itself when it covers the frame, so a place in per cent stays on its thing. */
+    & > div {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100cqw;
+      height: 100cqh;
+      translate: -50% -50%;
+    }
+    &[style] > div { width: max(100cqw, 100cqh * var(--shape)); height: auto; aspect-ratio: var(--shape); }
+    & img { width: 100%; height: 100%; object-fit: cover; }
+    & button {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    & span {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 6px rgb(255 255 255 / .35);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 14px;
+      color: #000;
+      transition: background-color .3s, box-shadow .3s;
+    }
+    & [data-on] span { background: var(--color-spot); }
+  }
+  @media (hover: hover) {
+    & .chinni-spots-photo button:hover span { box-shadow: 0 0 0 9px rgb(255 255 255 / .45); }
+  }
+  & .chinni-spots .chinni-look-one { min-height: 420px; }
+  & .chinni-spot-text {
+    display: -webkit-box;
+    max-width: 380px;
+    margin-top: 8px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-muted);
+  }
+
+  /* ── The magnifier on a card ───────────────────────────────────────────── */
+  & .chinni-peek {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-page);
+    color: #000;
+  }
+  @media (hover: hover) {
+    & .chinni-peek {
+      display: grid;
+      opacity: 0;
+      transition: opacity .25s ease-out, background-color .2s, color .2s;
+      &:hover { background: #000; color: #fff; }
+      &:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+    }
+    & .chinni-card:hover .chinni-peek,
+    & .chinni-peek:focus-visible { opacity: 1; }
+    /* Under the number of what is in the cart already. */
+    & .chinni-count:not(:empty) + .chinni-peek { top: 48px; }
+  }
+
+  /* ── The quick view ────────────────────────────────────────────────────── */
+  & .chinni-quick {
+    width: 100%;
+    max-width: none;
+    height: fit-content;
+    max-height: calc(100dvh - 60px);
+    margin: auto 0 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--color-page);
+    text-align: left;
+    color: var(--color-ink);
+    &[open] { display: flex; }
+    &::backdrop { background: rgb(0 0 0 / .5); }
+  }
+  & .chinni-quick-in {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: inherit;
+  }
+  & .chinni-quick-x {
+    position: absolute;
+    top: -52px;
+    right: 12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    &:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+  }
+  & .chinni-quick-wait { display: grid; place-items: center; min-height: 440px; }
+  & .chinni-quick-photos {
+    position: relative;
+    align-self: start;
+    min-width: 0;
+    & ul { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; border-radius: 8px; background: #fff; }
+    & li { flex: 0 0 100%; aspect-ratio: 1; scroll-snap-align: start; }
+    & img { width: 100%; height: 100%; object-fit: contain; }
+  }
+  & .chinni-quick-none { display: grid; place-items: center; color: var(--color-muted); }
+  & .chinni-quick-arrow {
+    position: absolute;
+    top: calc(50% - 22px);
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-page);
+    color: #000;
+    &[data-dir="prev"] { left: 10px; & svg { transform: scaleX(-1); } }
+    &[data-dir="next"] { right: 10px; }
+  }
+  & .chinni-quick-dots {
+    position: absolute;
+    inset: auto 0 12px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: none;
+    & span { width: 8px; height: 8px; border-radius: 4px; background: #000; opacity: .2; transition: opacity .3s; &[data-on] { opacity: 1; } }
+  }
+  @media (hover: hover) {
+    & .chinni-quick-arrow { display: grid; opacity: 0; transition: opacity .2s; &:focus-visible { opacity: 1; } }
+    & .chinni-quick-photos:hover .chinni-quick-arrow { opacity: 1; }
+  }
+  & .chinni-quick-words {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    & h2 { font-size: var(--t32); }
+  }
+  & .chinni-quick-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    margin-top: 6px;
+    font-size: 19.2px;
+    font-weight: 700;
+    line-height: 28.8px;
+    & s { font-size: 14px; line-height: 21px; color: var(--color-muted); }
+    &[data-sale] > span { color: var(--chinni-sale); }
+  }
+  & .chinni-quick-stock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding-left: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #06801f;
+    & i { width: 10px; height: 10px; border-radius: 50%; background: #069c24; outline: 4px solid rgb(6 156 36 / .25); }
+    &[data-low] { color: #8a4b00; & i { background: #c77700; outline-color: rgb(199 119 0 / .25); animation: none; } }
+  }
+  & .chinni-quick-choice {
+    margin-top: 18px;
+    & > p { font-size: 16px; font-weight: 500; line-height: 24px; & span { color: var(--color-muted); } }
+    & > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    & button {
+      min-width: 56px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--color-line);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      overflow-wrap: anywhere;
+      transition: box-shadow .25s;
+      &:not(:disabled):hover { box-shadow: inset 0 0 0 1px #000; }
+      &[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 1.5px #000; }
+      &:focus-visible { box-shadow: 0 0 0 2px var(--color-page), 0 0 0 4px #000; }
+      &:disabled { opacity: .35; text-decoration: line-through; }
+    }
+    & button[data-dye] {
+      position: relative;
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+      border: 3px solid transparent;
+      background: var(--dye) padding-box;
+      box-shadow: 0 0 0 1px transparent;
+      &::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); }
+      &:not(:disabled):hover { box-shadow: 0 0 0 1px rgb(0 0 0 / .3); }
+      &[aria-pressed="true"] { background: var(--dye) padding-box; box-shadow: 0 0 0 1.5px #000; }
+      &:focus-visible { box-shadow: 0 0 0 3px #000; }
+      &:disabled::after { content: ""; position: absolute; inset: 0; background: linear-gradient(45deg, transparent 47%, #000 47% 53%, transparent 53%); border-radius: 50%; }
+    }
+    &[data-asked] > p { color: var(--color-error-600); }
+  }
+  & .chinni-quick-asked { font-size: 14px; line-height: 20px; color: var(--color-error-600); &:not(:empty) { margin-top: 10px; } }
+  & .chinni-quick-buy {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+    & [data-part="quantity"] { height: 48px; border: 1px solid var(--color-line); background: transparent; & button { height: 46px; } }
+    & .buy-box .add-pill {
+      height: 48px;
+      padding-inline: 8px;
+      border: 1px solid #fff;
+      background: #fff;
+      font-size: 16px;
+      line-height: 36px;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      color: #000;
+      transition: border-color .3s;
+      &:hover { border-color: #000; background: #fff; }
+      &:focus-visible { box-shadow: 0 0 0 2px var(--color-page), 0 0 0 4px #000; }
+    }
+  }
+  & .chinni-quick-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 10px;
+    padding-inline: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    & svg { transition: transform .3s; }
+    &:hover svg { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .chinni-quick[open] { animation: chinni-from-below .35s cubic-bezier(.25, 1, .5, 1); &::backdrop { animation: chinni-fade .3s; } }
+    & .chinni-quick-stock i { animation: chinni-pulse 2s linear infinite; }
+  }
+
+  /* ── Wider ─────────────────────────────────────────────────────────────── */
+  @media (min-width: 750px) {
+    & .chinni-spots-photo { aspect-ratio: auto; /* the panel sets the height */ min-height: 100%; }
+    & .chinni-quick {
+      width: min(890px, calc(100vw - 128px));
+      max-height: calc(100dvh - 48px);
+      margin: auto;
+      border-radius: 8px;
+    }
+    & .chinni-quick-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 25px; }
+    & .chinni-quick-x { top: 0; right: -54px; }
+    & .chinni-quick-wait { grid-column: 1 / -1; }
+  }
+  @media (min-width: 750px) and (hover: hover) {
+    & .chinni-quick-dots { opacity: 0; transition: opacity .2s; }
+    & .chinni-quick-photos:hover .chinni-quick-dots { opacity: 1; }
+  }
+  @media (min-width: 750px) and (prefers-reduced-motion: no-preference) {
+    & .chinni-quick[open] { animation-name: chinni-up; }
+  }
+  @media (min-width: 1024px) {
+    & .chinni-sale-words .chinni-until { margin-bottom: auto; }
+  }
+}
+@keyframes chinni-from-below { from { transform: translateY(100%); } }

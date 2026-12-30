@@ -3,12 +3,15 @@ import type { SohaParts } from "../parts";
 import { atelye } from "./atelye";
 import { bozor } from "./bozor";
 import { butik } from "./butik";
+import { chinni } from "./chinni";
 import { daftar } from "./daftar";
 import { garaj } from "./garaj";
 import { guldasta } from "./guldasta";
 import { javon } from "./javon";
 import { juft } from "./juft";
 import { kitob } from "./kitob";
+import { lavha } from "./lavha";
+import { libos } from "./libos";
 import { marafon } from "./marafon";
 import { mayin } from "./mayin";
 import { nafis } from "./nafis";
@@ -36,6 +39,7 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   marafon,
   tuhfa,
   uy,
+  chinni,
   garaj,
   daftar,
   butik,
@@ -47,4 +51,6 @@ export const SOHA_PARTS: Record<SohaKey, SohaParts> = {
   rasta,
   qator,
   juft,
+  lavha,
+  libos,
 };

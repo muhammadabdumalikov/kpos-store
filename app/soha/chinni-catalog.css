@@ -1,0 +1,277 @@
+/* Chinni's catalogue (looks/chinni-catalog.tsx, chinni-compare.tsx,
+   chinni-catalog-card.tsx) and the shared parts of the filters it draws
+   (looks/chinni-filters.tsx) in Chinni's own paint. Comes after chinni.css. */
+:root[data-theme="chinni"] {
+  /* ── The category's words ──────────────────────────────────────────────── */
+  & .chinni-band {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 16px;
+    min-height: 200px;
+    margin-top: 16px;
+    padding: 36px 16px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--chinni-sky);
+    color: #000;
+    text-align: center;
+    & h1 { max-width: 800px; font-family: var(--font-head); font-size: var(--t48); line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; & em { font-style: italic; } }
+    & p { max-width: 720px; font-size: 16px; line-height: 24px; text-wrap: pretty; }
+    &[data-picture] { background: #262626; color: #fff; }
+    & > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+    & > :not(img) { position: relative; }
+  }
+
+  /* ── The bar ───────────────────────────────────────────────────────────── */
+  & .chinni-sift-pills { display: none; }
+  & .chinni-sift-end { display: contents; }
+  & .chinni-sift-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--chinni-sand);
+    border-radius: 40px;
+    background: var(--chinni-sand);
+    font-size: 16px;
+    transition: border-color .3s;
+    & svg { width: 20px; height: 20px; }
+    &:hover { border-color: #000; }
+  }
+  & .chinni-cat .chinni-sift-count { min-width: 0; }
+  & .chinni-sift-compare { order: -1; display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -10px; cursor: pointer; }
+  /* A line of its own between what counts and what narrows. */
+  & .chinni-cat .chinni-sift::before { content: ""; order: -1; flex-basis: 100%; }
+  & .chinni-cat .chinni-sift-count, & .chinni-cat .chinni-sift-view, & .chinni-sift-compare { order: -2; }
+  & .chinni-pick[data-marked] > button { border-color: #000; }
+  & .chinni-pick-list[role="group"] { width: 300px; padding: 16px; }
+  & .chinni-sift-wait { font-size: 14px; line-height: 21px; color: var(--color-muted); & button { min-height: 32px; font-weight: 700; color: #000; } }
+  & .chinni-cat section { margin-top: 0; }
+  & .chinni-cat-cols { margin-top: 24px; }
+  & .chinni-cat-more { display: flex; justify-content: center; margin-top: 40px; }
+
+  /* Ticks. */
+  & :is(.chinni-tick, .chinni-sift-compare, .chinni-card-compare) input {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    appearance: none;
+    border: 1px solid rgb(0 0 0 / .45);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    &::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; rotate: -45deg; opacity: 0; }
+    &:checked { border-color: #000; background: #000; &::before { opacity: 1; } }
+    &:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+    &:disabled { cursor: default; }
+  }
+  & .chinni-tick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    cursor: pointer;
+    & > span { min-width: 0; }
+    &[data-none] { opacity: .45; cursor: default; }
+  }
+  & .chinni-swatches.chinni-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 12px 8px;
+    & li > button { display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; height: 100%; padding: 4px 0; border-radius: 8px; font-size: 14px; line-height: 18px; text-align: center; }
+    & button > span { max-width: 100%; }
+    & li > button > i { width: 44px; height: 44px; border: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+    & [aria-pressed="true"] { font-weight: 700; & > i { outline: 2px solid #000; outline-offset: 2px; } }
+    & :disabled { opacity: .35; }
+  }
+
+  /* The price: two handles on one line, two sums. */
+  & .chinni-range {
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-muted);
+    & > p { display: flex; justify-content: space-between; }
+  }
+  & .chinni-range-line {
+    position: relative;
+    height: 32px;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 15px 0 auto;
+      height: 2px;
+      background: linear-gradient(to right, rgb(0 0 0 / .15) calc(var(--from) * 100%), #000 calc(var(--from) * 100%) calc(var(--to) * 100%), rgb(0 0 0 / .15) calc(var(--to) * 100%));
+    }
+    & input { position: absolute; inset: 0; width: 100%; height: 32px; margin: 0; appearance: none; background: none; pointer-events: none; outline: none; }
+    /* Both handles at the right end: the lower one must stay the one on top. */
+    & input:first-child { z-index: calc(var(--from) * 2 - .5); }
+    & input::-webkit-slider-thumb { width: 22px; height: 22px; appearance: none; border: 3px solid #fff; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #000; cursor: grab; pointer-events: auto; }
+    & input::-moz-range-thumb { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #000; cursor: grab; pointer-events: auto; }
+    & input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px #000, 0 0 0 5px rgb(0 0 0 / .25); }
+    & input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px #000, 0 0 0 5px rgb(0 0 0 / .25); }
+  }
+  & .chinni-range-sums {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+    & label { min-width: 0; }
+    & input { width: 100%; height: 44px; margin-top: 4px; padding-inline: 12px; border: 1px solid rgb(0 0 0 / .2); border-radius: 8px; background: #fff; font-size: 16px; color: #000; outline: none; &:focus-visible { border-color: #000; } }
+  }
+
+  /* What is picked. */
+  & .chinni-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    & li { max-width: 100%; }
+    & button { display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 36px; padding: 0 12px 0 16px; border: 1px solid rgb(0 0 0 / .15); border-radius: 40px; background: #fff; font-size: 14px; line-height: 21px; color: #000; transition: border-color .3s; &:hover { border-color: #000; } }
+    & svg { flex: none; }
+    & .chinni-picks-clear { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 4px; }
+  }
+
+  /* A phone's filters. */
+  & .chinni-panel:has(.chinni-drawer) { overflow: hidden; & .chinni-panel-in { height: 100%; padding: 0; } & .chinni-panel-x { z-index: 1; } }
+  & .chinni-drawer { display: flex; height: 100%; flex-direction: column; min-height: 0; padding: 20px 16px 0; & > h2 { padding-right: 48px; } }
+  & .chinni-drawer-groups { flex: 1; min-height: 0; margin: 12px -16px 0; padding-inline: 16px; overflow-y: auto; overscroll-behavior: contain; }
+  & .chinni-sieve {
+    border-bottom: 1px solid var(--color-line);
+    &[open] { padding-bottom: 16px; }
+    & summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 18px; font-weight: 700; color: #000; cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } & svg { flex: none; transition: rotate .2s; } }
+    &[open] summary svg { rotate: 180deg; }
+  }
+  & .chinni-drawer-kinds button { display: block; width: 100%; min-height: 44px; font-size: 16px; line-height: 24px; text-align: left; color: #000; &[aria-current] { font-weight: 700; } }
+  & .chinni-drawer-foot { display: grid; gap: 4px; margin-inline: -16px; padding: 12px 16px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); }
+
+  /* ── The goods as lines: the photo, the words, what to do with it ──────── */
+  & .chinni-card-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; line-height: 21px; color: var(--color-muted); overflow-wrap: anywhere; }
+  & .chinni-card-detail { display: none; }
+
+  /* ── Side by side ──────────────────────────────────────────────────────── */
+  & .chinni-card-compare { position: absolute; top: 0; right: 0; z-index: 4; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; & input { width: 24px; height: 24px; } & :disabled { opacity: .4; } }
+  & [data-comparing] {
+    & .chinni-peek { display: none; }
+    & .chinni-count { top: 44px; }
+  }
+  & [data-comparing][data-view="list"] .chinni-count { top: 50%; }
+  & .chinni-cross { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; margin: -14px -14px 0 0; border-radius: 50%; &::before { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #000; } & svg { position: relative; color: #fff; } }
+  & .chinni-tray4 {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 45;
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+    box-shadow: 0 -8px 30px rgb(0 0 0 / .12);
+    color: #000;
+    & ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    & li { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: var(--chinni-sand); color: var(--color-gray-400); & img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; } }
+    & li[data-none] { border: 1px dashed rgb(0 0 0 / .25); background: none; }
+    &[data-folded] :is(ul, .chinni-tray4-foot) { display: none; }
+    &[data-folded] .chinni-tray4-fold svg { rotate: 180deg; }
+  }
+  & .chinni-tray4-in { padding: 8px 16px max(14px, env(safe-area-inset-bottom)); }
+  & .chinni-tray4-head { display: flex; align-items: center; font-size: 16px; font-weight: 700; line-height: 24px; & > span { flex: 1; } & small { font-size: 14px; font-weight: 400; color: var(--color-muted); } & button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; &:last-child { margin-right: -12px; } } }
+  & .chinni-tray4-foot { display: flex; flex-direction: row-reverse; gap: 10px; margin-top: 14px; & > * { flex: 1; } }
+  & .chinni-go:disabled { background: rgb(0 0 0 / .12); color: rgb(0 0 0 / .5); cursor: default; }
+  & .chinni-tray4-clear { min-height: 44px; border-radius: 8px; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; &:disabled { opacity: .4; } }
+  & [data-comparing] .chinni-cat-cols { padding-bottom: 40px; }
+
+  & .chinni-versus {
+    width: min(1280px, 100vw - 32px);
+    max-width: none;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: #000;
+    outline: none;
+    &::backdrop { background: rgb(0 0 0 / .5); }
+  }
+  html:has(&) { overflow: hidden; }
+  & .chinni-versus-in { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); padding-top: 24px; & > h2 { padding-inline: 16px 60px; } }
+  & .chinni-versus-x { position: absolute; top: 14px; right: 10px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  & .chinni-versus-scroll { min-height: 0; margin-top: 16px; padding: 0 16px 24px; overflow: auto; overscroll-behavior: contain; outline: none; &:focus-visible { box-shadow: inset 0 0 0 2px #000; } }
+  & .chinni-versus table { width: 100%; min-width: calc(var(--n) * 160px); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 16px; line-height: 24px; text-align: left; }
+  & .chinni-versus thead th { padding: 8px; vertical-align: top; font-weight: 400; text-align: center; }
+  & .chinni-versus-photo { position: relative; display: grid; max-width: 260px; margin-inline: auto; place-items: center; aspect-ratio: 1; border-radius: 12px; background: var(--chinni-sand); color: var(--color-gray-400); & img { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; } & .chinni-cross { margin: 0; } }
+  & .chinni-versus-name { display: block; margin-top: 12px; border-radius: 4px; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+  & .chinni-versus-buy {
+    display: block;
+    margin-top: 12px;
+    & .add-pill, & .add-stepper { width: 100%; height: 48px; border-radius: 999px; background: #000; color: #fff; font-size: 16px; font-weight: 700; & > svg { display: none; } }
+    & .chinni-go { padding-inline: 12px; line-height: 20px; }
+    & .chinni-go[data-tone="light"] { box-shadow: inset 0 0 0 1px #000; }
+  }
+  & .chinni-versus tbody th { padding: 20px 8px 0; & span { position: sticky; left: 8px; display: inline-block; font-weight: 700; } }
+  & .chinni-versus tbody th::after { content: ""; display: block; margin-top: 8px; border-top: 1px solid var(--color-line); }
+  & .chinni-versus td { padding: 10px 8px 0; vertical-align: top; overflow-wrap: anywhere; & .chinni-price { justify-content: flex-start; } }
+  & .chinni-versus td[data-long] > div { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; font-size: 14px; line-height: 21px; }
+
+  @media (min-width: 750px) {
+    & .chinni-band { min-height: 276px; margin-top: 24px; }
+    & .chinni-cat .chinni-sift-count { margin-left: 0; flex: 1; }
+    & .chinni-cat .chinni-sift { flex-wrap: wrap; gap: 14px 16px; }
+    & .chinni-cat .chinni-sift::before { display: none; }
+    & .chinni-sift-open { order: -3; height: 40px; }
+    & .chinni-cat-cols { margin-top: 32px; }
+    & .chinni-card-text { -webkit-line-clamp: 3; font-size: 16px; line-height: 24px; }
+    & [data-view="list"] .chinni-act { flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; }
+    & [data-view="list"] .chinni-card-detail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border: 1px solid #000;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background-color .3s, color .3s;
+      &:hover { background: #000; color: #fff; }
+    }
+    & .chinni-versus-in > h2 { padding-inline: 32px 72px; }
+    & .chinni-versus-scroll { padding-inline: 24px; }
+    & .chinni-versus table { min-width: calc(var(--n) * 200px); }
+    & .chinni-versus table:is([style*="--n: 1"], [style*="--n: 2"]) { max-width: 760px; margin-inline: auto; }
+    & .chinni-versus-name { font-size: 18px; }
+  }
+  @media (min-width: 1024px) {
+    & .chinni-sift-open { display: none; }
+    & .chinni-sift-pills { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    & .chinni-cat .chinni-sift { gap: 14px; }
+    & .chinni-sift-pills > .chinni-pick > button { gap: 10px; padding-inline: 14px; }
+    & .chinni-sift-end { display: flex; flex: 1 0 auto; align-items: center; justify-content: flex-end; gap: 14px; & > :is(p, div, label) { order: 0; } }
+    & .chinni-cat .chinni-sift-count { flex: none; margin-right: auto; }
+    & .chinni-sift-compare { margin-block: 0; }
+    & [data-comparing] .chinni-cat-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: start; padding-bottom: 0; }
+    & .chinni-tray4 {
+      position: sticky;
+      inset: 96px auto auto;
+      z-index: 2;
+      border: 1px solid var(--color-line);
+      border-radius: 12px;
+      box-shadow: none;
+      & ul { grid-template-columns: 1fr 1fr; }
+      & .chinni-tray4-fold { display: none; }
+      & .chinni-tray4-foot { flex-direction: column; }
+    }
+    & [data-comparing] [data-part="grid"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & [data-comparing][data-view="list"] [data-part="grid"] { grid-template-columns: minmax(0, 1fr); & .chinni-photo { width: 220px; } }
+  }
+  @media (min-width: 1280px) {
+    & [data-comparing]:not([data-view="list"]) [data-part="grid"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+}

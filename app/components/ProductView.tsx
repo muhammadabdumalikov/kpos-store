@@ -6,11 +6,11 @@ import { useSohaLook, useStoreTheme } from "@/context/StoreThemeContext";
 import { useTelegram } from "@/context/TelegramContext";
 import { useCategoryNames } from "@/hooks/useCategoryNames";
 import { useTranslations } from "@/hooks/useTranslations";
-import { isWeighed, usePrice } from "@/hooks/usePrice";
+import { useShownPrice } from "@/hooks/useLibosCurrency";
+import { isWeighed } from "@/hooks/usePrice";
 import { useProductPicks } from "@/hooks/useProductPicks";
 import { summarizeCart, useCart } from "@/lib/cart-store";
 import type { CatalogProduct } from "@/lib/catalog-pages";
-import { formatAmount } from "@/lib/format";
 import { discountLabel, discountPercent } from "@/lib/product-badges";
 import type { OptionGroup } from "@/lib/product-options";
 import type { ProductViewProduct } from "@/lib/product-view";
@@ -29,6 +29,7 @@ import { useFulfilmentLines } from "./shop-facts";
 import { BagIcon, BoxIcon, ChatIcon, ChevronRightIcon } from "./icons/ShopIcons";
 import { sohaGrid } from "./soha/classes";
 import { QatorProduct } from "./soha/looks/qator-product";
+import { pagesOf } from "./soha/looks/chrome";
 import { themedGrid, themedTitle } from "./themes/classes";
 
 export type { ProductViewProduct };
@@ -78,7 +79,7 @@ export function ProductView(props: ProductViewProps) {
 function ProductPage({ product, category: givenCategory, categoryId, related, info }: ProductViewProps) {
   const { t } = useTranslations();
   const [category = null] = useCategoryNames(useMemo(() => (givenCategory ? [givenCategory] : []), [givenCategory]));
-  const { parts, partsFrom } = usePrice();
+  const { parts, partsFrom, old } = useShownPrice();
   const theme = useStoreTheme();
   const soha = useSohaLook();
   const { isTelegram } = useTelegram();
@@ -114,6 +115,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
   // A picked colour with a photo of its own shows that photo first.
   const gallery = size?.image ? [size.image, ...photos.filter((u) => u !== size.image)] : photos;
   const sideGallery = soha?.gallery === "side";
+  const { Crumbs, Details, ProductLead, ProductAfter, ProductBuy, TitleEnd, Gallery, buyBox, buyInPage, gridOptions } = pagesOf(soha);
   // As on the card: a sold-out product shows no markdown and no flags.
   const was = !soldOut && !priceless && oldPrice && oldPrice > price ? oldPrice : null;
   const percent = was ? discountPercent(price, was) : null;
@@ -121,23 +123,33 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
 
   return (
     <>
-      <div className="hidden pt-5 lg:block">
-        <BackButton fallback={backHref} variant="link" />
-      </div>
+      {Crumbs ? (
+        <div data-part="crumbs">
+          <Crumbs category={category} name={product.name} />
+        </div>
+      ) : (
+        <div className="hidden pt-5 lg:block">
+          <BackButton fallback={backHref} variant="link" />
+        </div>
+      )}
 
-      <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2 md:items-start md:pt-4 lg:mt-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-x-12 lg:pt-0 xl:gap-x-16">
+      <div data-part="product" className="grid grid-cols-1 gap-x-8 md:grid-cols-2 md:items-start md:pt-4 lg:mt-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-x-12 lg:pt-0 xl:gap-x-16">
         {/* Phone: the photo runs edge to edge from the top of the page, the
             back button on it. Inside Telegram the client's own back button
             (same rule) already sits in the header. A theme with the
             thumbnails beside the photo (Butik) keeps the page's margins. */}
-        <div className={`relative md:mx-0 ${sideGallery ? "pt-3 md:pt-0" : "-mx-4"}`}>
-          <ProductGallery
-            key={gallery.join("|")}
-            images={gallery}
-            name={product.name}
-            soldOut={soldOut}
-            side={sideGallery}
-          />
+        <div data-part="gallery" className={`relative md:mx-0 ${sideGallery ? "pt-3 md:pt-0" : "-mx-4"}`}>
+          {Gallery ? (
+            <Gallery key={gallery.join("|")} images={gallery} name={product.name} soldOut={soldOut} />
+          ) : (
+            <ProductGallery
+              key={gallery.join("|")}
+              images={gallery}
+              name={product.name}
+              soldOut={soldOut}
+              side={sideGallery}
+            />
+          )}
           {!isTelegram && (
             <BackButton
               fallback={backHref}
@@ -147,9 +159,9 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
           )}
         </div>
 
-        <div className="min-w-0 pt-4 md:pt-0 lg:sticky lg:top-24 lg:pt-2">
+        <div data-part="panel" className="min-w-0 pt-4 md:pt-0 lg:sticky lg:top-24 lg:pt-2">
           {(category || flag) && (
-            <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+            <div data-part="flags" className="flex min-w-0 flex-wrap items-center gap-x-2">
               {category && (
                 <Link
                   href={categoryHref(category.id)}
@@ -177,14 +189,17 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
           )}
 
           <h1
+            data-part="title"
             className={`${
               category || flag ? "mt-2" : ""
             } break-words text-[24px] font-bold leading-[30px] tracking-[-0.02em] text-gray-900 dark:text-white lg:text-[32px] lg:leading-[40px] ${themedTitle} jurnal:text-[32px] jurnal:leading-[36px] jurnal:lg:text-[46px] jurnal:lg:leading-[50px]`}
           >
             {product.name}
           </h1>
+          {TitleEnd && <TitleEnd name={product.name} />}
 
           <p
+            data-part="price"
             className={`mt-2 flex flex-wrap items-baseline gap-x-1.5 tabular-nums lg:mt-3 ${
               soldOut ? "text-gray-400 dark:text-gray-500" : "text-gray-900 dark:text-white"
             }`}
@@ -202,7 +217,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
             {was && (
               <s className="ml-1 whitespace-nowrap text-[17px] font-medium leading-6 text-gray-500 dark:text-gray-400 lg:text-[19px]">
                 <span className="sr-only">{t("product.oldPrice")}: </span>
-                {formatAmount(was)}
+                {old(was)}
               </s>
             )}
             {/* Fixed sale red, whatever the shop's accent: white on error-600
@@ -215,7 +230,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
           </p>
 
           {lowStock && (
-            <p className="mt-1.5 flex items-center gap-2 text-[14px] font-semibold leading-5 text-warning-700 dark:text-warning-400">
+            <p data-part="stock" className="mt-1.5 flex items-center gap-2 text-[14px] font-semibold leading-5 text-warning-700 dark:text-warning-400">
               <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-warning-500" />
               {t(weighed ? "product.onlyLeftKg" : "product.onlyLeft").replace("{count}", String(max))}
             </p>
@@ -228,8 +243,21 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
             </p>
           )}
 
+          {ProductLead && (
+            <ProductLead
+              product={product}
+              description={description}
+              info={info}
+              left={(size ? size.quantity : product.quantity) ?? null}
+              soldOut={soldOut}
+              lowStock={lowStock}
+              onOrder={onOrder}
+              weighed={weighed}
+            />
+          )}
+
           {groups.length > 0 && (
-            <div className="mt-5 flex flex-col gap-4 lg:mt-6 lg:max-w-[520px]">
+            <div data-part="options" className="mt-5 flex flex-col gap-4 lg:mt-6 lg:max-w-[520px]">
               {groups.map((group) => (
                 <OptionChips
                   key={group.name}
@@ -248,7 +276,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
 
           {/* From the tablet up. On a phone the same control rides in the bar
               above the tab bar, always in reach (see the end of this view). */}
-          <div className="mt-5 hidden gap-3 md:flex lg:mt-7 lg:max-w-[440px]">
+          <div data-part="buy" className={`mt-5 ${buyInPage ? "flex" : "hidden"} gap-3 md:flex lg:mt-7 lg:max-w-[440px]`}>
             <div className="min-w-0 flex-1">
               {priceless ? (
                 <AskPriceButton info={info} name={product.name} choices={choices} />
@@ -264,13 +292,28 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
                   tone="primary"
                   options={lineChoices}
                   beforeAdd={groups.length > 0 ? beforeAdd : undefined}
+                  box={buyBox}
                 />
               )}
             </div>
+            {ProductBuy && !priceless && (
+              <ProductBuy
+                id={lineId}
+                name={product.name}
+                price={price}
+                max={lineMax}
+                options={lineChoices}
+                soldOut={soldOut}
+                beforeAdd={groups.length > 0 ? beforeAdd : undefined}
+                photo={gallery[0] ?? null}
+                amount={`${amount} ${suffix}`.trim()}
+                unit={unit}
+              />
+            )}
             {/* No cart bar from the tablet up: once this product is in the
                 cart, the way to it sits right here. */}
             {productQty > 0 && (
-              <div className="shrink-0">
+              <div data-part="to-cart" className="shrink-0">
                 <Link href="/cart" className={`${pillSecondary} h-[52px] pr-4`}>
                   {t("cartBar.open")}
                   <ChevronRightIcon className="-ml-0.5 h-[18px] w-[18px] text-gray-400" />
@@ -290,8 +333,8 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
 
           {/* How the order reaches the shopper, and what that costs, next to
               the button that starts it. */}
-          {fulfilment.length > 0 && (
-            <ul aria-label={t("home.fulfilmentAria")} className="mt-5 flex flex-col gap-2 md:mt-4 lg:mt-5 lg:max-w-[440px]">
+          {!Details && fulfilment.length > 0 && (
+            <ul data-part="delivery" aria-label={t("home.fulfilmentAria")} className="mt-5 flex flex-col gap-2 md:mt-4 lg:mt-5 lg:max-w-[440px]">
               {fulfilment.map((l) => (
                 <li
                   key={l.key}
@@ -316,6 +359,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
               with no price the main button already does. */}
           {chatHref && !priceless && (
             <a
+              data-part="ask"
               href={chatHref}
               target="_blank"
               rel="noopener noreferrer"
@@ -326,12 +370,20 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
             </a>
           )}
 
-          {description && <Description text={description} />}
+          {Details ? (
+            <div data-part="details">
+              <Details description={description} info={info} product={product} />
+            </div>
+          ) : (
+            description && <Description text={description} />
+          )}
         </div>
       </div>
 
+      {ProductAfter && <ProductAfter product={product} info={info} />}
+
       {related && related.products.length > 0 && (
-        <section aria-labelledby="related-title" className="mt-10 lg:mt-16">
+        <section data-part="related" aria-labelledby="related-title" className="mt-10 lg:mt-16">
           <div className="flex items-center justify-between gap-3">
             <h2 id="related-title" className={`${sectionTitle} ${THEMED_SECTION_TITLE}`}>
               {related.kind === "category" ? t("product.sameCategory") : t("product.moreProducts")}
@@ -376,6 +428,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
                 oldPrice={p.oldPrice}
                 isNew={p.isNew}
                 popular={p.popular}
+                optionValues={gridOptions ? p.values : undefined}
               />
             ))}
           </div>
@@ -389,10 +442,11 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
       {/* Phone: the one action of this page stays above the tab bar however
           far the shopper has scrolled, with the way to the cart beside it
           once there is something in it. */}
-      {(!priceless || canAsk || cart.lines > 0) && (
+      {!buyInPage && (!priceless || canAsk || cart.lines > 0) && (
         <>
           <div aria-hidden className="h-[84px] md:hidden" />
           <div
+            data-part="buy-bar"
             className="fixed inset-x-0 z-20 bg-gradient-to-t from-white from-70% to-transparent px-4 pb-3 pt-4 dark:from-gray-900 md:hidden"
             style={{ bottom: "var(--nav-total)" }}
           >
@@ -412,6 +466,7 @@ function ProductPage({ product, category: givenCategory, categoryId, related, in
                     tone="primary"
                     options={lineChoices}
                     beforeAdd={groups.length > 0 ? beforeAdd : undefined}
+                    box={buyBox}
                   />
                 )}
               </div>
@@ -634,6 +689,7 @@ function ProductGallery({ images, name, soldOut, side = false }: { images: strin
   return (
     <div className={column ? "flex gap-2 md:gap-3" : undefined}>
       <div
+        data-part="photo"
         style={{ aspectRatio: ratio }}
         className={`relative overflow-hidden bg-gray-900/[0.035] dark:bg-gray-200 ${side ? "r-tile" : "md:rounded-[28px]"} ${
           column ? "min-w-0 flex-1" : "w-full"
@@ -690,6 +746,7 @@ function ProductGallery({ images, name, soldOut, side = false }: { images: strin
 
         {many && !side && (
           <div
+            data-part="dots"
             aria-hidden
             className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/85 px-2 py-1.5"
           >
@@ -706,7 +763,7 @@ function ProductGallery({ images, name, soldOut, side = false }: { images: strin
       </div>
 
       {many && !side && (
-        <ul className="mt-3 hidden flex-wrap gap-2 md:flex">
+        <ul data-part="thumbs" className="mt-3 hidden flex-wrap gap-2 md:flex">
           {shown.map((src, i) => (
             <li key={src}>{thumb(src, i, "h-16 w-16 rounded-[14px]")}</li>
           ))}
@@ -715,7 +772,7 @@ function ProductGallery({ images, name, soldOut, side = false }: { images: strin
 
       {/* Positioned, so the column takes the tile's height and not its own. */}
       {column && (
-        <div className="relative w-[52px] shrink-0 md:w-[72px]">
+        <div data-part="thumbs" className="relative w-[52px] shrink-0 md:w-[72px]">
           <ul aria-label={t("product.gallery")} className="no-scrollbar absolute inset-0 flex flex-col gap-2 overflow-y-auto p-0.5">
             {shown.map((src, i) => (
               <li key={src} className="shrink-0">

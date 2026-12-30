@@ -1,0 +1,116 @@
+/* What stands under Libos's product and catalogue (looks/libos-blocks.tsx,
+   libos-pages.tsx): Blum's sizes and steps (459, 769, 1025 and 1681 px),
+   measured on its live pages 2026-12-30. Blum's steps are its gap: 14, 21, 28
+   and 35 px, so most of them come from --libos-gap. */
+
+/* The note under a sample stands in the free space at a section's foot, so that the section keeps its height. */
+:is(.libos-words, .libos-facts, .libos-perks, .libos-customers) { position: relative; }
+:is(.libos-facts, .libos-perks, .libos-customers) > small { position: absolute; inset: auto 0 calc(var(--libos-gap) * 1.2 - 4px); font-size: 12px; line-height: 18px; text-align: center; color: var(--color-muted); }
+
+/* White words on a low picture. The shade is ours: they must be read over any photo. */
+.libos-words { overflow: hidden; padding: calc(var(--libos-gap) * 2.5) var(--libos-edge); background: #1c1c1c; color: #fff; }
+.libos-words img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.libos-words::after { content: ""; position: absolute; inset: 0; background: rgb(16 16 16 / .28); }
+.libos-words[data-sample]:not([data-centre]) img { object-position: 48% 1.6%; }
+.libos-words > div, .libos-words > small { z-index: 1; }
+.libos-words > div { position: relative; }
+.libos-words p { max-width: 650px; margin-top: calc(var(--libos-gap) / 2); font-size: 14px; line-height: 21px; white-space: pre-line; overflow-wrap: anywhere; }
+.libos-words[data-centre] > div { text-align: center; }
+.libos-words[data-centre] p { margin-inline: auto; }
+.libos-words > small { position: absolute; inset: auto var(--libos-edge) calc(var(--libos-gap) * .6); font-size: 12px; line-height: 18px; }
+.libos-words[data-centre] > small { text-align: center; }
+
+/* Folding answers. */
+.libos-facts { padding-block: calc(var(--libos-gap) * 2) calc(var(--libos-gap) * 3.5); }
+.libos-facts > :is(h2, p) { text-align: center; }
+.libos-facts > p { max-width: 650px; margin: calc(var(--libos-gap) / 2) auto 0; font-size: 14px; line-height: 21px; white-space: pre-line; overflow-wrap: anywhere; }
+.libos-facts > div { border-top: 1px solid var(--color-line); }
+.libos-facts > :is(h2, p) + div { margin-top: calc(var(--libos-gap) * 2); }
+.libos-facts details { padding-block: 16px; border-bottom: 1px solid var(--color-line); }
+.libos-facts summary { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 16px 7px 16px 0; cursor: pointer; list-style: none; font-family: var(--font-head); font-size: var(--libos-t6); line-height: 1.25; }
+.libos-facts summary::-webkit-details-marker { display: none; }
+.libos-facts summary > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.libos-facts summary > svg { width: 22px; height: 22px; flex-shrink: 0; transition: transform .3s var(--libos-ease); }
+.libos-facts summary > svg:last-child { width: 26px; height: 26px; margin-right: -2px; }
+.libos-facts details[open] summary > svg:last-child { transform: rotate(45deg); }
+.libos-facts details > p { padding: 0 36px 16px; font-size: 14px; line-height: 21px; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* A row that turns: four on a wide screen, two on a tablet, one on a phone. */
+.libos-row { position: relative; }
+.libos-row > ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.libos-row li { flex: 0 0 100%; min-width: 0; padding-right: 14px; scroll-snap-align: start; text-align: center; overflow-wrap: anywhere; }
+.libos-row > button { position: absolute; top: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: -22px; border: 4px solid transparent; border-radius: 50%; background: #101010 padding-box; color: #fff; transition: opacity .3s, visibility .3s; }
+.libos-row > button:disabled { visibility: hidden; opacity: 0; }
+.libos-row > [data-side="prev"] { left: -4px; }
+.libos-row > [data-side="next"] { right: -4px; }
+
+/* Perks with icons. */
+.libos-perks { padding-block: calc(var(--libos-gap) * 2) calc(var(--libos-gap) * 3.5); }
+.libos-perks > h2 { margin-bottom: calc(var(--libos-gap) * 2); text-align: center; }
+.libos-perks li svg { width: 36px; height: 36px; margin: 0 auto 22px; }
+:root[data-theme="libos"] .libos-perks h3 { font-family: var(--font-head); font-size: var(--libos-t5); font-weight: 400; line-height: 1.25; }
+.libos-perks li p { margin-top: 12px; font-size: 14px; line-height: 21px; }
+
+/* Customers under a product: Blum's drop, in the middle. */
+.libos-customers { padding: calc(var(--libos-gap) * 2) var(--libos-edge) calc(var(--libos-gap) * 3.5); }
+.libos-customers > h2 { margin-bottom: calc(var(--libos-gap) * 2); text-align: center; }
+.libos-customers li > div { position: relative; width: 180px; height: 180px; margin-inline: auto; overflow: hidden; border-radius: 50% 50% 50% 0; }
+.libos-customers li img { width: 100%; height: 100%; object-fit: cover; }
+.libos-customers li svg { position: absolute; left: 12px; bottom: 8px; width: 48px; height: 48px; color: #fff; }
+:root[data-theme="libos"] .libos-customers h3 { margin-top: 16px; font-family: var(--font-head); font-size: var(--libos-t6); font-weight: 400; line-height: 1.25; }
+.libos-customers li small { display: block; margin-top: 8px; font-size: 11.9px; line-height: 21px; color: var(--color-muted); }
+.libos-customers li p { margin-top: 16px; font-size: 14px; line-height: 21px; }
+/* No photo: the first letter of the name in its place. */
+:is(.libos-customers, .libos-reviews) li > div[data-bare] { display: flex; align-items: center; justify-content: center; background: #6b6b6b; color: #fff; }
+:is(.libos-customers, .libos-reviews) li > div[data-bare] > span { font-family: var(--font-head); font-size: 64px; line-height: 1; }
+
+/* The numbers of the catalogue's pages. */
+.libos-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 32px; font-family: var(--font-head); font-size: 16.8px; line-height: 21px; }
+.libos-pager > :is(a, span) { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--color-line); transition: background-color .3s, color .3s; }
+.libos-pager > [aria-current] { background: #101010; color: #fff; }
+.libos-pager > [data-off] { background: #cfcfcf; color: #8a8a8a; box-shadow: none; }
+.libos-pager svg { width: 24px; height: 24px; }
+.libos-pager [data-back] svg { transform: scaleX(-1); }
+@media (hover: hover) { .libos-pager > a:hover { background: #101010; color: #fff; } }
+
+/* Under the list: from edge to edge down to the footer. */
+.libos-foot { margin-top: calc(var(--libos-gap) * 3.5); }
+:root[data-theme="libos"] main:has(.libos-tools):has(.libos-foot) { padding-bottom: 0; }
+
+/* The sign-up in the dark: the picture between two black strips, a white button. */
+.libos-signup[data-dark] { align-items: center; padding-block: 63px 63px; }
+.libos-signup[data-dark] .libos-signup-photo { inset: 28px 0; }
+.libos-signup[data-dark] .libos-signup-photo::after { background: linear-gradient(90deg, rgb(12 14 20 / .62), rgb(12 14 20 / .3) 70%); }
+.libos-signup[data-dark] form { margin-top: 14px; padding-bottom: 28px; }
+.libos-signup[data-dark] input { border-color: rgb(255 255 255 / .35); background: rgb(12 14 20 / .3); color: #fff; }
+.libos-signup[data-dark] input::placeholder { color: rgb(255 255 255 / .78); }
+.libos-signup[data-dark] input:focus { background: rgb(12 14 20 / .55); }
+.libos-signup[data-dark] input:focus-visible { box-shadow: 0 0 0 2px #fff; }
+.libos-signup[data-dark] input[aria-invalid] { border-color: #ff8d85; }
+.libos-signup[data-dark] > small { bottom: 34px; }
+
+@media (min-width: 459px) {
+  .libos-row li { flex-basis: 50%; }
+  .libos-signup[data-dark] { min-height: max(50vh, 380px); }
+}
+@media (min-width: 769px) {
+  :is(.libos-words, .libos-facts, .libos-perks, .libos-customers) > .libos-h2, .libos-words > div { max-width: 66.667%; }
+  :is(.libos-facts, .libos-perks, .libos-customers) > .libos-h2, .libos-words[data-centre] > div { margin-inline: auto; }
+  .libos-facts > div { width: calc(66.667% - var(--libos-gap) / 3); margin-inline: auto; }
+  .libos-facts summary { min-height: 76px; padding-right: 11px; }
+  .libos-row > ul { justify-content: safe center; gap: var(--libos-gap); }
+  .libos-row li { flex-basis: calc((100% - 3 * var(--libos-gap)) / 4); padding-right: 0; }
+  .libos-pager { gap: 16px; margin-top: 56px; }
+  .libos-pager > :is(a, span) { width: 56px; height: 56px; }
+  .libos-signup[data-dark] { padding-block: calc(var(--libos-gap) * 2 + 16px); }
+  .libos-signup[data-dark] .libos-signup-photo { inset: calc(var(--libos-gap) * 2) 0; }
+  .libos-signup[data-dark] form { margin-top: 28px; padding-bottom: 56px; }
+  .libos-signup[data-dark] > small { bottom: calc(var(--libos-gap) * 2 + 12px); }
+}
+@media (min-width: 1025px) {
+  .libos-perks li svg { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.libos-words > div, .libos-facts > *, .libos-perks > *, .libos-customers > *):not(small) { transition: opacity .6s, transform .6s; }
+  :is(.libos-words[data-reveal]:not([data-seen]) > div, .libos-facts[data-reveal]:not([data-seen]) > *, .libos-perks[data-reveal]:not([data-seen]) > *, .libos-customers[data-reveal]:not([data-seen]) > *):not(small) { opacity: 0; transform: translateY(24px); }
+}

@@ -12,7 +12,9 @@
     "uzbek": "Oʼzbekcha",
     "currency": "soʼm",
     "unitKg": "kg",
-    "retry": "Qayta urinish"
+    "retry": "Qayta urinish",
+    "pageMissing": "Sahifa topilmadi",
+    "pageMissingHint": "Havola xato yozilgan yoki sahifa olib tashlangan boʼlishi mumkin"
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -32,6 +34,15 @@
     "cartAria": "Savat"
   },
   "home": {
+    "quickView": "Tez koʼrish",
+    "quickMore": "Batafsil",
+    "lookTitle": "Suratdagi mahsulotlar",
+    "countDays": "kun",
+    "countHours": "soat",
+    "countMinutes": "daqiqa",
+    "countSeconds": "soniya",
+    "countUntil": "Muddati: {date} gacha",
+    "countDemo": "Demo muddat",
     "popular": "Mahsulotlar",
     "bannerPrev": "Oldingi banner",
     "bannerNext": "Keyingi banner",
@@ -58,6 +69,14 @@
     "errorTitle": "Doʼkon ochilmadi",
     "errorBody": "Aloqada muammo boʼldi. Birozdan keyin qayta urinib koʼring.",
     "newArrivals": "Yangi kelganlar",
+    "outfit": "Obraz yigʼing",
+    "outfitPrev": "Oldingi",
+    "outfitNext": "Keyingi",
+    "outfitEyebrow": "Moslab kiying",
+    "outfitUpper": "Ustki kiyim",
+    "outfitLower": "Pastki kiyim",
+    "outfitFeet": "Poyabzal",
+    "added": "{count} ta mahsulot savatga qoʼshildi",
     "viewProduct": "Koʼrish",
     "call": "Qoʼngʼiroq",
     "contactsAria": "Doʼkon bilan aloqa",
@@ -77,6 +96,7 @@
     "wholeCatalog": "Butun katalog"
   },
   "product": {
+    "buyNow": "Hoziroq olish",
     "fromAmount": "{n}",
     "fromCurrency": "{c} dan",
     "oldPrice": "Eski narx",
@@ -272,6 +292,8 @@
     "keptBody": "Pulni qaytarish haqida doʼkon bilan gaplashing."
   },
   "catalog": {
+    "filter": "Filtr",
+    "apply": "Qoʼllash",
     "title": "Katalog",
     "productsAria": "Mahsulotlar roʼyxati",
     "selectCategory": "Kategoriyani tanlash",
@@ -293,8 +315,11 @@
     "loadingMore": "Yana mahsulotlar yuklanmoqda",
     "moreError": "Yana mahsulotlarni yuklab boʼlmadi",
     "view": "Koʼrinish",
-    "filter": "Filtr",
-    "show": "{count} ta mahsulotni koʼrish"
+    "show": "{count} ta mahsulotni koʼrish",
+    "pages": "Sahifalar",
+    "prevPage": "Oldingi sahifa",
+    "nextPage": "Keyingi sahifa",
+    "pageN": "{n}-sahifa"
   },
   "auth": {
     "enterPhone": "Telefon raqamingizni kiriting",
@@ -409,5 +434,33 @@
     "contacts": "Aloqa",
     "shoppers": "Xaridorlarga",
     "shop": "Doʼkon"
+  },
+  "shopVideo": {
+    "pause": "Videoni toʼxtatish",
+    "play": "Videoni davom ettirish"
+  },
+  "chinni": {
+    "pair": "Birga yarashadi",
+    "viewGrid": "Katak koʼrinish",
+    "viewList": "Roʼyxat koʼrinish",
+    "recent": "Yaqinda koʼrilganlar"
+  },
+  "lavha": {
+    "filter": "Filtr",
+    "seen": "Yaqinda koʼrilgan"
+  },
+  "signup": {
+    "title": "Birinchi buyurtmaga {percent}% chegirma",
+    "titleNews": "Yangiliklardan birinchi boʼlib xabar toping",
+    "text": "Emailingizni qoldiring: takliflar, yangi kiyimlar va doʼkon yangiliklarini yuboramiz.",
+    "email": "Email manzilingiz",
+    "button": "Obuna boʼlish",
+    "bad": "Email manzilni tekshiring, masalan: ism@example.com",
+    "failed": "Obuna boʼlmadi. Birozdan keyin qayta urinib koʼring.",
+    "done": "Obuna boʼldingiz.",
+    "code": "Promokodingiz: {code}",
+    "sample": "Bu namuna: obuna hali ulanmagan, email yuborilmadi va saqlanmadi.",
+    "note": "Namuna: bu chegirma haqiqiy emas, xaridorga koʼrinmaydi",
+    "noteOff": "Obuna hali ulanmagan: xaridorga koʼrinmaydi"
   }
 }

@@ -60,8 +60,8 @@ const DEMO_GROUNDS = new Set([
 
 /** The stand-in photo for a card that has none, in the previewed theme. */
 export function demoPicture(theme: string): string {
-  if (theme === "javon" || theme === "rasta" || theme === "qator" || theme === "juft") return "/theme-media/javon/pair-krem.webp";
-  if (theme === "xonadon") return "/theme-media/xonadon/item-kettle.webp";
+  if (theme === "javon" || theme === "rasta" || theme === "qator" || theme === "juft" || theme === "lavha" || theme === "libos") return "/theme-media/javon/pair-krem.webp";
+  if (theme === "xonadon" || theme === "chinni") return "/theme-media/xonadon/item-kettle.webp";
   return `/theme-demo/${DEMO_GROUNDS.has(theme) ? theme : "white"}.webp`;
 }
 
